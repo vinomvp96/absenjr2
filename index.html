@@ -1039,7 +1039,7 @@ const DEFAULT_CONFIG = {
   sheetUrl: "https://docs.google.com/spreadsheets/d/1GZkbuMXJzMdCtq2chGEsHpnl3CZ6NtWdHiz_ogaEXvU/edit?gid=0#gid=0",
   sheetName: "Presensi_Harian",
   sheetRange: "A5:U100",
-  webAppUrl: "https://script.google.com/macros/s/AKfycbwawtQwFgoSgNVKsv1ViMflrheX-ttZcwD8OfzloI-NCOIvPe3NutJXIkNkwJj0Tx4cGw/exec",
+  webAppUrl: "https://script.google.com/macros/s/AKfycbxWGpyTvTvrUPTBRnYvIgYncQdKMNAhhoQhLnbHXVNS92aQG1Ag1MrqGP5I9hu70qAE1Q/exec",
   adminPin: "8888"
 };
 
@@ -1161,7 +1161,6 @@ function loadDivisionSchedules() {
       divisionSchedules = JSON.parse(JSON.stringify(DEFAULT_DIVISION_SCHEDULES));
       DIVISIONS.forEach(div => {
         if (parsed[div]) {
-          // Migrasi otomatis jika masih memakai kunci lama Pagi/Siang/Malam
           const p = parsed[div];
           if (p.P || p.S || p.LS) {
             divisionSchedules[div] = { ...divisionSchedules[div], ...p };
@@ -1312,7 +1311,6 @@ function onRosterMonthChange() {
 }
 
 function selectScheduleDivisionTab(divName) {
-  // Simpan dulu input jam divisi sebelumnya jika user sedang di tab hours
   captureCurrentDivisionHoursInputs(activeScheduleDivisionTab);
   activeScheduleDivisionTab = divName;
   renderDivisionScheduleModal();
@@ -1494,15 +1492,13 @@ function autoDistributeDivisionPattern() {
   if (divMembers.length === 0) return;
 
   const daysInMonth = getDaysInMonth(activeRosterMonthKey);
-  // Pola 7 hari bergilir antar anggota divisi (misal 5 orang di Kitchen terbagi Pagi & Siang + 1 hari OFF per minggu)
   divMembers.forEach((emp, idx) => {
     const nik = emp.nik.toUpperCase();
-    const offWeekday = (idx + 1) % 7; // Hari libur mingguan bergilir tiap karyawan
+    const offWeekday = (idx + 1) % 7;
     const baseShift = idx % 2 === 0 ? 'P' : 'S';
 
     for (let d = 1; d <= daysInMonth; d++) {
       const weekBlock = Math.floor((d - 1) / 7);
-      // Rotasi P <-> S setiap minggu agar adil
       const currentWeekShift = weekBlock % 2 === 0 ? baseShift : (baseShift === 'P' ? 'S' : 'P');
       const code = (d % 7 === offWeekday) ? 'OFF' : currentWeekShift;
       setEmployeeRosterCode(activeRosterMonthKey, nik, d, code);
@@ -1555,7 +1551,6 @@ async function saveMasterScheduleAll() {
   saveDivisionSchedulesToStorage();
   saveMonthlyRosterToStorage();
 
-  // Sinkronkan jadwal hari ini ke seluruh objek karyawan
   const today = new Date();
   employees.forEach(emp => {
     const eff = getEffectiveScheduleForEmployee(emp, today);
@@ -2901,7 +2896,6 @@ async function saveEmployee() {
   const ei = parseInt(document.getElementById('f-editIndex').value);
   const existing = ei >= 0 ? employees[ei] : {};
 
-  // Perbarui jadwal hari ini di roster bulan berjalan sesuai pilihan shift default
   const today = new Date();
   setEmployeeRosterCode(getTodayMonthKey(today), nik, today.getDate(), shift);
   saveMonthlyRosterToStorage();
