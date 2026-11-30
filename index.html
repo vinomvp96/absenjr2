@@ -88,7 +88,7 @@
         var(--bg-pattern);
     }
 
-    /* Circular Logo Cropping (menghilangkan sudut gelap bawaan gambar) */
+    /* Circular Logo Cropping */
     .jiwa-logo-wrap {
       border-radius: 9999px;
       overflow: hidden;
@@ -167,7 +167,7 @@
           <div class="relative">
             <input id="loginNik" type="text" placeholder="Contoh: EMP001" required autocomplete="username"
               class="w-full px-3.5 py-3 text-sm font-mono uppercase rounded-xl border border-[var(--border)] bg-[var(--content)] placeholder:text-[var(--placeholder)]"
-              list="employeeDatalist" onchange="autoFillLoginName()" />
+              list="employeeDatalist" oninput="autoFillLoginName()" onchange="autoFillLoginName()" />
             <datalist id="employeeDatalist"></datalist>
           </div>
           <p id="loginEmployeeNameHint" class="text-[11px] text-[var(--link)] font-semibold mt-1 min-h-[16px]"></p>
@@ -226,7 +226,7 @@
           </div>
           <div class="min-w-0">
             <h1 id="empDisplayNama" class="text-sm font-bold leading-tight truncate">Nama Karyawan</h1>
-            <p id="empDisplayMeta" class="text-[11px] text-[var(--muted-foreground)] leading-tight truncate">EMP001 • Shift Pagi</p>
+            <p id="empDisplayMeta" class="text-[11px] text-[var(--muted-foreground)] leading-tight truncate">EMP001 • Divisi Kitchen</p>
           </div>
         </div>
 
@@ -254,21 +254,37 @@
         <span id="empLiveClock" class="font-mono font-bold text-[var(--foreground)]">00:00:00</span>
       </div>
 
-      <!-- CARD 1: STATUS PRESENSI HARI INI -->
+      <!-- CARD 1: STATUS PRESENSI HARI INI & JADWAL OTOMATIS DIVISI -->
       <div class="rounded-3xl border border-[var(--card-border)] bg-[var(--card)] p-5 shadow-md space-y-4">
         <div class="flex items-start justify-between gap-3">
           <div>
             <p class="text-[11px] text-[var(--muted-foreground)] font-semibold uppercase tracking-wider">Status Kehadiran Hari Ini</p>
-            <p id="empTodayDate" class="text-xs font-semibold text-[var(--foreground)] mt-0.5">Minggu, 15 Nov 2026</p>
+            <p id="empTodayDate" class="text-xs font-semibold text-[var(--foreground)] mt-0.5">Senin, 30 Nov 2026</p>
           </div>
           <span id="empStatusPill" class="status-pill status-absen text-xs py-1 px-3">Belum Absen Masuk</span>
         </div>
 
-        <!-- Schedule details -->
+        <!-- Banner Jadwal Otomatis Berdasarkan NIK & Divisi -->
+        <div class="p-3.5 rounded-2xl border border-[#f8b50e]/40 bg-[color-mix(in_srgb,#f8b50e_12%,transparent)] flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#df3b06] text-white" id="empDivisionBadge">DIVISI KITCHEN</span>
+              <span class="text-[10px] font-mono font-bold text-[var(--muted-foreground)]" id="empNikBadge">NIK: EMP001</span>
+            </div>
+            <p class="text-xs font-bold text-[var(--foreground)] mt-1.5" id="empAutoScheduleTitle">Jadwal Absen Otomatis: Shift Pagi</p>
+            <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5" id="empAutoScheduleDetail">Masuk 08:00 • Pulang 16:00 (Toleransi 15 mnt)</p>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <span class="text-[10px] text-[var(--muted-foreground)] block">Batas Masuk</span>
+            <span id="empDeadlineTime" class="text-sm font-mono font-black text-[var(--foreground)]">08:15</span>
+          </div>
+        </div>
+
+        <!-- Schedule & Actual details -->
         <div class="grid grid-cols-2 gap-2.5 p-3 rounded-2xl bg-[var(--content)] text-xs">
           <div>
-            <span class="text-[10px] text-[var(--muted-foreground)] block">Jadwal Shift</span>
-            <span id="empScheduleShift" class="font-bold text-[var(--foreground)]">Pagi (08:00 - 16:00)</span>
+            <span class="text-[10px] text-[var(--muted-foreground)] block">Divisi & Shift</span>
+            <span id="empScheduleShift" class="font-bold text-[var(--foreground)]">Kitchen • Pagi (08:00 - 16:00)</span>
           </div>
           <div>
             <span class="text-[10px] text-[var(--muted-foreground)] block">Jam Masuk Anda</span>
@@ -406,7 +422,7 @@
           <svg class="absolute left-3 w-4 h-4 text-[var(--muted-foreground)] pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
-          <input id="searchInput" type="text" placeholder="Cari nama, NIK, atau scan kartu..."
+          <input id="searchInput" type="text" placeholder="Cari nama, NIK, divisi, atau scan kartu..."
             class="w-full pl-9 pr-20 py-2.5 text-sm rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]"
             oninput="filterData()" />
           <div class="absolute right-2 flex items-center gap-1">
@@ -423,11 +439,11 @@
       <!-- Filters panel -->
       <div id="filtersPanel" class="hidden border-t border-[var(--card-border)] px-4 py-3 space-y-2 bg-[var(--card)]">
         <div class="flex gap-2 overflow-x-auto scrollbar-hide pb-1">
+          <select id="filterJabatan" onchange="filterData()" class="py-2 px-3 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+            <option value="">Semua Divisi</option>
+          </select>
           <select id="filterShift" onchange="filterData()" class="py-2 px-3 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
             <option value="">Semua Shift</option>
-          </select>
-          <select id="filterJabatan" onchange="filterData()" class="py-2 px-3 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
-            <option value="">Semua Jabatan</option>
           </select>
           <select id="filterStatus" onchange="filterData()" class="py-2 px-3 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
             <option value="">Semua Status</option>
@@ -445,6 +461,7 @@
         <div class="flex flex-wrap gap-1.5">
           <button onclick="sortBy('nik')" class="sort-btn px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="nik">NIK</button>
           <button onclick="sortBy('nama')" class="sort-btn px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="nama">Nama</button>
+          <button onclick="sortBy('jabatan')" class="sort-btn px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="jabatan">Divisi</button>
           <button onclick="sortBy('shift')" class="sort-btn px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="shift">Shift</button>
           <button onclick="sortBy('checkIn')" class="sort-btn px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="checkIn">Jam Masuk</button>
           <button onclick="sortBy('status')" class="sort-btn px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="status">Status</button>
@@ -478,27 +495,29 @@
       </div>
     </div>
 
-    <!-- Bottom Action Bar (Kios) -->
+    <!-- Bottom Action Bar (Kios - Dilengkapi Jadwal Divisi) -->
     <div class="fixed bottom-0 left-0 right-0 z-40 bg-[var(--card)]/95 backdrop-blur-md border-t border-[var(--border)] safe-bottom">
-      <div class="flex items-center justify-around px-2 py-2 max-w-md mx-auto">
-        <button onclick="openModal('import')" class="flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
+      <div class="grid grid-cols-5 items-center px-1 py-2 max-w-md mx-auto">
+        <button onclick="openDivisionScheduleModal()" class="flex flex-col items-center gap-0.5 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
+          <svg class="w-5 h-5 text-[#df3b06]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="text-[10px] text-[var(--foreground)] font-bold">Jadwal</span>
+        </button>
+        <button onclick="openModal('import')" class="flex flex-col items-center gap-0.5 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
           <svg class="w-5 h-5 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
           <span class="text-[10px] text-[var(--muted-foreground)] font-medium">Koneksi</span>
         </button>
-        <button onclick="openModal('export')" class="flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
+        <div class="flex justify-center">
+          <button onclick="openAddEmployeeModal()" class="flex items-center justify-center w-14 h-14 -mt-6 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] shadow-lg cursor-pointer hover:opacity-90 transition-all active:scale-95" title="Tambah Karyawan">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+          </button>
+        </div>
+        <button onclick="openModal('export')" class="flex flex-col items-center gap-0.5 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
           <svg class="w-5 h-5 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           <span class="text-[10px] text-[var(--muted-foreground)] font-medium">Export</span>
         </button>
-        <button onclick="openModal('add')" class="flex items-center justify-center w-14 h-14 -mt-6 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] shadow-lg cursor-pointer hover:opacity-90 transition-all active:scale-95" title="Tambah Karyawan">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-        </button>
-        <button onclick="selectMode()" id="selectModeBtn" class="flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
-          <svg class="w-5 h-5 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-          <span class="text-[10px] text-[var(--muted-foreground)] font-medium">Pilih</span>
-        </button>
-        <button onclick="resetTodayAttendance()" class="flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
-          <svg class="w-5 h-5 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span class="text-[10px] text-[var(--muted-foreground)] font-medium">Reset Hari</span>
+        <button onclick="openKioskToolsMenu()" class="flex flex-col items-center gap-0.5 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
+          <svg class="w-5 h-5 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          <span class="text-[10px] text-[var(--muted-foreground)] font-medium">Kelola</span>
         </button>
       </div>
     </div>
@@ -521,6 +540,87 @@
   </div>
 
   <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <!-- MODAL: INPUT JADWAL ABSEN PER DIVISI (KITCHEN, BAR, SERVER, POWER UP, BACK OFFICE) -->
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <div id="modal-schedule" class="fixed inset-0 z-50 hidden">
+    <div class="modal-backdrop absolute inset-0 bg-black/65" onclick="closeModal('schedule')"></div>
+    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[92vh] bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-base font-bold">Jadwal Absen per Divisi</h2>
+          <p class="text-[11px] text-[var(--muted-foreground)]">Otomatis muncul di HP karyawan sesuai NIK & Divisinya</p>
+        </div>
+        <button onclick="closeModal('schedule')" class="w-8 h-8 rounded-lg hover:bg-[var(--card)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] text-lg">&times;</button>
+      </div>
+
+      <!-- Tab Pilihan Divisi -->
+      <div class="px-4 py-2.5 border-b border-[var(--card-border)] bg-[var(--card)] flex gap-1.5 overflow-x-auto scrollbar-hide" id="divisionTabsContainer">
+        <!-- Dirender oleh JS -->
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 id="scheduleActiveDivisionTitle" class="text-sm font-extrabold">Divisi Kitchen</h3>
+            <p id="scheduleActiveDivisionCount" class="text-[11px] text-[var(--muted-foreground)]">0 karyawan terdaftar di divisi ini</p>
+          </div>
+          <label class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer bg-[var(--content)] px-2.5 py-1.5 rounded-xl border border-[var(--border)]">
+            <input type="checkbox" id="applyScheduleToMembersCheck" checked class="w-4 h-4 accent-[var(--primary)]" />
+            <span>Update Karyawan Divisi</span>
+          </label>
+        </div>
+
+        <!-- Form Input Jam per Shift untuk Divisi Terpilih -->
+        <div id="divisionShiftFormsContainer" class="space-y-3">
+          <!-- Dirender oleh JS (Pagi, Siang, Malam) -->
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-[var(--border)] bg-[var(--card)] flex gap-2">
+        <button onclick="saveDivisionSchedule()" class="flex-1 py-3.5 text-sm font-bold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-[0.99] cursor-pointer shadow-md">
+          💾 Simpan Jadwal Divisi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <!-- MODAL: KELOLA KIOS (PILIH BANYAK / RESET HARI) -->
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <div id="modal-kiosktools" class="fixed inset-0 z-50 hidden">
+    <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal('kiosktools')"></div>
+    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+        <h2 class="text-base font-bold">Menu Pengelolaan Kios</h2>
+        <button onclick="closeModal('kiosktools')" class="w-8 h-8 rounded-lg hover:bg-[var(--card)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)]">&times;</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <button onclick="closeModal('kiosktools'); openDivisionScheduleModal();" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer text-left">
+          <span class="text-xl">📅</span>
+          <div>
+            <p class="text-sm font-semibold">Atur Jadwal Absen per Divisi</p>
+            <p class="text-[11px] text-[var(--muted-foreground)]">Kitchen, Bar, Server, Power Up, Back Office</p>
+          </div>
+        </button>
+        <button onclick="closeModal('kiosktools'); selectMode();" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer text-left">
+          <span class="text-xl">☑️</span>
+          <div>
+            <p class="text-sm font-semibold">Pilih Banyak Karyawan</p>
+            <p class="text-[11px] text-[var(--muted-foreground)]">Tandai beberapa karyawan untuk dihapus sekaligus</p>
+          </div>
+        </button>
+        <button onclick="closeModal('kiosktools'); resetTodayAttendance();" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--error)]/30 bg-[color-mix(in_srgb,var(--error)_8%,transparent)] text-[var(--error)] hover:bg-[var(--error)] hover:text-white cursor-pointer text-left transition-colors">
+          <span class="text-xl">🔄</span>
+          <div>
+            <p class="text-sm font-bold">Reset Presensi Hari Ini</p>
+            <p class="text-[11px] opacity-80">Kosongkan jam masuk, istirahat & foto hari ini</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
   <!-- MODAL: KAMERA FOTO ABSENSI DENGAN WATERMARK JAM & GPS REAL-TIME -->
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-photo" class="fixed inset-0 z-50 hidden">
@@ -532,7 +632,7 @@
             <span id="photoActionBadge" class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[var(--success)] text-white">ABSEN MASUK</span>
             <h2 id="photoEmpName" class="text-sm font-bold truncate max-w-[180px]">Nama Karyawan</h2>
           </div>
-          <p id="photoEmpMeta" class="text-[11px] text-[var(--muted-foreground)] mt-0.5">EMP001 • Shift Pagi</p>
+          <p id="photoEmpMeta" class="text-[11px] text-[var(--muted-foreground)] mt-0.5">EMP001 • Kitchen • Shift Pagi</p>
         </div>
         <div class="flex items-center gap-1.5">
           <button onclick="switchPhotoCamera()" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer" title="Ganti Kamera Depan/Belakang">🔄 Balik</button>
@@ -551,12 +651,12 @@
               <div>
                 <p id="overlayActionLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">● ABSEN MASUK</p>
                 <p id="overlayClock" class="text-2xl font-mono font-black leading-tight tracking-tight">00:00:00</p>
-                <p id="overlayDate" class="text-[11px] text-white/80">Minggu, 15 Nov 2026</p>
+                <p id="overlayDate" class="text-[11px] text-white/80">Senin, 30 Nov 2026</p>
                 <p id="overlayGps" class="text-[9px] text-white/70 font-mono mt-0.5">📍 Membaca koordinat GPS...</p>
               </div>
               <div class="text-right">
                 <p id="overlayEmpInfo" class="text-xs font-bold">EMP001 • Arya Pratama</p>
-                <p id="overlayShiftInfo" class="text-[10px] text-white/80">Shift Pagi</p>
+                <p id="overlayShiftInfo" class="text-[10px] text-white/80">Kitchen • Shift Pagi</p>
               </div>
             </div>
           </div>
@@ -765,8 +865,24 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">NIK *</label>
-              <input id="f-nik" type="text" placeholder="EMP006" class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+              <input id="f-nik" type="text" placeholder="EMP006" class="w-full px-3.5 py-2.5 text-sm font-mono uppercase rounded-xl border border-[var(--border)] bg-[var(--content)]" />
             </div>
+            <div>
+              <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">Divisi *</label>
+              <select id="f-jabatan" onchange="autoFillShiftSchedule()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[var(--border)] bg-[var(--content)]">
+                <option value="Kitchen">Kitchen</option>
+                <option value="Bar">Bar</option>
+                <option value="Server">Server</option>
+                <option value="Power Up">Power Up</option>
+                <option value="Back Office">Back Office</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">Nama Karyawan *</label>
+            <input id="f-nama" type="text" placeholder="Nama lengkap..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">Shift</label>
               <select id="f-shift" onchange="autoFillShiftSchedule()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[var(--border)] bg-[var(--content)]">
@@ -775,33 +891,29 @@
                 <option value="Malam">Malam</option>
               </select>
             </div>
-          </div>
-          <div>
-            <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">Nama Karyawan *</label>
-            <input id="f-nama" type="text" placeholder="Nama lengkap..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[var(--border)] bg-[var(--content)]" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">Jabatan</label>
-            <input id="f-jabatan" type="text" placeholder="Kasir / Staff..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[var(--border)] bg-[var(--content)]" />
-          </div>
-          <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">PIN Akun (Login)</label>
               <input id="f-pin" type="text" value="123456" placeholder="123456" class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
             </div>
-            <div>
-              <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">No WhatsApp</label>
-              <input id="f-nohp" type="tel" placeholder="08123456789" class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
-            </div>
           </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">Jadwal Masuk</label>
-              <input id="f-jadwalMasuk" type="time" value="08:00" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+          <div>
+            <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">No WhatsApp</label>
+            <input id="f-nohp" type="tel" placeholder="08123456789" class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+          </div>
+          <div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">Jadwal Absen (Otomatis dari Divisi)</span>
+              <button type="button" onclick="autoFillShiftSchedule()" class="text-[10px] text-[var(--link)] font-semibold hover:underline cursor-pointer">Reset ke Default Divisi</button>
             </div>
-            <div>
-              <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">Jadwal Keluar</label>
-              <input id="f-jadwalKeluar" type="time" value="16:00" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] font-medium mb-1 text-[var(--muted-foreground)]">Jadwal Masuk</label>
+                <input id="f-jadwalMasuk" type="time" value="08:00" class="w-full px-3 py-2 text-sm rounded-xl border border-[var(--border)] bg-[var(--background)]" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium mb-1 text-[var(--muted-foreground)]">Jadwal Keluar</label>
+                <input id="f-jadwalKeluar" type="time" value="16:00" class="w-full px-3 py-2 text-sm rounded-xl border border-[var(--border)] bg-[var(--background)]" />
+              </div>
             </div>
           </div>
           <input id="f-editIndex" type="hidden" value="-1" />
@@ -852,7 +964,7 @@
 
 <script>
 // ════════════════════════════════════════════════════════════════════════════
-// KONFIGURASI DATABASE GOOGLE SHEETS & APPS SCRIPT
+// KONFIGURASI DATABASE GOOGLE SHEETS, DIVISI & APPS SCRIPT
 // ════════════════════════════════════════════════════════════════════════════
 const DEFAULT_CONFIG = {
   sheetUrl: "https://docs.google.com/spreadsheets/d/1GZkbuMXJzMdCtq2chGEsHpnl3CZ6NtWdHiz_ogaEXvU/edit?gid=0#gid=0",
@@ -866,12 +978,42 @@ const OLD_WEBAPP_URLS = [
   "https://script.google.com/macros/s/AKfycbwawtQwFgoSgNVKsv1ViMflrheX-ttZcwD8OfzloI-NCOIvPe3NutJXIkNkwJj0Tx4cGw/exec"
 ];
 
+const DIVISIONS = ["Kitchen", "Bar", "Server", "Power Up", "Back Office"];
+
+const DEFAULT_DIVISION_SCHEDULES = {
+  "Kitchen": {
+    Pagi: { masuk: "08:00", keluar: "16:00", toleransi: 15 },
+    Siang: { masuk: "13:00", keluar: "21:00", toleransi: 15 },
+    Malam: { masuk: "16:00", keluar: "00:00", toleransi: 15 }
+  },
+  "Bar": {
+    Pagi: { masuk: "08:00", keluar: "16:00", toleransi: 15 },
+    Siang: { masuk: "13:00", keluar: "21:00", toleransi: 15 },
+    Malam: { masuk: "16:00", keluar: "00:00", toleransi: 15 }
+  },
+  "Server": {
+    Pagi: { masuk: "08:30", keluar: "16:30", toleransi: 15 },
+    Siang: { masuk: "13:30", keluar: "21:30", toleransi: 15 },
+    Malam: { masuk: "16:00", keluar: "00:00", toleransi: 15 }
+  },
+  "Power Up": {
+    Pagi: { masuk: "07:30", keluar: "15:30", toleransi: 15 },
+    Siang: { masuk: "13:00", keluar: "21:00", toleransi: 15 },
+    Malam: { masuk: "22:00", keluar: "06:00", toleransi: 15 }
+  },
+  "Back Office": {
+    Pagi: { masuk: "09:00", keluar: "17:00", toleransi: 15 },
+    Siang: { masuk: "13:00", keluar: "21:00", toleransi: 15 },
+    Malam: { masuk: "17:00", keluar: "01:00", toleransi: 15 }
+  }
+};
+
 const DEFAULT_EMPLOYEES = [
-  { no: 1, nik: "EMP001", nama: "Arya Pratama", jabatan: "Store Leader", shift: "Pagi", pin: "123456", noHp: "081234567890", jadwalMasuk: "08:00", jadwalKeluar: "16:00", checkIn: "-", breakStart: "-", breakEnd: "-", checkOut: "-", totalJam: "-", status: "Tidak Hadir", photoIn: "", photoBreakStart: "", photoBreakEnd: "", photoOut: "" },
-  { no: 2, nik: "EMP002", nama: "Siti Nurhaliza", jabatan: "Kasir", shift: "Pagi", pin: "123456", noHp: "081234567891", jadwalMasuk: "08:00", jadwalKeluar: "16:00", checkIn: "-", breakStart: "-", breakEnd: "-", checkOut: "-", totalJam: "-", status: "Tidak Hadir", photoIn: "", photoBreakStart: "", photoBreakEnd: "", photoOut: "" },
-  { no: 3, nik: "EMP003", nama: "Budi Santoso", jabatan: "Pramuniaga", shift: "Siang", pin: "123456", noHp: "081234567892", jadwalMasuk: "13:00", jadwalKeluar: "21:00", checkIn: "-", breakStart: "-", breakEnd: "-", checkOut: "-", totalJam: "-", status: "Tidak Hadir", photoIn: "", photoBreakStart: "", photoBreakEnd: "", photoOut: "" },
-  { no: 4, nik: "EMP004", nama: "Dewi Lestari", jabatan: "Inventory Staff", shift: "Siang", pin: "123456", noHp: "081234567893", jadwalMasuk: "13:00", jadwalKeluar: "21:00", checkIn: "-", breakStart: "-", breakEnd: "-", checkOut: "-", totalJam: "-", status: "Tidak Hadir", photoIn: "", photoBreakStart: "", photoBreakEnd: "", photoOut: "" },
-  { no: 5, nik: "EMP005", nama: "Rizky Ramadhan", jabatan: "Security", shift: "Malam", pin: "123456", noHp: "081234567894", jadwalMasuk: "22:00", jadwalKeluar: "06:00", checkIn: "-", breakStart: "-", breakEnd: "-", checkOut: "-", totalJam: "-", status: "Tidak Hadir", photoIn: "", photoBreakStart: "", photoBreakEnd: "", photoOut: "" }
+  { no: 1, nik: "EMP001", nama: "Arya Pratama", jabatan: "Kitchen", shift: "Pagi", pin: "123456", noHp: "081234567890", jadwalMasuk: "08:00", jadwalKeluar: "16:00", checkIn: "-", breakStart: "-", breakEnd: "-", checkOut: "-", totalJam: "-", status: "Tidak Hadir", photoIn: "", photoBreakStart: "", photoBreakEnd: "", photoOut: "" },
+  { no: 2, nik: "EMP002", nama: "Siti Nurhaliza", jabatan: "Bar", shift: "Pagi", pin: "123456", noHp: "081234567891", jadwalMasuk: "08:00", jadwalKeluar: "16:00", checkIn: "-", breakStart: "-", breakEnd: "-", checkOut: "-", totalJam: "-", status: "Tidak Hadir", photoIn: "", photoBreakStart: "", photoBreakEnd: "", photoOut: "" },
+  { no: 3, nik: "EMP003", nama: "Budi Santoso", jabatan: "Server", shift: "Siang", pin: "123456", noHp: "081234567892", jadwalMasuk: "13:30", jadwalKeluar: "21:30", checkIn: "-", breakStart: "-", breakEnd: "-", checkOut: "-", totalJam: "-", status: "Tidak Hadir", photoIn: "", photoBreakStart: "", photoBreakEnd: "", photoOut: "" },
+  { no: 4, nik: "EMP004", nama: "Dewi Lestari", jabatan: "Power Up", shift: "Siang", pin: "123456", noHp: "081234567893", jadwalMasuk: "13:00", jadwalKeluar: "21:00", checkIn: "-", breakStart: "-", breakEnd: "-", checkOut: "-", totalJam: "-", status: "Tidak Hadir", photoIn: "", photoBreakStart: "", photoBreakEnd: "", photoOut: "" },
+  { no: 5, nik: "EMP005", nama: "Rizky Ramadhan", jabatan: "Back Office", shift: "Pagi", pin: "123456", noHp: "081234567894", jadwalMasuk: "09:00", jadwalKeluar: "17:00", checkIn: "-", breakStart: "-", breakEnd: "-", checkOut: "-", totalJam: "-", status: "Tidak Hadir", photoIn: "", photoBreakStart: "", photoBreakEnd: "", photoOut: "" }
 ];
 
 const SHIFT_TEMPLATES = {
@@ -884,15 +1026,192 @@ const SHIFT_TEMPLATES = {
 const KEY_EMPLOYEES = 'absensi_employees_v3';
 const KEY_CONFIG = 'absensi_config_v3';
 const KEY_CURRENT_USER = 'absensi_current_user_v3';
-const KEY_DEVICE_MODE = 'absensi_device_mode_v3'; // 'employee' atau 'kiosk'
+const KEY_DEVICE_MODE = 'absensi_device_mode_v3';
+const KEY_DIVISION_SCHEDULES = 'absensi_division_schedules_v1';
 
 let employees = [];
 let filtered = [];
+let divisionSchedules = {};
+let activeScheduleDivisionTab = 'Kitchen';
 let selectedIds = new Set();
 let currentSort = { key: null, asc: true };
 let inSelectMode = false;
 let loggedInUser = null;
 let currentGpsCoords = null;
+
+// ════════════════════════════════════════════════════════════════════════════
+// JADWAL DIVISI HELPERS
+// ════════════════════════════════════════════════════════════════════════════
+function loadDivisionSchedules() {
+  try {
+    const raw = localStorage.getItem(KEY_DIVISION_SCHEDULES);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      divisionSchedules = JSON.parse(JSON.stringify(DEFAULT_DIVISION_SCHEDULES));
+      DIVISIONS.forEach(div => {
+        if (parsed[div]) {
+          divisionSchedules[div] = { ...divisionSchedules[div], ...parsed[div] };
+        }
+      });
+      return;
+    }
+  } catch (e) {}
+  divisionSchedules = JSON.parse(JSON.stringify(DEFAULT_DIVISION_SCHEDULES));
+}
+
+function saveDivisionSchedulesToStorage() {
+  try {
+    localStorage.setItem(KEY_DIVISION_SCHEDULES, JSON.stringify(divisionSchedules));
+  } catch (e) {}
+}
+
+function normalizeDivisionName(rawDiv) {
+  if (!rawDiv) return 'Kitchen';
+  const low = rawDiv.trim().toLowerCase();
+  const match = DIVISIONS.find(d => d.toLowerCase() === low);
+  return match || rawDiv.trim();
+}
+
+function getEffectiveScheduleForEmployee(emp) {
+  const divName = normalizeDivisionName(emp.jabatan);
+  const shiftName = emp.shift || 'Pagi';
+  const divPlan = divisionSchedules[divName];
+
+  if (divPlan && divPlan[shiftName]) {
+    return {
+      divisi: divName,
+      shift: shiftName,
+      masuk: divPlan[shiftName].masuk || emp.jadwalMasuk || '08:00',
+      keluar: divPlan[shiftName].keluar || emp.jadwalKeluar || '16:00',
+      toleransi: typeof divPlan[shiftName].toleransi === 'number' ? divPlan[shiftName].toleransi : 15
+    };
+  }
+
+  const fallback = SHIFT_TEMPLATES[shiftName] || SHIFT_TEMPLATES['Pagi'];
+  return {
+    divisi: divName,
+    shift: shiftName,
+    masuk: emp.jadwalMasuk || fallback.masuk,
+    keluar: emp.jadwalKeluar || fallback.keluar,
+    toleransi: 15
+  };
+}
+
+function addMinutesToHHMM(hhmm, minsToAdd) {
+  const total = timeToMinutes(hhmm);
+  if (total === null) return hhmm;
+  const wrapped = (total + minsToAdd + 1440) % 1440;
+  const h = Math.floor(wrapped / 60);
+  const m = wrapped % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+function openDivisionScheduleModal() {
+  activeScheduleDivisionTab = DIVISIONS[0];
+  renderDivisionScheduleModal();
+  openModal('schedule');
+}
+
+function selectScheduleDivisionTab(divName) {
+  activeScheduleDivisionTab = divName;
+  renderDivisionScheduleModal();
+}
+
+function renderDivisionScheduleModal() {
+  const tabsEl = document.getElementById('divisionTabsContainer');
+  tabsEl.innerHTML = DIVISIONS.map(div => {
+    const isActive = div === activeScheduleDivisionTab;
+    return `<button type="button" onclick="selectScheduleDivisionTab('${div}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-all ${
+      isActive
+        ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
+        : 'bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]'
+    }">${div}</button>`;
+  }).join('');
+
+  const divPlan = divisionSchedules[activeScheduleDivisionTab] || DEFAULT_DIVISION_SCHEDULES['Kitchen'];
+  const memberCount = employees.filter(e => normalizeDivisionName(e.jabatan).toLowerCase() === activeScheduleDivisionTab.toLowerCase()).length;
+
+  document.getElementById('scheduleActiveDivisionTitle').textContent = `Divisi ${activeScheduleDivisionTab}`;
+  document.getElementById('scheduleActiveDivisionCount').textContent = `${memberCount} karyawan terdaftar di divisi ini`;
+
+  const shifts = ['Pagi', 'Siang', 'Malam'];
+  const formsEl = document.getElementById('divisionShiftFormsContainer');
+  formsEl.innerHTML = shifts.map(sh => {
+    const sData = divPlan[sh] || { masuk: '08:00', keluar: '16:00', toleransi: 15 };
+    const shStyle = SHIFT_TEMPLATES[sh] || SHIFT_TEMPLATES['Pagi'];
+    return `
+      <div class="p-4 rounded-2xl border border-[var(--card-border)] bg-[var(--card)] space-y-3 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold" style="background:${shStyle.bg};color:${shStyle.color}">Shift ${sh}</span>
+          <span class="text-[11px] text-[var(--muted-foreground)]">Batas toleransi: <strong>${sData.toleransi} mnt</strong></span>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[10px] font-semibold text-[var(--muted-foreground)] mb-1">Jam Masuk</label>
+            <input type="time" id="sched-${sh}-masuk" value="${sData.masuk}" class="w-full px-2.5 py-2 text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-[var(--muted-foreground)] mb-1">Jam Keluar</label>
+            <input type="time" id="sched-${sh}-keluar" value="${sData.keluar}" class="w-full px-2.5 py-2 text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-[var(--muted-foreground)] mb-1">Toleransi (Mnt)</label>
+            <input type="number" min="0" max="120" id="sched-${sh}-toleransi" value="${sData.toleransi}" class="w-full px-2.5 py-2 text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function saveDivisionSchedule() {
+  const divName = activeScheduleDivisionTab;
+  const shifts = ['Pagi', 'Siang', 'Malam'];
+
+  if (!divisionSchedules[divName]) divisionSchedules[divName] = {};
+
+  shifts.forEach(sh => {
+    const masuk = document.getElementById(`sched-${sh}-masuk`).value || '08:00';
+    const keluar = document.getElementById(`sched-${sh}-keluar`).value || '16:00';
+    const toleransi = parseInt(document.getElementById(`sched-${sh}-toleransi`).value, 10);
+    divisionSchedules[divName][sh] = {
+      masuk,
+      keluar,
+      toleransi: isNaN(toleransi) ? 15 : toleransi
+    };
+  });
+
+  saveDivisionSchedulesToStorage();
+
+  const applyToMembers = document.getElementById('applyScheduleToMembersCheck').checked;
+  let updatedCount = 0;
+
+  if (applyToMembers) {
+    employees.forEach(emp => {
+      if (normalizeDivisionName(emp.jabatan).toLowerCase() === divName.toLowerCase()) {
+        const eff = getEffectiveScheduleForEmployee(emp);
+        emp.jadwalMasuk = eff.masuk;
+        emp.jadwalKeluar = eff.keluar;
+        recalculateAttendance(emp);
+        updatedCount++;
+      }
+    });
+    saveEmployees();
+  }
+
+  filterData();
+  if (loggedInUser) renderEmployeeDashboard();
+  closeModal('schedule');
+
+  showToast(`Jadwal Divisi ${divName} disimpan${applyToMembers ? ` (${updatedCount} karyawan diperbarui)` : ''}`, 'success');
+
+  // Sinkronkan jadwal divisi & data karyawan ke Google Sheets
+  await pushPayloadToSheets({
+    action: 'save_division_schedules',
+    divisionSchedules: divisionSchedules,
+    employees: employees
+  }, true);
+}
 
 // ════════════════════════════════════════════════════════════════════════════
 // STORAGE & CONFIG HELPERS
@@ -961,6 +1280,8 @@ function initDeviceMode() {
 
   if (savedMode === 'kiosk') {
     showView('kiosk');
+    rebuildFilters();
+    filterData();
   } else if (loggedInUser) {
     showView('employee');
     renderEmployeeDashboard();
@@ -983,7 +1304,10 @@ function showView(viewName) {
 function populateLoginDatalist() {
   const dl = document.getElementById('employeeDatalist');
   if (!dl) return;
-  dl.innerHTML = employees.map(e => `<option value="${e.nik}">${e.nama} (${e.jabatan || e.shift})</option>`).join('');
+  dl.innerHTML = employees.map(e => {
+    const eff = getEffectiveScheduleForEmployee(e);
+    return `<option value="${e.nik}">${e.nama} • Divisi ${eff.divisi} (${eff.masuk}-${eff.keluar})</option>`;
+  }).join('');
 }
 
 function autoFillLoginName() {
@@ -991,7 +1315,8 @@ function autoFillLoginName() {
   const hint = document.getElementById('loginEmployeeNameHint');
   const found = employees.find(e => e.nik.toUpperCase() === nik);
   if (found) {
-    hint.textContent = `✓ ${found.nama} • ${found.jabatan || 'Staff'} (Shift ${found.shift})`;
+    const eff = getEffectiveScheduleForEmployee(found);
+    hint.textContent = `✓ ${found.nama} • Divisi ${eff.divisi} (Jadwal ${eff.shift}: ${eff.masuk} - ${eff.keluar})`;
   } else {
     hint.textContent = '';
   }
@@ -1105,27 +1430,38 @@ function refreshGpsLocation() {
 }
 
 // ════════════════════════════════════════════════════════════════════════════
-// DASHBOARD KARYAWAN PRIBADI
+// DASHBOARD KARYAWAN PRIBADI (OTOMATIS JADWAL DARI NIK & DIVISI)
 // ════════════════════════════════════════════════════════════════════════════
 function renderEmployeeDashboard() {
   if (!loggedInUser) return;
 
-  // Refresh user data from employees list
+  // Refresh user data dari master employees berdasarkan NIK
   const current = employees.find(e => e.nik.toUpperCase() === loggedInUser.nik.toUpperCase()) || loggedInUser;
   loggedInUser = current;
+
+  // Ambil jadwal otomatis berdasarkan NIK & Divisi karyawan
+  const eff = getEffectiveScheduleForEmployee(current);
+  current.jadwalMasuk = eff.masuk;
+  current.jadwalKeluar = eff.keluar;
 
   // Profil Header
   const initials = current.nama.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
   document.getElementById('empAvatar').textContent = initials || 'EM';
   document.getElementById('empDisplayNama').textContent = current.nama;
-  document.getElementById('empDisplayMeta').textContent = `${current.nik} • ${current.jabatan || 'Staff'} (Shift ${current.shift})`;
+  document.getElementById('empDisplayMeta').textContent = `${current.nik} • Divisi ${eff.divisi} (Shift ${eff.shift})`;
   document.getElementById('empTodayDate').textContent = formatIndonesianDate(new Date());
 
-  // Jadwal & Waktu
-  const shStyle = SHIFT_TEMPLATES[current.shift] || SHIFT_TEMPLATES['Pagi'];
-  document.getElementById('empScheduleShift').textContent = `${current.shift} (${current.jadwalMasuk || shStyle.masuk} - ${current.jadwalKeluar || shStyle.keluar})`;
+  // Banner Jadwal Otomatis Divisi & NIK
+  document.getElementById('empDivisionBadge').textContent = `DIVISI ${eff.divisi.toUpperCase()}`;
+  document.getElementById('empNikBadge').textContent = `NIK: ${current.nik}`;
+  document.getElementById('empAutoScheduleTitle').textContent = `Jadwal Absen Otomatis: Shift ${eff.shift}`;
+  document.getElementById('empAutoScheduleDetail').textContent = `Masuk ${eff.masuk} • Pulang ${eff.keluar} (Toleransi ${eff.toleransi} mnt)`;
+  document.getElementById('empDeadlineTime').textContent = addMinutesToHHMM(eff.masuk, eff.toleransi);
+
+  // Jadwal & Waktu Aktual
+  document.getElementById('empScheduleShift').textContent = `${eff.divisi} • ${eff.shift} (${eff.masuk} - ${eff.keluar})`;
   document.getElementById('empActualCheckIn').textContent = current.checkIn || '-';
-  
+
   const breakMins = getBreakDurationMinutes(current);
   document.getElementById('empActualBreak').textContent = breakMins > 0 ? formatDurationMinutes(breakMins) : (current.breakStart !== '-' ? 'Sedang Istirahat' : '-');
   document.getElementById('empActualWorkHours').textContent = current.totalJam || '-';
@@ -1158,7 +1494,7 @@ function renderEmployeeDashboard() {
     btnContainer.innerHTML = `
       <button onclick="openPhotoAttendance(${empIdx}, 'in')" class="w-full py-4 text-base font-extrabold rounded-2xl bg-[var(--success)] text-white hover:opacity-95 active:scale-[0.98] shadow-lg flex items-center justify-center gap-2.5 cursor-pointer">
         <span class="text-xl">📸</span>
-        <span>Ambil Absen Masuk</span>
+        <span>Ambil Absen Masuk (${eff.masuk})</span>
       </button>
     `;
   } else if (onBreak) {
@@ -1270,7 +1606,6 @@ async function submitChangePin() {
   closeModal('changepin');
   showToast('PIN Anda berhasil diubah!', 'success');
 
-  // Sync perubahan PIN ke Google Sheets
   const cfg = getConfig();
   if (cfg.webAppUrl) {
     try {
@@ -1295,21 +1630,27 @@ async function syncNowWithSheets(isKiosk = false) {
   if (statusEl) statusEl.textContent = 'Menyinkronkan data...';
 
   try {
-    // 1. Jika URL Web App Apps Script terpasang, gunakan sinkronisasi 2 arah penuh
     if (cfg.webAppUrl) {
       const resp = await fetch(`${cfg.webAppUrl}?action=get_init&t=${Date.now()}`);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
 
       if (data.ok) {
-        // Merge Master Karyawan
+        if (data.divisionSchedules && typeof data.divisionSchedules === 'object') {
+          DIVISIONS.forEach(div => {
+            if (data.divisionSchedules[div]) {
+              divisionSchedules[div] = { ...divisionSchedules[div], ...data.divisionSchedules[div] };
+            }
+          });
+          saveDivisionSchedulesToStorage();
+        }
+
         if (Array.isArray(data.employees) && data.employees.length > 0) {
           employees = data.employees.map(remoteEmp => {
             const local = employees.find(e => e.nik.toUpperCase() === remoteEmp.nik.toUpperCase());
-            return {
+            const merged = {
               ...remoteEmp,
-              jadwalMasuk: remoteEmp.jadwalMasuk || '08:00',
-              jadwalKeluar: remoteEmp.jadwalKeluar || '16:00',
+              jabatan: normalizeDivisionName(remoteEmp.jabatan || (local && local.jabatan) || 'Kitchen'),
               checkIn: local ? local.checkIn : '-',
               breakStart: local ? local.breakStart : '-',
               breakEnd: local ? local.breakEnd : '-',
@@ -1321,10 +1662,13 @@ async function syncNowWithSheets(isKiosk = false) {
               photoBreakEnd: local ? local.photoBreakEnd : '',
               photoOut: local ? local.photoOut : ''
             };
+            const eff = getEffectiveScheduleForEmployee(merged);
+            merged.jadwalMasuk = remoteEmp.jadwalMasuk || eff.masuk;
+            merged.jadwalKeluar = remoteEmp.jadwalKeluar || eff.keluar;
+            return merged;
           });
         }
 
-        // Merge Presensi Hari Ini dari Google Sheets
         if (Array.isArray(data.todayAttendances)) {
           data.todayAttendances.forEach(att => {
             const emp = employees.find(e => e.nik.toUpperCase() === att.nik.toUpperCase());
@@ -1355,7 +1699,6 @@ async function syncNowWithSheets(isKiosk = false) {
       }
     }
 
-    // 2. Fallback: Baca langsung via GVIZ jika URL Web App belum dipasang
     if (cfg.sheetUrl) {
       await fetchFromGoogleSheets(true);
       return true;
@@ -1427,7 +1770,8 @@ async function pushAllToSheets() {
   showToast('Mengirim data...', 'info');
   const ok = await pushPayloadToSheets({
     action: 'sync_all',
-    employees: employees
+    employees: employees,
+    divisionSchedules: divisionSchedules
   });
   if (ok) showToast('Semua data berhasil terkirim ke Sheets!', 'success');
 }
@@ -1511,17 +1855,18 @@ async function openPhotoAttendance(idx, type) {
 
   currentPhotoTarget = { idx, type };
   const meta = PHOTO_TYPE_META[type];
+  const eff = getEffectiveScheduleForEmployee(emp);
 
   const badgeEl = document.getElementById('photoActionBadge');
   badgeEl.textContent = meta.badge;
   badgeEl.className = `px-2.5 py-0.5 rounded text-[10px] font-bold uppercase ${meta.badgeClass}`;
 
   document.getElementById('photoEmpName').textContent = emp.nama;
-  document.getElementById('photoEmpMeta').textContent = `${emp.nik} • Shift ${emp.shift}`;
+  document.getElementById('photoEmpMeta').textContent = `${emp.nik} • Divisi ${eff.divisi} • Shift ${eff.shift}`;
   document.getElementById('overlayActionLabel').textContent = meta.overlayTitle;
   document.getElementById('overlayActionLabel').style.color = meta.watermarkColor;
   document.getElementById('overlayEmpInfo').textContent = `${emp.nik} • ${emp.nama}`;
-  document.getElementById('overlayShiftInfo').textContent = `Shift ${emp.shift}`;
+  document.getElementById('overlayShiftInfo').textContent = `Divisi ${eff.divisi} • Shift ${eff.shift}`;
   document.getElementById('captureBtnText').textContent = meta.btnText;
 
   document.getElementById('modal-photo').classList.remove('hidden');
@@ -1607,6 +1952,7 @@ async function captureAttendancePhoto() {
   const { idx, type } = currentPhotoTarget;
   const emp = employees[idx];
   const meta = PHOTO_TYPE_META[type];
+  const eff = getEffectiveScheduleForEmployee(emp);
 
   const targetW = Math.min(720, video.videoWidth);
   const scale = targetW / video.videoWidth;
@@ -1664,7 +2010,7 @@ async function captureAttendancePhoto() {
 
   ctx.font = `500 ${Math.round(targetW * 0.021)}px sans-serif`;
   ctx.fillStyle = 'rgba(255,255,255,0.8)';
-  ctx.fillText(`${emp.jabatan || 'Staff'} • Shift ${emp.shift}`, targetW - pad, bottomY);
+  ctx.fillText(`Divisi ${eff.divisi} • Shift ${eff.shift}`, targetW - pad, bottomY);
   ctx.textAlign = 'left';
 
   const photoDataUrl = canvas.toDataURL('image/jpeg', 0.75);
@@ -1688,11 +2034,11 @@ async function captureAttendancePhoto() {
   };
   showToast(msgMap[type], type === 'in' && emp.status === 'Terlambat' ? 'info' : 'success');
 
-  // Kirim data absensi dan foto base64 ke Google Apps Script (otomatis disimpan ke Google Drive & Sheets)
   const locationText = currentGpsCoords ? `${currentGpsCoords.lat}, ${currentGpsCoords.lng}` : 'Mobile Web';
   pushPayloadToSheets({
     action: 'attendance_event',
     nik: emp.nik,
+    divisi: eff.divisi,
     type: type,
     time: timeHHMM,
     date: dateIso,
@@ -1774,7 +2120,7 @@ async function fetchEmployeePersonalHistory() {
 }
 
 // ════════════════════════════════════════════════════════════════════════════
-// PERHITUNGAN WAKTU, ISTIRAHAT & STATUS
+// PERHITUNGAN WAKTU, ISTIRAHAT & STATUS (MENGGUNAKAN TOLERANSI DIVISI)
 // ════════════════════════════════════════════════════════════════════════════
 function timeToMinutes(t) {
   if (!t || t === '-') return null;
@@ -1810,6 +2156,10 @@ function recalculateAttendance(emp) {
   emp.photoBreakEnd = emp.photoBreakEnd || '';
   emp.photoOut = emp.photoOut || '';
 
+  const eff = getEffectiveScheduleForEmployee(emp);
+  emp.jadwalMasuk = emp.jadwalMasuk || eff.masuk;
+  emp.jadwalKeluar = emp.jadwalKeluar || eff.keluar;
+
   const inMin = timeToMinutes(emp.checkIn);
   const outMin = timeToMinutes(emp.checkOut);
   const schedInMin = timeToMinutes(emp.jadwalMasuk);
@@ -1825,7 +2175,7 @@ function recalculateAttendance(emp) {
   if (schedInMin !== null) {
     let diffIn = inMin - schedInMin;
     if (diffIn < -720) diffIn += 1440;
-    emp.status = diffIn > 15 ? 'Terlambat' : 'Hadir';
+    emp.status = diffIn > eff.toleransi ? 'Terlambat' : 'Hadir';
   } else {
     emp.status = 'Hadir';
   }
@@ -1862,9 +2212,10 @@ function filterData() {
   if (fc > 0) { badge.classList.remove('hidden'); badge.textContent = fc; } else { badge.classList.add('hidden'); }
 
   filtered = employees.filter(e => {
-    const mQ = !q || e.nik.toLowerCase().includes(q) || e.nama.toLowerCase().includes(q) || (e.jabatan && e.jabatan.toLowerCase().includes(q));
+    const divName = normalizeDivisionName(e.jabatan);
+    const mQ = !q || e.nik.toLowerCase().includes(q) || e.nama.toLowerCase().includes(q) || divName.toLowerCase().includes(q);
     const mS = !sh || e.shift === sh;
-    const mJ = !jb || e.jabatan === jb;
+    const mJ = !jb || divName.toLowerCase() === jb.toLowerCase();
     const mT = !st || e.status === st;
     return mQ && mS && mJ && mT;
   });
@@ -1888,6 +2239,7 @@ function renderCards(q) {
     const idx = employees.indexOf(emp);
     const sel = selectedIds.has(idx);
     const shStyle = SHIFT_TEMPLATES[emp.shift] || SHIFT_TEMPLATES['Pagi'];
+    const eff = getEffectiveScheduleForEmployee(emp);
 
     let statusClass = 'status-absen', statusIcon = '✕';
     if (emp.status === 'Hadir') { statusClass = 'status-hadir'; statusIcon = '✓'; }
@@ -1930,7 +2282,7 @@ function renderCards(q) {
         <div class="flex items-start justify-between gap-2 mb-2">
           <div class="flex-1 min-w-0">
             <p class="text-[14px] font-bold leading-snug truncate">${highlightText(emp.nama, q)}</p>
-            <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${escapeHtml(emp.jabatan || 'Staff')}</p>
+            <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5 font-semibold">Divisi ${highlightText(eff.divisi, q)}</p>
           </div>
           ${inSelectMode ? `<div class="w-6 h-6 rounded-lg border-2 ${sel ? 'border-[var(--primary)] bg-[var(--primary)]' : 'border-[var(--border)]'} flex items-center justify-center flex-shrink-0 mt-0.5">${sel ? '<svg class="w-3.5 h-3.5 text-[var(--primary-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}</div>`
           : `<span class="status-pill ${statusClass} flex-shrink-0">${statusIcon} ${escapeHtml(emp.status)}</span>`}
@@ -1939,7 +2291,7 @@ function renderCards(q) {
         <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-[color-mix(in_srgb,var(--link)_12%,transparent)] text-[var(--link)]">${highlightText(emp.nik, q)}</span>
-            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:${shStyle.bg};color:${shStyle.color}">${escapeHtml(emp.shift)} (${escapeHtml(emp.jadwalMasuk || shStyle.masuk)}-${escapeHtml(emp.jadwalKeluar || shStyle.keluar)})</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background:${shStyle.bg};color:${shStyle.color}">${escapeHtml(emp.shift)} (${escapeHtml(eff.masuk)}-${escapeHtml(eff.keluar)})</span>
           </div>
 
           <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
@@ -1956,6 +2308,7 @@ function renderCards(q) {
 function showDetail(idx) {
   const emp = employees[idx];
   const shStyle = SHIFT_TEMPLATES[emp.shift] || SHIFT_TEMPLATES['Pagi'];
+  const eff = getEffectiveScheduleForEmployee(emp);
   let statusClass = 'status-absen';
   if (emp.status === 'Hadir') statusClass = 'status-hadir';
   else if (emp.status === 'Terlambat') statusClass = 'status-terlambat';
@@ -1968,14 +2321,14 @@ function showDetail(idx) {
       <div class="flex items-start justify-between gap-2">
         <div>
           <p class="text-lg font-bold leading-snug">${escapeHtml(emp.nama)}</p>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(emp.jabatan || 'Staff')}</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5 font-semibold">Divisi ${escapeHtml(eff.divisi)}</p>
         </div>
         <span class="status-pill ${statusClass}">${escapeHtml(emp.status)}</span>
       </div>
 
       <div class="flex flex-wrap gap-2">
         <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-[color-mix(in_srgb,var(--link)_12%,transparent)] text-[var(--link)]">${escapeHtml(emp.nik)}</span>
-        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold" style="background:${shStyle.bg};color:${shStyle.color}">Shift ${escapeHtml(emp.shift)} (${escapeHtml(emp.jadwalMasuk)} - ${escapeHtml(emp.jadwalKeluar)})</span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold" style="background:${shStyle.bg};color:${shStyle.color}">Shift ${escapeHtml(emp.shift)} (${escapeHtml(eff.masuk)} - ${escapeHtml(eff.keluar)})</span>
         <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono bg-[var(--content)]">PIN: ${escapeHtml(emp.pin || '123456')}</span>
       </div>
 
@@ -2033,19 +2386,38 @@ function renderPhotoThumbCard(idx, type, label, timeVal, photoSrc) {
 // CRUD KARYAWAN & RESET HARIAN (ADMIN)
 // ════════════════════════════════════════════════════════════════════════════
 function autoFillShiftSchedule() {
-  const sh = document.getElementById('f-shift').value;
-  if (SHIFT_TEMPLATES[sh]) {
+  const div = document.getElementById('f-jabatan').value || 'Kitchen';
+  const sh = document.getElementById('f-shift').value || 'Pagi';
+  const divPlan = divisionSchedules[div];
+  if (divPlan && divPlan[sh]) {
+    document.getElementById('f-jadwalMasuk').value = divPlan[sh].masuk;
+    document.getElementById('f-jadwalKeluar').value = divPlan[sh].keluar;
+  } else if (SHIFT_TEMPLATES[sh]) {
     document.getElementById('f-jadwalMasuk').value = SHIFT_TEMPLATES[sh].masuk;
     document.getElementById('f-jadwalKeluar').value = SHIFT_TEMPLATES[sh].keluar;
   }
 }
 
+function openAddEmployeeModal() {
+  document.getElementById('addModalTitle').textContent = 'Tambah Karyawan';
+  document.getElementById('f-editIndex').value = '-1';
+  document.getElementById('f-nik').value = `EMP${String(employees.length + 1).padStart(3, '0')}`;
+  document.getElementById('f-nama').value = '';
+  document.getElementById('f-jabatan').value = 'Kitchen';
+  document.getElementById('f-shift').value = 'Pagi';
+  document.getElementById('f-pin').value = '123456';
+  document.getElementById('f-nohp').value = '';
+  autoFillShiftSchedule();
+  openModal('add');
+}
+
 function editEmployee(idx) {
   const e = employees[idx];
+  const divName = normalizeDivisionName(e.jabatan);
   document.getElementById('addModalTitle').textContent = 'Edit Data Karyawan';
   document.getElementById('f-nik').value = e.nik;
   document.getElementById('f-nama').value = e.nama;
-  document.getElementById('f-jabatan').value = e.jabatan || '';
+  document.getElementById('f-jabatan').value = DIVISIONS.includes(divName) ? divName : 'Kitchen';
   document.getElementById('f-shift').value = e.shift || 'Pagi';
   document.getElementById('f-pin').value = e.pin || '123456';
   document.getElementById('f-nohp').value = e.noHp || '';
@@ -2103,9 +2475,11 @@ async function saveEmployee() {
   populateLoginDatalist();
   rebuildFilters();
   filterData();
+  if (loggedInUser && loggedInUser.nik.toUpperCase() === emp.nik.toUpperCase()) {
+    renderEmployeeDashboard();
+  }
   closeModal('add');
 
-  // Push update master ke Google Sheets
   pushPayloadToSheets({
     action: 'upsert_employee',
     employee: emp
@@ -2142,6 +2516,10 @@ async function resetTodayAttendance() {
   filterData();
   if (loggedInUser) renderEmployeeDashboard();
   showToast('Absensi hari ini telah direset', 'success');
+}
+
+function openKioskToolsMenu() {
+  openModal('kiosktools');
 }
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -2301,7 +2679,7 @@ function parseCSVToItems(text, sep) {
       no: parseInt(vals[0]) || result.length + 1,
       nik: (vals[2] || '').trim(),
       nama: (vals[3] || '').trim(),
-      jabatan: (vals[4] || '').trim(),
+      jabatan: normalizeDivisionName((vals[4] || 'Kitchen').trim()),
       shift: (vals[5] || 'Pagi').trim(),
       jadwalMasuk: (vals[6] || '08:00').trim(),
       jadwalKeluar: (vals[7] || '16:00').trim(),
@@ -2327,11 +2705,11 @@ function exportData(fmt) {
   const sep = fmt === 'tsv' ? '\t' : ',';
   const q = v => (sep === ',' && (String(v).includes(',') || String(v).includes('"'))) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
 
-  const headers = ['No', 'Tanggal', 'NIK', 'Nama Karyawan', 'Jabatan', 'Shift', 'Jadwal Masuk', 'Jadwal Keluar', 'Jam Masuk', 'Mulai Istirahat', 'Selesai Istirahat', 'Jam Pulang', 'Durasi Istirahat', 'Total Jam Kerja', 'Status'];
+  const headers = ['No', 'Tanggal', 'NIK', 'Nama Karyawan', 'Divisi', 'Shift', 'Jadwal Masuk', 'Jadwal Keluar', 'Jam Masuk', 'Mulai Istirahat', 'Selesai Istirahat', 'Jam Pulang', 'Durasi Istirahat', 'Total Jam Kerja', 'Status'];
   const todayStr = new Date().toISOString().slice(0, 10);
 
   const rows = employees.map((e, i) => [
-    i + 1, todayStr, e.nik, e.nama, e.jabatan || '', e.shift,
+    i + 1, todayStr, e.nik, e.nama, normalizeDivisionName(e.jabatan), e.shift,
     e.jadwalMasuk, e.jadwalKeluar, e.checkIn, e.breakStart, e.breakEnd, e.checkOut,
     formatDurationMinutes(getBreakDurationMinutes(e)), e.totalJam, e.status
   ].map(q).join(sep));
@@ -2375,10 +2753,10 @@ function rebuildFilters() {
   sS.innerHTML = '<option value="">Semua Shift</option>';
   shifts.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; if (s === cS) o.selected = true; sS.appendChild(o); });
 
-  const jabatans = [...new Set(employees.map(e => e.jabatan).filter(Boolean))].sort();
+  const allDivs = [...new Set([...DIVISIONS, ...employees.map(e => normalizeDivisionName(e.jabatan)).filter(Boolean)])];
   const sJ = document.getElementById('filterJabatan'), cJ = sJ.value;
-  sJ.innerHTML = '<option value="">Semua Jabatan</option>';
-  jabatans.forEach(j => { const o = document.createElement('option'); o.value = j; o.textContent = j; if (j === cJ) o.selected = true; sJ.appendChild(o); });
+  sJ.innerHTML = '<option value="">Semua Divisi</option>';
+  allDivs.forEach(j => { const o = document.createElement('option'); o.value = j; o.textContent = j; if (j === cJ) o.selected = true; sJ.appendChild(o); });
 }
 
 function sortBy(key) {
@@ -2448,6 +2826,7 @@ function highlightText(t, q) {
 // ════════════════════════════════════════════════════════════════════════════
 function init() {
   startLiveClocks();
+  loadDivisionSchedules();
   const cfg = getConfig();
   saveConfig(cfg);
   document.getElementById('webAppUrlInput').value = cfg.webAppUrl || '';
@@ -2464,10 +2843,8 @@ function init() {
 
   initDeviceMode();
 
-  // Langsung sinkronkan saat halaman pertama kali dibuka
   syncNowWithSheets(localStorage.getItem(KEY_DEVICE_MODE) === 'kiosk');
 
-  // Background sync berkala setiap 60 detik jika ada koneksi
   setInterval(() => {
     syncNowWithSheets(localStorage.getItem(KEY_DEVICE_MODE) === 'kiosk');
   }, 60000);
