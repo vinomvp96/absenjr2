@@ -517,7 +517,7 @@
     <header class="sticky top-0 z-30 bg-[#0E4194] text-white border-b-[3px] border-[#111111] safe-top">
       <div class="flex items-center justify-between px-3 py-2.5 gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <button onclick="switchToEmployeeMode()" class="w-9 h-9 rounded-xl bg-[#FBBF18] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0_#111111] active:translate-x-[1px] active:translate-y-[1px] flex items-center justify-center flex-shrink-0 cursor-pointer" title="Kembali" aria-label="Kembali">
+          <button onclick="handleKioskBackButton()" class="w-9 h-9 rounded-xl bg-[#FBBF18] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0_#111111] active:translate-x-[1px] active:translate-y-[1px] flex items-center justify-center flex-shrink-0 cursor-pointer" title="Kembali" aria-label="Kembali">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" d="M15 19l-7-7 7-7"/></svg>
           </button>
           <div class="w-8 h-8 jiwa-logo-wrap" title="Absensi Jiwa Raga">
@@ -621,70 +621,27 @@
       </div>
     </header>
 
-    <!-- List Seluruh Karyawan (Admin/Kios) -->
-    <main id="employeeList" class="flex-1 overflow-y-auto px-3 py-3 space-y-2.5 pb-20"></main>
+    <!-- Middle Area (Card / List) between Top Bar & Down Bar -->
+    <div class="flex-1 min-h-0 relative flex flex-col overflow-hidden">
+      <!-- List Seluruh Karyawan (Admin/Kios) -->
+      <main id="employeeList" class="flex-1 overflow-y-auto px-3 py-3 space-y-2.5 pb-4"></main>
 
-    <!-- Empty State -->
-    <div id="emptyState" class="hidden flex-1 flex-col items-center justify-center px-6 pb-20">
-      <div class="jr-card-lg rounded-3xl p-6 flex flex-col items-center text-center max-w-xs">
-        <svg class="w-14 h-14 text-[var(--muted-foreground)] opacity-50 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-        </svg>
-        <p class="text-sm font-extrabold text-[var(--foreground)]">Data karyawan tidak ditemukan</p>
-        <p class="text-xs text-[var(--muted-foreground)] mt-1">Tekan tombol + di bawah untuk menambah karyawan</p>
-      </div>
-    </div>
-
-    <!-- Compact Bottom Action Bar (Mode Admin) -->
-    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[var(--card)] border-t-2 border-[#111111] safe-bottom">
-      <div class="grid grid-cols-5 items-center px-1.5 py-1 max-w-md mx-auto">
-        <button onclick="openDivisionScheduleModal()" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer hover:bg-[var(--content)] active:scale-95 transition-transform">
-          <svg class="w-[18px] h-[18px] text-[#F25019]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <span class="text-[9.5px] text-[var(--foreground)] font-extrabold leading-none">Jadwal</span>
-        </button>
-        <button onclick="openModal('import')" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer hover:bg-[var(--content)] active:scale-95 transition-transform">
-          <svg class="w-[18px] h-[18px] text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-          <span class="text-[9.5px] text-[var(--muted-foreground)] font-bold leading-none">Koneksi</span>
-        </button>
-        <div class="flex justify-center">
-          <button onclick="openAddEmployeeModal()" class="flex items-center justify-center w-11 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] border-2 border-[#111111] shadow-[2px_2px_0_var(--ink-shadow)] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer" title="Tambah Karyawan" aria-label="Tambah Karyawan">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" d="M12 4v16m8-8H4"/></svg>
-          </button>
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden flex-1 flex-col items-center justify-center px-6 pb-4">
+        <div class="jr-card-lg rounded-3xl p-6 flex flex-col items-center text-center max-w-xs">
+          <svg class="w-14 h-14 text-[var(--muted-foreground)] opacity-50 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <p class="text-sm font-extrabold text-[var(--foreground)]">Data karyawan tidak ditemukan</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">Tekan tombol + di bawah untuk menambah karyawan</p>
         </div>
-        <button onclick="openModal('export')" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer hover:bg-[var(--content)] active:scale-95 transition-transform">
-          <svg class="w-[18px] h-[18px] text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          <span class="text-[9.5px] text-[var(--muted-foreground)] font-bold leading-none">Export</span>
-        </button>
-        <button onclick="openKioskToolsMenu()" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer hover:bg-[var(--content)] active:scale-95 transition-transform">
-          <svg class="w-[18px] h-[18px] text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-          <span class="text-[9.5px] text-[var(--muted-foreground)] font-bold leading-none">Kelola</span>
-        </button>
       </div>
-    </nav>
-  </div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <!-- SELECT BAR (Untuk Mode Bulk Edit/Hapus di Admin) -->
-  <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <div id="selectBar" class="fixed bottom-0 left-0 right-0 z-50 bg-[var(--card)] border-t-[3px] border-[#111111] safe-bottom hidden">
-    <div class="flex items-center justify-between px-4 py-3">
-      <div class="flex items-center gap-3">
-        <button onclick="exitSelectMode()" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--content)] cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
-        <span class="text-sm font-bold"><strong id="selectedCount">0</strong> dipilih</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="selectAllVisible()" class="px-3 py-1.5 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] hover:opacity-90 cursor-pointer">Pilih Semua</button>
-        <button onclick="bulkDelete()" id="bulkDelBtn" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-[var(--error)] text-white border-2 border-[#111111] cursor-pointer disabled:opacity-40" disabled>Hapus</button>
-      </div>
-    </div>
-  </div>
 
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <!-- MODAL: MASTER JADWAL BULANAN PER DIVISI & JAM SHIFT (P, S, LS, OFF, CUTI) -->
   <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <div id="modal-schedule" class="fixed inset-0 z-50 hidden">
-    <div class="modal-backdrop absolute inset-0 bg-black/65" onclick="closeModal('schedule')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 h-[94vh] bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+  <div id="modal-schedule" class="hidden absolute inset-0 z-30 flex flex-col bg-[var(--background)] overflow-hidden">
+    <div class="fade-in flex-1 flex flex-col bg-[var(--background)] overflow-hidden">
       <!-- Header Modal -->
       <div class="flex items-center justify-between px-5 py-3.5 bg-[#0E4194] text-white border-b-2 border-[#111111] flex-shrink-0">
         <div>
@@ -764,12 +721,12 @@
     </div>
   </div>
 
+
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <!-- MODAL: KELOLA KIOS (PILIH BANYAK / RESET HARI) -->
   <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <div id="modal-kiosktools" class="fixed inset-0 z-50 hidden">
-    <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal('kiosktools')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+  <div id="modal-kiosktools" class="hidden absolute inset-0 z-30 flex flex-col bg-[var(--background)] overflow-hidden">
+    <div class="fade-in flex-1 flex flex-col bg-[var(--background)] overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
         <h2 class="text-base font-bold">Menu Pengelolaan Kios</h2>
         <button onclick="closeModal('kiosktools')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
@@ -803,6 +760,254 @@
             <p class="text-[11px] opacity-80">Kosongkan jam masuk, istirahat & foto hari ini</p>
           </div>
         </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <!-- MODAL: KONEKSI GOOGLE SHEETS & APPS SCRIPT (2 ARAH) -->
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <div id="modal-import" class="hidden absolute inset-0 z-30 flex flex-col bg-[var(--background)] overflow-hidden">
+    <div class="fade-in flex-1 flex flex-col bg-[var(--background)] overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
+        <h2 class="text-base font-bold">Koneksi & Sinkronisasi 2 Arah</h2>
+        <button onclick="closeModal('import')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
+      </div>
+      <div class="flex-1 overflow-auto p-5 space-y-4">
+        <div class="p-3.5 rounded-2xl bg-[#B9D256]/35 border-2 border-[var(--border)] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-3 h-3 rounded-full bg-[var(--success)] border border-[#111111] flex-shrink-0"></span>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-[var(--foreground)]">Koneksi 2 Arah Tertanam di HTML</p>
+              <p class="text-[11px] text-[var(--muted-foreground)]">Perangkat baru otomatis terhubung ke Google Sheets & Drive tanpa setup.</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleConnectionEditMode()" id="toggleConnEditBtn" class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] text-[10px] font-extrabold flex-shrink-0 cursor-pointer">Ubah Manual</button>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#B9D256]/25 border-2 border-[var(--border)] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-extrabold text-[var(--foreground)]">1. URL Web App Apps Script (Tertanam)</label>
+            <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#B9D256] text-[#111111] border border-[#111111]">2 Arah Aktif</span>
+          </div>
+          <input id="webAppUrlInput" type="url" readonly placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] opacity-85" />
+          <p class="text-[11px] text-[var(--muted-foreground)]">URL Web App sudah ditanam langsung di dalam file HTML ini.</p>
+          <div class="flex gap-2 pt-1">
+            <button onclick="saveAndTestWebAppUrl()" class="flex-1 py-2.5 text-xs font-extrabold rounded-xl bg-[var(--success)] text-white jr-btn cursor-pointer">Tes Koneksi 2 Arah</button>
+            <button onclick="pushAllToSheets()" class="px-3 py-2.5 text-xs font-extrabold rounded-xl bg-[var(--card)] jr-btn cursor-pointer">Kirim Data Lokal ↑</button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl jr-card space-y-2.5">
+          <label class="block text-xs font-extrabold text-[var(--foreground)]">2. Tautan Google Spreadsheet (Tertanam)</label>
+          <input id="sheetUrlInput" type="url" readonly placeholder="https://docs.google.com/spreadsheets/d/..."
+            class="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] opacity-85" />
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1 text-[var(--muted-foreground)]">Sheet Presensi</label>
+              <input id="sheetNameInput" type="text" value="Presensi_Harian"
+                class="w-full px-3.5 py-2 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1 text-[var(--muted-foreground)]">Range</label>
+              <input id="sheetRangeInput" type="text" value="A5:U100"
+                class="w-full px-3.5 py-2 text-xs font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]" />
+            </div>
+          </div>
+          <button onclick="fetchFromGoogleSheets(false)" id="fetchSheetBtn" class="w-full py-2.5 text-xs font-extrabold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer flex items-center justify-center gap-2">
+            <span>Tarik Data Terbaru dari Sheets ↓</span>
+          </button>
+        </div>
+
+        <div class="p-4 rounded-2xl jr-card space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-extrabold text-[var(--foreground)]">3. PIN Mode Kios / Admin</label>
+            <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#FFD426] text-[#111111] border border-[#111111]">Tersimpan di Sheets</span>
+          </div>
+          <input id="adminPinInput" type="password" value="8888" placeholder="Default: 8888"
+            class="w-full px-3.5 py-2 text-xs font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
+          <p class="text-[10px] text-[var(--muted-foreground)]">Digunakan untuk beralih ke Mode Kios / Admin dan disinkronkan ke Google Sheets.</p>
+          <button type="button" onclick="saveAdminPinToSheets()" class="w-full py-2.5 text-xs font-extrabold rounded-xl bg-[#0E4194] text-white jr-btn cursor-pointer">
+            🔐 Simpan PIN Kios / Admin ke Sheets
+          </button>
+        </div>
+
+        <div class="p-4 rounded-2xl jr-card space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block text-xs font-extrabold text-[var(--foreground)]">4. Kode Google Apps Script (Code.gs)</label>
+            <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#B9D256] text-[#111111] border border-[#111111]">Siap Pakai</span>
+          </div>
+          <p class="text-[11px] text-[var(--muted-foreground)]">
+            Salin kode ini ke <strong>Google Spreadsheet → Ekstensi → Apps Script</strong>, lalu klik <strong>Deploy → New deployment → Web app (Anyone)</strong>.
+          </p>
+          <textarea id="appsScriptCodeArea" readonly rows="8"
+            class="w-full p-3 text-[10px] font-mono rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] leading-relaxed resize-y"></textarea>
+          <div class="flex gap-2">
+            <button type="button" onclick="copyAppsScriptCode()" class="flex-1 py-2.5 text-xs font-extrabold rounded-xl bg-[#FBBF18] text-[#111111] jr-btn cursor-pointer">
+              📋 Salin Kode Apps Script
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <!-- MODAL: ADD / EDIT KARYAWAN (ADMIN) -->
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <div id="modal-add" class="hidden absolute inset-0 z-30 flex flex-col bg-[var(--background)] overflow-hidden">
+    <div class="fade-in flex-1 flex flex-col bg-[var(--background)] overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
+        <h2 id="addModalTitle" class="text-base font-bold">Tambah Karyawan</h2>
+        <button onclick="closeModal('add')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
+      </div>
+      <div class="flex-1 overflow-auto p-5">
+        <form id="employeeForm" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">NIK *</label>
+              <input id="f-nik" type="text" placeholder="EMP006" class="w-full px-3.5 py-2.5 text-sm font-mono font-bold uppercase rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">Divisi *</label>
+              <select id="f-jabatan" onchange="autoFillShiftSchedule()" class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]">
+                <option value="Kitchen">Kitchen</option>
+                <option value="Bar">Bar</option>
+                <option value="Server">Server</option>
+                <option value="Power Up">Power Up</option>
+                <option value="Back Office">Back Office</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">Nama Karyawan *</label>
+            <input id="f-nama" type="text" placeholder="Nama lengkap..." class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">Jadwal Default</label>
+              <select id="f-shift" onchange="autoFillShiftSchedule()" class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]">
+                <option value="P">P (Pagi)</option>
+                <option value="S">S (Siang)</option>
+                <option value="LS">LS (Long Shift)</option>
+                <option value="OFF">OFF (Libur)</option>
+                <option value="CUTI">CUTI</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">PIN Akun (Login)</label>
+              <input id="f-pin" type="text" value="123456" placeholder="123456" class="w-full px-3.5 py-2.5 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">No WhatsApp</label>
+            <input id="f-nohp" type="tel" placeholder="08123456789" class="w-full px-3.5 py-2.5 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-[var(--muted-foreground)]">Jam Absen (Otomatis dari Divisi)</span>
+              <button type="button" onclick="autoFillShiftSchedule()" class="text-[10px] text-[var(--link)] font-extrabold hover:underline cursor-pointer">Reset ke Default Divisi</button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] font-bold mb-1 text-[var(--muted-foreground)]">Jadwal Masuk</label>
+                <input id="f-jadwalMasuk" type="time" value="08:00" class="w-full px-3 py-2 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--card)]" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold mb-1 text-[var(--muted-foreground)]">Jadwal Keluar</label>
+                <input id="f-jadwalKeluar" type="time" value="16:00" class="w-full px-3 py-2 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--card)]" />
+              </div>
+            </div>
+          </div>
+          <input id="f-editIndex" type="hidden" value="-1" />
+        </form>
+      </div>
+      <div class="px-5 py-3 border-t-2 border-[var(--card-border)] bg-[var(--card)]">
+        <button onclick="saveEmployee()" class="w-full py-3.5 text-sm font-extrabold rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer">Simpan & Perbarui Master</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <!-- MODAL: DETAIL KARYAWAN & GALERI BUKTI (ADMIN) -->
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <div id="modal-detail" class="hidden absolute inset-0 z-30 flex flex-col bg-[var(--background)] overflow-hidden">
+    <div class="fade-in flex-1 flex flex-col bg-[var(--background)] overflow-hidden">
+      <div class="w-12 h-1.5 rounded-full bg-[var(--border)] mx-auto mt-3"></div>
+      <div id="detailContent" class="p-5 overflow-y-auto"></div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <!-- MODAL: EXPORT LAPORAN -->
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <div id="modal-export" class="hidden absolute inset-0 z-30 flex flex-col bg-[var(--background)] overflow-hidden">
+    <div class="fade-in flex-1 flex flex-col bg-[var(--background)] overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
+        <h2 class="text-base font-bold">Export Laporan Absensi</h2>
+        <button onclick="closeModal('export')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <button onclick="exportData('csv')" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
+          <span class="text-xl">📄</span>
+          <div><p class="text-sm font-extrabold">Export CSV Lengkap</p><p class="text-[11px] text-[var(--muted-foreground)]">Unduh laporan lengkap dengan rincian istirahat</p></div>
+        </button>
+        <button onclick="exportData('tsv')" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
+          <span class="text-xl">📊</span>
+          <div><p class="text-sm font-extrabold">Export TSV (Excel / Sheets)</p><p class="text-[11px] text-[var(--muted-foreground)]">Format tab-separated untuk copy-paste</p></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+    </div>
+
+    <!-- Compact Bottom Action Bar (Mode Admin) -->
+    <nav class="flex-shrink-0 z-40 bg-[var(--card)] border-t-2 border-[#111111] safe-bottom">
+      <div class="grid grid-cols-5 items-center px-1.5 py-1 max-w-md mx-auto">
+        <button onclick="openDivisionScheduleModal()" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer hover:bg-[var(--content)] active:scale-95 transition-transform">
+          <svg class="w-[18px] h-[18px] text-[#F25019]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="text-[9.5px] text-[var(--foreground)] font-extrabold leading-none">Jadwal</span>
+        </button>
+        <button onclick="openModal('import')" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer hover:bg-[var(--content)] active:scale-95 transition-transform">
+          <svg class="w-[18px] h-[18px] text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          <span class="text-[9.5px] text-[var(--muted-foreground)] font-bold leading-none">Koneksi</span>
+        </button>
+        <div class="flex justify-center">
+          <button onclick="openAddEmployeeModal()" class="flex items-center justify-center w-11 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] border-2 border-[#111111] shadow-[2px_2px_0_var(--ink-shadow)] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer" title="Tambah Karyawan" aria-label="Tambah Karyawan">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" d="M12 4v16m8-8H4"/></svg>
+          </button>
+        </div>
+        <button onclick="openModal('export')" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer hover:bg-[var(--content)] active:scale-95 transition-transform">
+          <svg class="w-[18px] h-[18px] text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span class="text-[9.5px] text-[var(--muted-foreground)] font-bold leading-none">Export</span>
+        </button>
+        <button onclick="openKioskToolsMenu()" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer hover:bg-[var(--content)] active:scale-95 transition-transform">
+          <svg class="w-[18px] h-[18px] text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          <span class="text-[9.5px] text-[var(--muted-foreground)] font-bold leading-none">Kelola</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <!-- SELECT BAR (Untuk Mode Bulk Edit/Hapus di Admin) -->
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <div id="selectBar" class="fixed bottom-0 left-0 right-0 z-50 bg-[var(--card)] border-t-[3px] border-[#111111] safe-bottom hidden">
+    <div class="flex items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <button onclick="exitSelectMode()" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--content)] cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
+        <span class="text-sm font-bold"><strong id="selectedCount">0</strong> dipilih</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="selectAllVisible()" class="px-3 py-1.5 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] hover:opacity-90 cursor-pointer">Pilih Semua</button>
+        <button onclick="bulkDelete()" id="bulkDelBtn" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-[var(--error)] text-white border-2 border-[#111111] cursor-pointer disabled:opacity-40" disabled>Hapus</button>
       </div>
     </div>
   </div>
@@ -912,96 +1117,6 @@
   </div>
 
   <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <!-- MODAL: KONEKSI GOOGLE SHEETS & APPS SCRIPT (2 ARAH) -->
-  <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <div id="modal-import" class="fixed inset-0 z-50 hidden">
-    <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal('import')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[92vh] bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
-        <h2 class="text-base font-bold">Koneksi & Sinkronisasi 2 Arah</h2>
-        <button onclick="closeModal('import')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
-      </div>
-      <div class="flex-1 overflow-auto p-5 space-y-4">
-        <div class="p-3.5 rounded-2xl bg-[#B9D256]/35 border-2 border-[var(--border)] flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-3 h-3 rounded-full bg-[var(--success)] border border-[#111111] flex-shrink-0"></span>
-            <div class="min-w-0">
-              <p class="text-xs font-extrabold text-[var(--foreground)]">Koneksi 2 Arah Tertanam di HTML</p>
-              <p class="text-[11px] text-[var(--muted-foreground)]">Perangkat baru otomatis terhubung ke Google Sheets & Drive tanpa setup.</p>
-            </div>
-          </div>
-          <button type="button" onclick="toggleConnectionEditMode()" id="toggleConnEditBtn" class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] text-[10px] font-extrabold flex-shrink-0 cursor-pointer">Ubah Manual</button>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-[#B9D256]/25 border-2 border-[var(--border)] space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label class="block text-xs font-extrabold text-[var(--foreground)]">1. URL Web App Apps Script (Tertanam)</label>
-            <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#B9D256] text-[#111111] border border-[#111111]">2 Arah Aktif</span>
-          </div>
-          <input id="webAppUrlInput" type="url" readonly placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] opacity-85" />
-          <p class="text-[11px] text-[var(--muted-foreground)]">URL Web App sudah ditanam langsung di dalam file HTML ini.</p>
-          <div class="flex gap-2 pt-1">
-            <button onclick="saveAndTestWebAppUrl()" class="flex-1 py-2.5 text-xs font-extrabold rounded-xl bg-[var(--success)] text-white jr-btn cursor-pointer">Tes Koneksi 2 Arah</button>
-            <button onclick="pushAllToSheets()" class="px-3 py-2.5 text-xs font-extrabold rounded-xl bg-[var(--card)] jr-btn cursor-pointer">Kirim Data Lokal ↑</button>
-          </div>
-        </div>
-
-        <div class="p-4 rounded-2xl jr-card space-y-2.5">
-          <label class="block text-xs font-extrabold text-[var(--foreground)]">2. Tautan Google Spreadsheet (Tertanam)</label>
-          <input id="sheetUrlInput" type="url" readonly placeholder="https://docs.google.com/spreadsheets/d/..."
-            class="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] opacity-85" />
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold mb-1 text-[var(--muted-foreground)]">Sheet Presensi</label>
-              <input id="sheetNameInput" type="text" value="Presensi_Harian"
-                class="w-full px-3.5 py-2 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold mb-1 text-[var(--muted-foreground)]">Range</label>
-              <input id="sheetRangeInput" type="text" value="A5:U100"
-                class="w-full px-3.5 py-2 text-xs font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]" />
-            </div>
-          </div>
-          <button onclick="fetchFromGoogleSheets(false)" id="fetchSheetBtn" class="w-full py-2.5 text-xs font-extrabold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer flex items-center justify-center gap-2">
-            <span>Tarik Data Terbaru dari Sheets ↓</span>
-          </button>
-        </div>
-
-        <div class="p-4 rounded-2xl jr-card space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label class="block text-xs font-extrabold text-[var(--foreground)]">3. PIN Mode Kios / Admin</label>
-            <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#FFD426] text-[#111111] border border-[#111111]">Tersimpan di Sheets</span>
-          </div>
-          <input id="adminPinInput" type="password" value="8888" placeholder="Default: 8888"
-            class="w-full px-3.5 py-2 text-xs font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
-          <p class="text-[10px] text-[var(--muted-foreground)]">Digunakan untuk beralih ke Mode Kios / Admin dan disinkronkan ke Google Sheets.</p>
-          <button type="button" onclick="saveAdminPinToSheets()" class="w-full py-2.5 text-xs font-extrabold rounded-xl bg-[#0E4194] text-white jr-btn cursor-pointer">
-            🔐 Simpan PIN Kios / Admin ke Sheets
-          </button>
-        </div>
-
-        <div class="p-4 rounded-2xl jr-card space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <label class="block text-xs font-extrabold text-[var(--foreground)]">4. Kode Google Apps Script (Code.gs)</label>
-            <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#B9D256] text-[#111111] border border-[#111111]">Siap Pakai</span>
-          </div>
-          <p class="text-[11px] text-[var(--muted-foreground)]">
-            Salin kode ini ke <strong>Google Spreadsheet → Ekstensi → Apps Script</strong>, lalu klik <strong>Deploy → New deployment → Web app (Anyone)</strong>.
-          </p>
-          <textarea id="appsScriptCodeArea" readonly rows="8"
-            class="w-full p-3 text-[10px] font-mono rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] leading-relaxed resize-y"></textarea>
-          <div class="flex gap-2">
-            <button type="button" onclick="copyAppsScriptCode()" class="flex-1 py-2.5 text-xs font-extrabold rounded-xl bg-[#FBBF18] text-[#111111] jr-btn cursor-pointer">
-              📋 Salin Kode Apps Script
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════ -->
   <!-- MODAL: MENU AKUN KARYAWAN -->
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-account" class="fixed inset-0 z-50 hidden">
@@ -1064,117 +1179,6 @@
             class="w-full px-3.5 py-3 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
         </div>
         <button onclick="submitChangePin()" class="w-full py-3.5 text-sm font-extrabold rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer">Simpan PIN Baru</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <!-- MODAL: ADD / EDIT KARYAWAN (ADMIN) -->
-  <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <div id="modal-add" class="fixed inset-0 z-50 hidden">
-    <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal('add')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[92vh] bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
-        <h2 id="addModalTitle" class="text-base font-bold">Tambah Karyawan</h2>
-        <button onclick="closeModal('add')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
-      </div>
-      <div class="flex-1 overflow-auto p-5">
-        <form id="employeeForm" class="space-y-3">
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">NIK *</label>
-              <input id="f-nik" type="text" placeholder="EMP006" class="w-full px-3.5 py-2.5 text-sm font-mono font-bold uppercase rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">Divisi *</label>
-              <select id="f-jabatan" onchange="autoFillShiftSchedule()" class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]">
-                <option value="Kitchen">Kitchen</option>
-                <option value="Bar">Bar</option>
-                <option value="Server">Server</option>
-                <option value="Power Up">Power Up</option>
-                <option value="Back Office">Back Office</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">Nama Karyawan *</label>
-            <input id="f-nama" type="text" placeholder="Nama lengkap..." class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">Jadwal Default</label>
-              <select id="f-shift" onchange="autoFillShiftSchedule()" class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]">
-                <option value="P">P (Pagi)</option>
-                <option value="S">S (Siang)</option>
-                <option value="LS">LS (Long Shift)</option>
-                <option value="OFF">OFF (Libur)</option>
-                <option value="CUTI">CUTI</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">PIN Akun (Login)</label>
-              <input id="f-pin" type="text" value="123456" placeholder="123456" class="w-full px-3.5 py-2.5 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">No WhatsApp</label>
-            <input id="f-nohp" type="tel" placeholder="08123456789" class="w-full px-3.5 py-2.5 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
-          </div>
-          <div class="p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--border)] space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold text-[var(--muted-foreground)]">Jam Absen (Otomatis dari Divisi)</span>
-              <button type="button" onclick="autoFillShiftSchedule()" class="text-[10px] text-[var(--link)] font-extrabold hover:underline cursor-pointer">Reset ke Default Divisi</button>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[10px] font-bold mb-1 text-[var(--muted-foreground)]">Jadwal Masuk</label>
-                <input id="f-jadwalMasuk" type="time" value="08:00" class="w-full px-3 py-2 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--card)]" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold mb-1 text-[var(--muted-foreground)]">Jadwal Keluar</label>
-                <input id="f-jadwalKeluar" type="time" value="16:00" class="w-full px-3 py-2 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--card)]" />
-              </div>
-            </div>
-          </div>
-          <input id="f-editIndex" type="hidden" value="-1" />
-        </form>
-      </div>
-      <div class="px-5 py-3 border-t-2 border-[var(--card-border)] bg-[var(--card)]">
-        <button onclick="saveEmployee()" class="w-full py-3.5 text-sm font-extrabold rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer">Simpan & Perbarui Master</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <!-- MODAL: DETAIL KARYAWAN & GALERI BUKTI (ADMIN) -->
-  <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <div id="modal-detail" class="fixed inset-0 z-50 hidden">
-    <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal('detail')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[92vh] bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="w-12 h-1.5 rounded-full bg-[var(--border)] mx-auto mt-3"></div>
-      <div id="detailContent" class="p-5 overflow-y-auto"></div>
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <!-- MODAL: EXPORT LAPORAN -->
-  <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <div id="modal-export" class="fixed inset-0 z-50 hidden">
-    <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal('export')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
-        <h2 class="text-base font-bold">Export Laporan Absensi</h2>
-        <button onclick="closeModal('export')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
-      </div>
-      <div class="p-5 space-y-3">
-        <button onclick="exportData('csv')" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
-          <span class="text-xl">📄</span>
-          <div><p class="text-sm font-extrabold">Export CSV Lengkap</p><p class="text-[11px] text-[var(--muted-foreground)]">Unduh laporan lengkap dengan rincian istirahat</p></div>
-        </button>
-        <button onclick="exportData('tsv')" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
-          <span class="text-xl">📊</span>
-          <div><p class="text-sm font-extrabold">Export TSV (Excel / Sheets)</p><p class="text-[11px] text-[var(--muted-foreground)]">Format tab-separated untuk copy-paste</p></div>
-        </button>
       </div>
     </div>
   </div>
@@ -3626,8 +3630,39 @@ function toggleSelect(idx) { if (selectedIds.has(idx)) selectedIds.delete(idx); 
 function selectAllVisible() { filtered.forEach(e => selectedIds.add(employees.indexOf(e))); document.getElementById('selectedCount').textContent = selectedIds.size; document.getElementById('bulkDelBtn').disabled = false; renderCards(document.getElementById('searchInput').value.trim().toLowerCase()); }
 function bulkDelete() { [...selectedIds].sort((a, b) => b - a).forEach(i => employees.splice(i, 1)); selectedIds.clear(); exitSelectMode(); saveEmployees(); populateLoginDatalist(); rebuildFilters(); filterData(); showToast('Karyawan terpilih dihapus', 'success'); }
 
-function openModal(id) { document.getElementById('modal-' + id).classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
-function closeModal(id) { document.getElementById('modal-' + id).classList.add('hidden'); document.body.style.overflow = ''; if (id === 'add') document.getElementById('f-editIndex').value = '-1'; }
+const ADMIN_INNER_PANELS = ['schedule', 'import', 'add', 'detail', 'export', 'kiosktools'];
+
+function openModal(id) {
+  if (ADMIN_INNER_PANELS.includes(id)) {
+    ADMIN_INNER_PANELS.forEach(p => {
+      if (p !== id) {
+        const el = document.getElementById('modal-' + p);
+        if (el) el.classList.add('hidden');
+      }
+    });
+  }
+  const target = document.getElementById('modal-' + id);
+  if (target) target.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  const target = document.getElementById('modal-' + id);
+  if (target) target.classList.add('hidden');
+  document.body.style.overflow = '';
+  if (id === 'add') document.getElementById('f-editIndex').value = '-1';
+}
+
+function handleKioskBackButton() {
+  for (const p of ADMIN_INNER_PANELS) {
+    const el = document.getElementById('modal-' + p);
+    if (el && !el.classList.contains('hidden')) {
+      closeModal(p);
+      return;
+    }
+  }
+  switchToEmployeeMode();
+}
 
 function showToast(msg, type = 'info') {
   const c = document.getElementById('toastContainer');
