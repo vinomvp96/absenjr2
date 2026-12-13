@@ -861,7 +861,7 @@
         <button onclick="closeModal('photoview')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
       </div>
       <div class="p-4 space-y-3 overflow-y-auto text-center">
-        <img id="photoViewImg" src="" alt="Bukti Foto" class="w-full max-h-[62vh] object-contain rounded-2xl border-2 border-[#111111] bg-black mx-auto" />
+        <img id="photoViewImg" src="" referrerpolicy="no-referrer" alt="Bukti Foto" class="w-full max-h-[62vh] object-contain rounded-2xl border-2 border-[#111111] bg-black mx-auto" />
         <div class="flex gap-2.5">
           <button id="photoViewDownloadBtn" class="flex-1 py-3 text-xs font-extrabold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer">⬇️ Unduh Foto</button>
           <button id="photoViewRetakeBtn" class="flex-1 py-3 text-xs font-extrabold rounded-xl bg-[var(--card)] jr-btn cursor-pointer">📸 Foto Ulang</button>
@@ -2214,22 +2214,73 @@ function renderEmployeePersonalMonthStrip(emp, today) {
   document.getElementById('empMyMonthStrip').innerHTML = stripHtml;
 }
 
+function extractDriveFileId(url) {
+  if (!url || typeof url !== 'string') return '';
+  const s = url.trim();
+  let m = s.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+  if (m) return m[1];
+  m = s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+  if (m) return m[1];
+  return '';
+}
+
+function normalizePhotoUrl(raw) {
+  if (!raw || typeof raw !== 'string') return '';
+  let s = raw.trim();
+  if (!s || s === '-') return '';
+  const hl = s.match(/^=HYPERLINK\(\s*"([^"]+)"/i);
+  if (hl) s = hl[1];
+  if (s.startsWith('data:image/')) return s;
+  const driveId = extractDriveFileId(s);
+  if (driveId) return `https://drive.google.com/thumbnail?id=${driveId}&sz=w1000`;
+  if (s.startsWith('http://') || s.startsWith('https://')) return s;
+  return '';
+}
+
+function handlePhotoImgError(imgEl, rawUrl) {
+  const step = parseInt(imgEl.dataset.fallbackStep || '0', 10);
+  const driveId = extractDriveFileId(rawUrl);
+  if (driveId && step === 0) {
+    imgEl.dataset.fallbackStep = '1';
+    imgEl.src = `https://lh3.googleusercontent.com/d/${driveId}=w1000`;
+    return;
+  }
+  if (driveId && step === 1) {
+    imgEl.dataset.fallbackStep = '2';
+    imgEl.src = `https://drive.google.com/uc?export=view&id=${driveId}`;
+    return;
+  }
+  imgEl.onerror = null;
+  imgEl.style.display = 'none';
+  if (imgEl.parentElement && !imgEl.parentElement.querySelector('.photo-fallback-msg')) {
+    const msg = document.createElement('div');
+    msg.className = 'photo-fallback-msg w-full h-full flex flex-col items-center justify-center p-2 text-center text-white/80 text-[10px]';
+    msg.innerHTML = '<span class="text-lg mb-1">🖼️</span><span>Foto tersimpan di Drive</span>';
+    imgEl.parentElement.appendChild(msg);
+  }
+}
+
 function updateThumbCard(cardId, timeId, photoSrc, timeVal, label) {
   const card = document.getElementById(cardId);
-  const timeEl = document.getElementById(timeId);
-  if (!card || !timeEl) return;
+  if (!card) return;
+  const cleanSrc = normalizePhotoUrl(photoSrc);
 
-  if (photoSrc) {
+  if (cleanSrc) {
     card.classList.remove('border-dashed');
     card.classList.add('border-solid', 'bg-black');
     card.innerHTML = `
-      <img src="${photoSrc}" alt="${label}" class="w-full h-full object-cover rounded-xl" />
+      <img src="${escapeHtml(cleanSrc)}" referrerpolicy="no-referrer" alt="${escapeHtml(label)}"
+        class="w-full h-full object-cover rounded-xl"
+        onerror="handlePhotoImgError(this, '${escapeHtml(photoSrc || '')}')" />
       <div class="absolute inset-x-0 bottom-0 bg-black/75 p-1 text-white text-[10px] font-mono text-center truncate">
-        ${label} • ${timeVal}
+        ${escapeHtml(label)} • ${escapeHtml(timeVal || '-')}
       </div>
     `;
   } else {
-    timeEl.textContent = (timeVal && timeVal !== '-') ? timeVal : 'Belum diambil';
+    const timeEl = document.getElementById(timeId);
+    if (timeEl) {
+      timeEl.textContent = (timeVal && timeVal !== '-') ? timeVal : 'Belum diambil';
+    }
   }
 }
 
@@ -2806,8 +2857,13 @@ function viewFullPhoto(idx, type) {
     return;
   }
 
+  const cleanViewSrc = normalizePhotoUrl(item.src) || item.src;
+  const viewImg = document.getElementById('photoViewImg');
   document.getElementById('photoViewTitle').textContent = item.title;
-  document.getElementById('photoViewImg').src = item.src;
+  viewImg.dataset.fallbackStep = '0';
+  viewImg.style.display = '';
+  viewImg.onerror = function() { handlePhotoImgError(this, item.src); };
+  viewImg.src = cleanViewSrc;
   document.getElementById('photoViewDownloadBtn').onclick = () => downloadPhoto(item.src, `${emp.nik}_${type}_${new Date().toISOString().slice(0, 10)}.jpg`);
   document.getElementById('photoViewRetakeBtn').onclick = () => {
     closeModal('photoview');
@@ -3111,14 +3167,17 @@ function showDetail(idx) {
 }
 
 function renderPhotoThumbCard(idx, type, label, timeVal, photoSrc) {
-  if (photoSrc) {
+  const cleanSrc = normalizePhotoUrl(photoSrc);
+  if (cleanSrc) {
     return `<div onclick="viewFullPhoto(${idx}, '${type}')" class="rounded-2xl border-2 border-[var(--border)] bg-[var(--content)] overflow-hidden cursor-pointer group">
       <div class="relative aspect-[4/3] bg-black overflow-hidden">
-        <img src="${photoSrc}" alt="${label}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+        <img src="${escapeHtml(cleanSrc)}" referrerpolicy="no-referrer" alt="${escapeHtml(label)}"
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+          onerror="handlePhotoImgError(this, '${escapeHtml(photoSrc || '')}')" />
         <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 text-white text-[9px] font-bold">Lihat</span>
       </div>
       <div class="p-2 text-center">
-        <p class="text-[10px] font-bold text-[var(--muted-foreground)]">${label}</p>
+        <p class="text-[10px] font-bold text-[var(--muted-foreground)]">${escapeHtml(label)}</p>
         <p class="text-xs font-mono font-extrabold">${escapeHtml(timeVal)}</p>
       </div>
     </div>`;
@@ -3782,7 +3841,7 @@ function savePhotoToDrive_(dataUrl, nik, type, dateStr) {
   const blob = Utilities.newBlob(Utilities.base64Decode(base64), 'image/jpeg', nik + '_' + type + '_' + dateStr + '.jpg');
   const file = folder.createFile(blob);
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-  return 'https://lh3.googleusercontent.com/d/' + file.getId() + '=w800';
+  return 'https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w1000';
 }
 
 function upsertAttendanceRow_(ev, photoUrl) {
