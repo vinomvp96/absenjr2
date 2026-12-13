@@ -773,6 +773,13 @@
             <p class="text-[11px] text-[var(--muted-foreground)]">Atur matriks P, S, LS, OFF, CUTI per karyawan setiap bulan</p>
           </div>
         </button>
+        <button onclick="closeModal('kiosktools'); openModal('import');" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
+          <span class="text-xl">📜</span>
+          <div>
+            <p class="text-sm font-extrabold">Koneksi & Kode Apps Script</p>
+            <p class="text-[11px] text-[var(--muted-foreground)]">Salin kode backend Code.gs untuk Google Sheets & Drive</p>
+          </div>
+        </button>
         <button onclick="closeModal('kiosktools'); selectMode();" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
           <span class="text-xl">☑️</span>
           <div>
@@ -963,6 +970,23 @@
           <button type="button" onclick="saveAdminPinToSheets()" class="w-full py-2.5 text-xs font-extrabold rounded-xl bg-[#0E4194] text-white jr-btn cursor-pointer">
             🔐 Simpan PIN Kios / Admin ke Sheets
           </button>
+        </div>
+
+        <div class="p-4 rounded-2xl jr-card space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block text-xs font-extrabold text-[var(--foreground)]">4. Kode Google Apps Script (Code.gs)</label>
+            <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#B9D256] text-[#111111] border border-[#111111]">Siap Pakai</span>
+          </div>
+          <p class="text-[11px] text-[var(--muted-foreground)]">
+            Salin kode ini ke <strong>Google Spreadsheet → Ekstensi → Apps Script</strong>, lalu klik <strong>Deploy → New deployment → Web app (Anyone)</strong>.
+          </p>
+          <textarea id="appsScriptCodeArea" readonly rows="8"
+            class="w-full p-3 text-[10px] font-mono rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] leading-relaxed resize-y"></textarea>
+          <div class="flex gap-2">
+            <button type="button" onclick="copyAppsScriptCode()" class="flex-1 py-2.5 text-xs font-extrabold rounded-xl bg-[#FBBF18] text-[#111111] jr-btn cursor-pointer">
+              📋 Salin Kode Apps Script
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -3556,6 +3580,326 @@ function highlightText(t, q) {
   return e.replace(new RegExp(`(${qe.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '<span class="highlight">$1</span>');
 }
 
+const APPS_SCRIPT_TEMPLATE = `/**
+ * BACKEND GOOGLE APPS SCRIPT - ABSENSI JIWA RAGA (2 ARAH)
+ * Mendukung: Master Karyawan, PIN Karyawan & PIN Kios/Admin,
+ * Jadwal Divisi & Roster Bulanan, Presensi Harian, dan Upload Foto ke Drive.
+ */
+const SHEET_PRESENSI = 'Presensi_Harian';
+const SHEET_MASTER   = 'Master_Karyawan';
+const SHEET_SYSTEM   = 'Pengaturan_Sistem';
+const DRIVE_FOLDER   = 'Absensi_Jiwa_Raga_Foto';
+
+function doGet(e) {
+  try {
+    const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'get_init';
+    ensureSetup_();
+
+    if (action === 'get_init') {
+      const todayStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+      return jsonOut_({
+        ok: true,
+        adminPin: getSystemSetting_('ADMIN_PIN') || '8888',
+        employees: readEmployees_(),
+        divisionSchedules: parseJsonSafe_(getSystemSetting_('DIVISION_SCHEDULES'), null),
+        monthlyRoster: parseJsonSafe_(getSystemSetting_('MONTHLY_ROSTER'), {}),
+        todayAttendances: readTodayAttendances_(todayStr)
+      });
+    }
+
+    if (action === 'get_employee_history') {
+      const nik = ((e.parameter && e.parameter.nik) || '').toUpperCase().trim();
+      return jsonOut_({ ok: true, history: readEmployeeHistory_(nik) });
+    }
+
+    return jsonOut_({ ok: false, error: 'Action tidak dikenal' });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: err.message });
+  }
+}
+
+function doPost(e) {
+  try {
+    ensureSetup_();
+    const body = JSON.parse(e.postData.contents || '{}');
+    const action = body.action || '';
+
+    if (action === 'attendance_event') {
+      const photoUrl = body.photoBase64 ? savePhotoToDrive_(body.photoBase64, body.nik, body.type, body.date) : '';
+      upsertAttendanceRow_(body, photoUrl);
+      return jsonOut_({ ok: true, photoUrl: photoUrl });
+    }
+
+    if (action === 'upsert_employee' && body.employee) {
+      upsertEmployee_(body.employee);
+      return jsonOut_({ ok: true });
+    }
+
+    if (action === 'update_pin') {
+      updateEmployeePin_(body.nik, body.newPin);
+      return jsonOut_({ ok: true });
+    }
+
+    if (action === 'update_admin_pin') {
+      setSystemSetting_('ADMIN_PIN', String(body.adminPin || '8888').trim());
+      return jsonOut_({ ok: true });
+    }
+
+    if (action === 'save_monthly_roster') {
+      if (body.divisionSchedules) setSystemSetting_('DIVISION_SCHEDULES', JSON.stringify(body.divisionSchedules));
+      if (body.monthlyRoster) setSystemSetting_('MONTHLY_ROSTER', JSON.stringify(body.monthlyRoster));
+      if (Array.isArray(body.employees)) syncEmployeesList_(body.employees);
+      return jsonOut_({ ok: true });
+    }
+
+    if (action === 'sync_all') {
+      if (Array.isArray(body.employees)) syncEmployeesList_(body.employees);
+      if (body.divisionSchedules) setSystemSetting_('DIVISION_SCHEDULES', JSON.stringify(body.divisionSchedules));
+      if (body.monthlyRoster) setSystemSetting_('MONTHLY_ROSTER', JSON.stringify(body.monthlyRoster));
+      if (body.adminPin) setSystemSetting_('ADMIN_PIN', String(body.adminPin).trim());
+      return jsonOut_({ ok: true });
+    }
+
+    return jsonOut_({ ok: false, error: 'Action POST tidak dikenal' });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: err.message });
+  }
+}
+
+function ensureSetup_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  let shP = ss.getSheetByName(SHEET_PRESENSI);
+  if (!shP) {
+    shP = ss.insertSheet(SHEET_PRESENSI);
+  }
+  if (!shP.getRange('A5').getValue()) {
+    shP.getRange('A5:U5').setValues([[
+      'No', 'Tanggal', 'NIK', 'Nama Karyawan', 'Divisi', 'Jadwal',
+      'Jadwal Masuk', 'Jadwal Keluar', 'Jam Masuk', 'Foto Masuk',
+      'Mulai Istirahat', 'Foto Mulai Istirahat', 'Selesai Istirahat', 'Foto Selesai Istirahat',
+      'Jam Pulang', 'Foto Pulang', 'Durasi Istirahat', 'Total Jam Kerja',
+      'Status', 'Lokasi', 'Perangkat'
+    ]]);
+  }
+
+  let shM = ss.getSheetByName(SHEET_MASTER);
+  if (!shM) {
+    shM = ss.insertSheet(SHEET_MASTER);
+    shM.getRange('A1:I1').setValues([['No', 'NIK', 'Nama', 'Divisi', 'Shift', 'PIN', 'NoHP', 'JadwalMasuk', 'JadwalKeluar']]);
+  }
+
+  let shS = ss.getSheetByName(SHEET_SYSTEM);
+  if (!shS) {
+    shS = ss.insertSheet(SHEET_SYSTEM);
+    shS.getRange('A1:B1').setValues([['Key', 'Value']]);
+    shS.appendRow(['ADMIN_PIN', '8888']);
+  }
+}
+
+function getSystemSetting_(key) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_SYSTEM);
+  const rows = sh.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]).trim() === key) return String(rows[i][1]);
+  }
+  return '';
+}
+
+function setSystemSetting_(key, val) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_SYSTEM);
+  const rows = sh.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]).trim() === key) {
+      sh.getRange(i + 1, 2).setValue(val);
+      return;
+    }
+  }
+  sh.appendRow([key, val]);
+}
+
+function readEmployees_() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_MASTER);
+  const rows = sh.getDataRange().getValues();
+  const list = [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r[1] && !r[2]) continue;
+    list.push({
+      no: Number(r[0]) || list.length + 1,
+      nik: String(r[1] || '').trim(),
+      nama: String(r[2] || '').trim(),
+      jabatan: String(r[3] || 'Kitchen').trim(),
+      shift: String(r[4] || 'P').trim(),
+      pin: String(r[5] || '123456').trim(),
+      noHp: String(r[6] || '').trim(),
+      jadwalMasuk: String(r[7] || '08:00').trim(),
+      jadwalKeluar: String(r[8] || '16:00').trim()
+    });
+  }
+  return list;
+}
+
+function upsertEmployee_(emp) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_MASTER);
+  const rows = sh.getDataRange().getValues();
+  const nikUp = String(emp.nik || '').toUpperCase().trim();
+  const rowData = [
+    emp.no || rows.length, nikUp, emp.nama || '', emp.jabatan || 'Kitchen',
+    emp.shift || 'P', emp.pin || '123456', emp.noHp || '',
+    emp.jadwalMasuk || '08:00', emp.jadwalKeluar || '16:00'
+  ];
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][1]).toUpperCase().trim() === nikUp) {
+      sh.getRange(i + 1, 1, 1, 9).setValues([rowData]);
+      return;
+    }
+  }
+  sh.appendRow(rowData);
+}
+
+function syncEmployeesList_(list) {
+  list.forEach(emp => upsertEmployee_(emp));
+}
+
+function updateEmployeePin_(nik, newPin) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_MASTER);
+  const rows = sh.getDataRange().getValues();
+  const nikUp = String(nik || '').toUpperCase().trim();
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][1]).toUpperCase().trim() === nikUp) {
+      sh.getRange(i + 1, 6).setValue(String(newPin));
+      return;
+    }
+  }
+}
+
+function savePhotoToDrive_(dataUrl, nik, type, dateStr) {
+  const folders = DriveApp.getFoldersByName(DRIVE_FOLDER);
+  const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(DRIVE_FOLDER);
+  const parts = dataUrl.split(',');
+  const base64 = parts.length > 1 ? parts[1] : parts[0];
+  const blob = Utilities.newBlob(Utilities.base64Decode(base64), 'image/jpeg', nik + '_' + type + '_' + dateStr + '.jpg');
+  const file = folder.createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return 'https://lh3.googleusercontent.com/d/' + file.getId() + '=w800';
+}
+
+function upsertAttendanceRow_(ev, photoUrl) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_PRESENSI);
+  const lastRow = Math.max(sh.getLastRow(), 5);
+  const nikUp = String(ev.nik || '').toUpperCase().trim();
+  const dateStr = ev.date || Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+
+  let targetRow = -1;
+  if (lastRow >= 6) {
+    const data = sh.getRange(6, 1, lastRow - 5, 21).getValues();
+    for (let i = 0; i < data.length; i++) {
+      const rDate = data[i][1] instanceof Date ? Utilities.formatDate(data[i][1], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(data[i][1]);
+      if (rDate === dateStr && String(data[i][2]).toUpperCase().trim() === nikUp) {
+        targetRow = 6 + i;
+        break;
+      }
+    }
+  }
+
+  if (targetRow === -1) {
+    const master = readEmployees_().find(x => x.nik.toUpperCase() === nikUp) || {};
+    targetRow = lastRow + 1;
+    sh.getRange(targetRow, 1, 1, 21).setValues([[
+      targetRow - 5, dateStr, nikUp, master.nama || nikUp, ev.divisi || master.jabatan || '',
+      ev.shiftCode || master.shift || 'P', master.jadwalMasuk || '08:00', master.jadwalKeluar || '16:00',
+      '-', '', '-', '', '-', '', '-', '', '-', '-', 'Tidak Hadir', ev.location || '', ev.device || ''
+    ]]);
+  }
+
+  if (ev.type === 'in') {
+    sh.getRange(targetRow, 9).setValue(ev.time);
+    if (photoUrl) sh.getRange(targetRow, 10).setValue(photoUrl);
+    sh.getRange(targetRow, 19).setValue('Hadir');
+  } else if (ev.type === 'breakStart') {
+    sh.getRange(targetRow, 11).setValue(ev.time);
+    if (photoUrl) sh.getRange(targetRow, 12).setValue(photoUrl);
+  } else if (ev.type === 'breakEnd') {
+    sh.getRange(targetRow, 13).setValue(ev.time);
+    if (photoUrl) sh.getRange(targetRow, 14).setValue(photoUrl);
+  } else if (ev.type === 'out') {
+    sh.getRange(targetRow, 15).setValue(ev.time);
+    if (photoUrl) sh.getRange(targetRow, 16).setValue(photoUrl);
+  }
+  sh.getRange(targetRow, 20).setValue(ev.location || '');
+  sh.getRange(targetRow, 21).setValue(ev.device || '');
+}
+
+function readTodayAttendances_(todayStr) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_PRESENSI);
+  const lastRow = sh.getLastRow();
+  if (lastRow < 6) return [];
+  const data = sh.getRange(6, 1, lastRow - 5, 21).getValues();
+  const out = [];
+  data.forEach(r => {
+    const rDate = r[1] instanceof Date ? Utilities.formatDate(r[1], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(r[1]);
+    if (rDate === todayStr) {
+      out.push({
+        nik: String(r[2] || '').trim(),
+        checkIn: String(r[8] || '-'), photoIn: String(r[9] || ''),
+        breakStart: String(r[10] || '-'), photoBreakStart: String(r[11] || ''),
+        breakEnd: String(r[12] || '-'), photoBreakEnd: String(r[13] || ''),
+        checkOut: String(r[14] || '-'), photoOut: String(r[15] || ''),
+        totalJam: String(r[17] || '-'), status: String(r[18] || 'Tidak Hadir')
+      });
+    }
+  });
+  return out;
+}
+
+function readEmployeeHistory_(nikUp) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_PRESENSI);
+  const lastRow = sh.getLastRow();
+  if (lastRow < 6) return [];
+  const data = sh.getRange(6, 1, lastRow - 5, 21).getValues();
+  const list = [];
+  for (let i = data.length - 1; i >= 0; i--) {
+    const r = data[i];
+    if (String(r[2] || '').toUpperCase().trim() === nikUp) {
+      const rDate = r[1] instanceof Date ? Utilities.formatDate(r[1], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(r[1]);
+      list.push({
+        tanggal: rDate, shift: String(r[5] || '-'),
+        checkIn: String(r[8] || '-'), checkOut: String(r[14] || '-'),
+        totalJam: String(r[17] || '-'), status: String(r[18] || '-')
+      });
+    }
+  }
+  return list.slice(0, 31);
+}
+
+function parseJsonSafe_(str, fallback) {
+  try { return str ? JSON.parse(str) : fallback; } catch (e) { return fallback; }
+}
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+function copyAppsScriptCode() {
+  const el = document.getElementById('appsScriptCodeArea');
+  if (!el) return;
+  const text = el.value;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('Kode Apps Script berhasil disalin!', 'success');
+    }).catch(() => {
+      el.select();
+      document.execCommand('copy');
+      showToast('Kode Apps Script berhasil disalin!', 'success');
+    });
+  } else {
+    el.select();
+    document.execCommand('copy');
+    showToast('Kode Apps Script berhasil disalin!', 'success');
+  }
+}
+
 // ════════════════════════════════════════════════════════════════════════════
 // INISIALISASI UTAMA
 // ════════════════════════════════════════════════════════════════════════════
@@ -3570,6 +3914,8 @@ function init() {
   document.getElementById('sheetNameInput').value = cfg.sheetName || 'Presensi_Harian';
   document.getElementById('sheetRangeInput').value = cfg.sheetRange || 'A5:U100';
   document.getElementById('adminPinInput').value = cfg.adminPin || '8888';
+  const scriptEl = document.getElementById('appsScriptCodeArea');
+  if (scriptEl) scriptEl.value = APPS_SCRIPT_TEMPLATE;
   updateWebAppBanner();
 
   if (!loadEmployees()) {
