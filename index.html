@@ -245,7 +245,15 @@
 
     .mirror-video { transform: scaleX(-1); }
 
-    /* Sticky kolom nama karyawan di matriks jadwal bulanan */
+    /* Sticky kolom nama karyawan di matriks jadwal bulanan (Android & iOS smooth scroll) */
+    .roster-scroll {
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+      overscroll-behavior: contain;
+    }
+    .roster-table button, .roster-table select {
+      touch-action: manipulation;
+    }
     .roster-table th.sticky-col,
     .roster-table td.sticky-col {
       position: sticky;
@@ -643,59 +651,59 @@
   <div id="modal-schedule" class="hidden absolute inset-0 z-30 flex flex-col bg-[var(--background)] overflow-hidden">
     <div class="fade-in flex-1 flex flex-col bg-[var(--background)] overflow-hidden">
       <!-- Header Modal -->
-      <div class="flex items-center justify-between px-5 py-3.5 bg-[#0E4194] text-white border-b-2 border-[#111111] flex-shrink-0">
-        <div>
-          <h2 class="text-base font-bold">Master Jadwal Bulanan per Divisi</h2>
-          <p class="text-[11px] text-[#FFD426] font-semibold">Atur jadwal per karyawan dalam satu divisi (P, S, LS, OFF, CUTI)</p>
+      <div class="flex items-center justify-between px-3.5 py-2 bg-[var(--content)] border-b-2 border-[var(--border)] flex-shrink-0">
+        <div class="min-w-0">
+          <h2 class="text-sm font-extrabold truncate">Master Jadwal Bulanan</h2>
+          <p class="text-[10px] text-[var(--muted-foreground)] font-semibold truncate">Ketuk kode tanggal untuk ganti (P / S / LS / OFF / CUTI)</p>
         </div>
-        <button onclick="closeModal('schedule')" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer text-white text-lg font-bold">&times;</button>
+        <button onclick="closeModal('schedule')" class="w-7 h-7 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-center cursor-pointer text-[var(--foreground)] text-base font-bold flex-shrink-0">&times;</button>
       </div>
 
       <!-- Mode Sub-Tab: Matriks Bulanan vs Pengaturan Jam Shift -->
-      <div class="px-4 py-2.5 border-b-2 border-[var(--card-border)] bg-[var(--card)] flex items-center justify-between gap-2 flex-shrink-0 flex-wrap">
-        <div class="flex gap-1.5 bg-[var(--content)] p-1 rounded-xl border border-[var(--border)]">
-          <button type="button" id="subTabRosterBtn" onclick="switchScheduleSubTab('roster')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">
-            📅 Matriks Bulanan
+      <div class="px-3 py-2 border-b-2 border-[var(--card-border)] bg-[var(--card)] flex items-center justify-between gap-2 flex-shrink-0 flex-wrap">
+        <div class="flex gap-1 bg-[var(--content)] p-1 rounded-xl border border-[var(--border)]">
+          <button type="button" id="subTabRosterBtn" onclick="switchScheduleSubTab('roster')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">
+            📅 Matriks
           </button>
-          <button type="button" id="subTabHoursBtn" onclick="switchScheduleSubTab('hours')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            ⏰ Jam & Toleransi Divisi
+          <button type="button" id="subTabHoursBtn" onclick="switchScheduleSubTab('hours')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            ⏰ Jam Shift
           </button>
         </div>
 
         <div id="rosterMonthSelectorWrap" class="flex items-center gap-1.5">
-          <input type="month" id="rosterMonthInput" onchange="onRosterMonthChange()" class="px-2.5 py-1.5 text-xs font-extrabold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] cursor-pointer" />
+          <input type="month" id="rosterMonthInput" onchange="onRosterMonthChange()" class="px-2 py-1 text-[11px] font-extrabold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] cursor-pointer" />
         </div>
       </div>
 
       <!-- Tab Pilihan Divisi -->
-      <div class="px-4 py-2.5 border-b-2 border-[var(--card-border)] bg-[var(--card)] flex gap-2 overflow-x-auto scrollbar-hide flex-shrink-0" id="divisionTabsContainer"></div>
+      <div class="px-3 py-2 border-b-2 border-[var(--card-border)] bg-[var(--card)] flex gap-1.5 overflow-x-auto scrollbar-hide flex-shrink-0" id="divisionTabsContainer"></div>
 
       <!-- PANEL A: MATRIKS ROSTER BULANAN PER KARYAWAN DI DIVISI TERPILIH -->
-      <div id="schedulePanelRoster" class="flex-1 flex flex-col overflow-hidden">
+      <div id="schedulePanelRoster" class="flex-1 flex flex-col overflow-hidden min-h-0">
         <!-- Toolbar Cepat & Legenda Kode -->
-        <div class="px-4 py-2.5 border-b-2 border-[var(--card-border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
-          <div class="flex items-center gap-1.5 flex-wrap text-[10px] font-extrabold">
-            <span class="px-2 py-0.5 rounded-full shift-badge-P">P = Pagi</span>
-            <span class="px-2 py-0.5 rounded-full shift-badge-S">S = Siang</span>
-            <span class="px-2 py-0.5 rounded-full shift-badge-LS">LS = Long Shift</span>
-            <span class="px-2 py-0.5 rounded-full shift-badge-OFF">OFF = Libur</span>
-            <span class="px-2 py-0.5 rounded-full shift-badge-CUTI">CUTI = Cuti</span>
+        <div class="px-3 py-1.5 border-b-2 border-[var(--card-border)] bg-[var(--content)] flex items-center justify-between gap-2 flex-shrink-0 overflow-x-auto scrollbar-hide">
+          <div class="flex items-center gap-1 flex-shrink-0 text-[9.5px] font-extrabold">
+            <span class="px-1.5 py-0.5 rounded-full shift-badge-P">P</span>
+            <span class="px-1.5 py-0.5 rounded-full shift-badge-S">S</span>
+            <span class="px-1.5 py-0.5 rounded-full shift-badge-LS">LS</span>
+            <span class="px-1.5 py-0.5 rounded-full shift-badge-OFF">OFF</span>
+            <span class="px-1.5 py-0.5 rounded-full shift-badge-CUTI">CUTI</span>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="autoDistributeDivisionPattern()" class="px-3 py-1.5 rounded-xl border-2 border-[var(--border)] bg-[#FFD426] text-[#111111] text-[11px] font-extrabold jr-btn cursor-pointer" title="Isi otomatis rotasi P / S / OFF untuk semua anggota divisi bulan ini">
-              ✨ Isi Pola Otomatis (P/S/OFF)
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button type="button" onclick="scrollRosterToToday()" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[10px] font-extrabold cursor-pointer">
+              📍 Hari Ini
+            </button>
+            <button type="button" onclick="autoDistributeDivisionPattern()" class="px-2.5 py-1 rounded-lg border-2 border-[var(--border)] bg-[#FFD426] text-[#111111] text-[10px] font-extrabold jr-btn cursor-pointer" title="Isi otomatis rotasi P / S / OFF untuk semua anggota divisi bulan ini">
+              ✨ Pola Otomatis
             </button>
           </div>
         </div>
 
         <!-- Tabel Matriks Scrollable Horizontal & Vertikal -->
-        <div class="flex-1 overflow-auto p-3">
-          <div id="monthlyRosterMatrixContainer" class="rounded-2xl border-2 border-[var(--border)] bg-[var(--card)] overflow-x-auto shadow-sm">
+        <div class="flex-1 overflow-auto p-2.5 roster-scroll min-h-0">
+          <div id="monthlyRosterMatrixContainer" class="rounded-2xl border-2 border-[var(--border)] bg-[var(--card)] overflow-x-auto roster-scroll shadow-sm">
             <!-- Dirender oleh JS -->
           </div>
-          <p class="text-[11px] text-[var(--muted-foreground)] mt-2.5 px-1 font-medium">
-            💡 <strong>Tips:</strong> Klik kotak tanggal untuk mengganti kode jadwal secara berurutan (<code class="font-mono font-bold">P → S → LS → OFF → CUTI</code>), atau pilih langsung dari daftar.
-          </p>
         </div>
       </div>
 
@@ -713,8 +721,8 @@
       </div>
 
       <!-- Footer Simpan -->
-      <div class="px-5 py-3 border-t-2 border-[var(--border)] bg-[var(--card)] flex gap-2 flex-shrink-0">
-        <button onclick="saveMasterScheduleAll()" class="flex-1 py-3.5 text-sm font-extrabold rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer">
+      <div class="px-3 py-2 border-t-2 border-[var(--border)] bg-[var(--card)] flex gap-2 flex-shrink-0">
+        <button onclick="saveMasterScheduleAll()" class="flex-1 py-2.5 text-xs font-extrabold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer">
           💾 Simpan Master Jadwal & Sinkronkan
         </button>
       </div>
@@ -1456,6 +1464,16 @@ function openDivisionScheduleModal() {
   switchScheduleSubTab('roster');
   renderDivisionScheduleModal();
   openModal('schedule');
+  setTimeout(scrollRosterToToday, 80);
+}
+
+function scrollRosterToToday() {
+  const th = document.getElementById('rosterTodayHeaderCell');
+  const container = document.getElementById('monthlyRosterMatrixContainer');
+  if (th && container) {
+    const offset = Math.max(0, th.offsetLeft - 140);
+    container.scrollTo({ left: offset, behavior: 'smooth' });
+  }
 }
 
 function switchScheduleSubTab(subTab) {
@@ -1559,7 +1577,7 @@ function renderMonthlyRosterMatrix() {
     const isSunday = dt.getDay() === 0;
     const isToday = isCurrentMonth && d === todayDay;
     headerDaysHtml += `
-      <th class="px-1 py-2 text-center border-b-2 border-r border-[var(--card-border)] min-w-[44px] ${isToday ? 'bg-[#FFD426]/40' : ''}">
+      <th ${isToday ? 'id="rosterTodayHeaderCell"' : ''} class="px-0.5 py-1.5 text-center border-b-2 border-r border-[var(--card-border)] min-w-[38px] ${isToday ? 'bg-[#FFD426]/40' : ''}">
         <span class="block text-[9px] font-bold ${isSunday ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]'}">${dayName}</span>
         <span class="block text-xs font-mono font-extrabold ${isToday ? 'text-[#F25019]' : ''}">${d}</span>
       </th>
@@ -1590,7 +1608,7 @@ function renderMonthlyRosterMatrix() {
           <button type="button"
             onclick="cycleEmployeeDayCode('${nik}', ${d})"
             title="${emp.nama} • Tgl ${d}: ${meta.label} (Klik untuk ganti)"
-            class="w-9 h-7 rounded-lg text-[10px] font-mono font-extrabold cursor-pointer transition-transform active:scale-90 ${meta.badgeClass}">
+            class="w-8 h-7 rounded-lg text-[10px] font-mono font-extrabold cursor-pointer transition-transform active:scale-90 ${meta.badgeClass}">
             ${code}
           </button>
         </td>
@@ -1599,7 +1617,7 @@ function renderMonthlyRosterMatrix() {
 
     return `
       <tr class="hover:bg-[var(--content)]/40">
-        <td class="sticky-col px-3 py-2 border-b border-r-2 border-[var(--card-border)] min-w-[145px] max-w-[165px]">
+        <td class="sticky-col px-2 py-1.5 border-b border-r-2 border-[var(--card-border)] min-w-[116px] max-w-[132px]">
           <div class="flex items-center justify-between gap-1">
             <div class="min-w-0">
               <p class="text-xs font-extrabold truncate">${escapeHtml(emp.nama)}</p>
@@ -1627,7 +1645,7 @@ function renderMonthlyRosterMatrix() {
     <table class="roster-table w-full border-collapse text-left">
       <thead class="bg-[var(--content)]">
         <tr>
-          <th class="sticky-col px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider border-b-2 border-r-2 border-[var(--card-border)] min-w-[145px]">
+          <th class="sticky-col px-2 py-1.5 text-[10px] font-extrabold uppercase tracking-wider border-b-2 border-r-2 border-[var(--card-border)] min-w-[116px]">
             Karyawan (${divMembers.length})
           </th>
           ${headerDaysHtml}
@@ -2399,22 +2417,28 @@ async function syncNowWithSheets(isKiosk = false) {
           saveMonthlyRosterToStorage();
         }
 
-        if (Array.isArray(data.employees) && data.employees.length > 0) {
-          employees = data.employees.map(remoteEmp => {
-            const local = employees.find(e => e.nik.toUpperCase() === remoteEmp.nik.toUpperCase());
+        if (Array.isArray(data.employees)) {
+          employees = data.employees.map((remoteEmp, idx) => {
             const merged = {
-              ...remoteEmp,
-              jabatan: normalizeDivisionName(remoteEmp.jabatan || (local && local.jabatan) || 'Kitchen'),
-              checkIn: local ? local.checkIn : '-',
-              breakStart: local ? local.breakStart : '-',
-              breakEnd: local ? local.breakEnd : '-',
-              checkOut: local ? local.checkOut : '-',
-              totalJam: local ? local.totalJam : '-',
-              status: local ? local.status : 'Tidak Hadir',
-              photoIn: local ? local.photoIn : '',
-              photoBreakStart: local ? local.photoBreakStart : '',
-              photoBreakEnd: local ? local.photoBreakEnd : '',
-              photoOut: local ? local.photoOut : ''
+              no: remoteEmp.no || idx + 1,
+              nik: String(remoteEmp.nik || '').trim(),
+              nama: String(remoteEmp.nama || '').trim(),
+              jabatan: normalizeDivisionName(remoteEmp.jabatan || 'Kitchen'),
+              shift: normalizeShiftCode(remoteEmp.shift || 'P'),
+              pin: String(remoteEmp.pin || '123456').trim(),
+              noHp: String(remoteEmp.noHp || '').trim(),
+              jadwalMasuk: remoteEmp.jadwalMasuk || '08:00',
+              jadwalKeluar: remoteEmp.jadwalKeluar || '16:00',
+              checkIn: '-',
+              breakStart: '-',
+              breakEnd: '-',
+              checkOut: '-',
+              totalJam: '-',
+              status: 'Tidak Hadir',
+              photoIn: '',
+              photoBreakStart: '',
+              photoBreakEnd: '',
+              photoOut: ''
             };
             const eff = getEffectiveScheduleForEmployee(merged);
             merged.shift = eff.code;
@@ -2425,19 +2449,31 @@ async function syncNowWithSheets(isKiosk = false) {
         }
 
         if (Array.isArray(data.todayAttendances)) {
-          data.todayAttendances.forEach(att => {
-            const emp = employees.find(e => e.nik.toUpperCase() === att.nik.toUpperCase());
-            if (emp) {
-              if (att.checkIn && att.checkIn !== '-') emp.checkIn = att.checkIn;
-              if (att.photoIn) emp.photoIn = att.photoIn;
-              if (att.breakStart && att.breakStart !== '-') emp.breakStart = att.breakStart;
-              if (att.photoBreakStart) emp.photoBreakStart = att.photoBreakStart;
-              if (att.breakEnd && att.breakEnd !== '-') emp.breakEnd = att.breakEnd;
-              if (att.photoBreakEnd) emp.photoBreakEnd = att.photoBreakEnd;
-              if (att.checkOut && att.checkOut !== '-') emp.checkOut = att.checkOut;
-              if (att.photoOut) emp.photoOut = att.photoOut;
-              if (att.totalJam && att.totalJam !== '-') emp.totalJam = att.totalJam;
-              if (att.status) emp.status = att.status;
+          const attMap = new Map(data.todayAttendances.map(a => [String(a.nik || '').toUpperCase().trim(), a]));
+          employees.forEach(emp => {
+            const att = attMap.get(emp.nik.toUpperCase().trim());
+            if (att) {
+              emp.checkIn = att.checkIn && att.checkIn !== '' ? att.checkIn : '-';
+              emp.photoIn = att.photoIn || '';
+              emp.breakStart = att.breakStart && att.breakStart !== '' ? att.breakStart : '-';
+              emp.photoBreakStart = att.photoBreakStart || '';
+              emp.breakEnd = att.breakEnd && att.breakEnd !== '' ? att.breakEnd : '-';
+              emp.photoBreakEnd = att.photoBreakEnd || '';
+              emp.checkOut = att.checkOut && att.checkOut !== '' ? att.checkOut : '-';
+              emp.photoOut = att.photoOut || '';
+              emp.totalJam = att.totalJam && att.totalJam !== '' ? att.totalJam : '-';
+              emp.status = att.status || 'Tidak Hadir';
+            } else {
+              emp.checkIn = '-';
+              emp.breakStart = '-';
+              emp.breakEnd = '-';
+              emp.checkOut = '-';
+              emp.totalJam = '-';
+              emp.status = 'Tidak Hadir';
+              emp.photoIn = '';
+              emp.photoBreakStart = '';
+              emp.photoBreakEnd = '';
+              emp.photoOut = '';
             }
           });
         }
@@ -3313,12 +3349,19 @@ async function saveEmployee() {
 
 async function deleteEmployee(idx) {
   const target = employees[idx];
+  if (!target) return;
   employees.splice(idx, 1);
   saveEmployees();
   populateLoginDatalist();
   rebuildFilters();
   filterData();
   showToast(`${target.nama} (${target.nik}) dihapus`, 'success');
+
+  pushPayloadToSheets({
+    action: 'delete_employees',
+    niks: [target.nik],
+    date: new Date().toISOString().slice(0, 10)
+  }, true);
 }
 
 async function resetTodayAttendance() {
@@ -3339,6 +3382,11 @@ async function resetTodayAttendance() {
   filterData();
   if (loggedInUser) renderEmployeeDashboard();
   showToast('Absensi hari ini telah direset', 'success');
+
+  pushPayloadToSheets({
+    action: 'reset_today',
+    date: new Date().toISOString().slice(0, 10)
+  }, true);
 }
 
 function openKioskToolsMenu() {
@@ -3628,7 +3676,24 @@ function selectMode() { inSelectMode = true; selectedIds.clear(); document.getEl
 function exitSelectMode() { inSelectMode = false; selectedIds.clear(); document.getElementById('selectBar').classList.add('hidden'); filterData(); }
 function toggleSelect(idx) { if (selectedIds.has(idx)) selectedIds.delete(idx); else selectedIds.add(idx); document.getElementById('selectedCount').textContent = selectedIds.size; document.getElementById('bulkDelBtn').disabled = selectedIds.size === 0; renderCards(document.getElementById('searchInput').value.trim().toLowerCase()); }
 function selectAllVisible() { filtered.forEach(e => selectedIds.add(employees.indexOf(e))); document.getElementById('selectedCount').textContent = selectedIds.size; document.getElementById('bulkDelBtn').disabled = false; renderCards(document.getElementById('searchInput').value.trim().toLowerCase()); }
-function bulkDelete() { [...selectedIds].sort((a, b) => b - a).forEach(i => employees.splice(i, 1)); selectedIds.clear(); exitSelectMode(); saveEmployees(); populateLoginDatalist(); rebuildFilters(); filterData(); showToast('Karyawan terpilih dihapus', 'success'); }
+function bulkDelete() {
+  const niksToDelete = [...selectedIds].map(i => employees[i] && employees[i].nik).filter(Boolean);
+  [...selectedIds].sort((a, b) => b - a).forEach(i => employees.splice(i, 1));
+  selectedIds.clear();
+  exitSelectMode();
+  saveEmployees();
+  populateLoginDatalist();
+  rebuildFilters();
+  filterData();
+  showToast('Karyawan terpilih dihapus', 'success');
+  if (niksToDelete.length > 0) {
+    pushPayloadToSheets({
+      action: 'delete_employees',
+      niks: niksToDelete,
+      date: new Date().toISOString().slice(0, 10)
+    }, true);
+  }
+}
 
 const ADMIN_INNER_PANELS = ['schedule', 'import', 'add', 'detail', 'export', 'kiosktools'];
 
@@ -3748,6 +3813,16 @@ function doPost(e) {
       return jsonOut_({ ok: true });
     }
 
+    if (action === 'delete_employees' && Array.isArray(body.niks)) {
+      deleteEmployeesEverywhere_(body.niks, body.date);
+      return jsonOut_({ ok: true });
+    }
+
+    if (action === 'reset_today') {
+      resetTodayRows_(body.date);
+      return jsonOut_({ ok: true });
+    }
+
     if (action === 'save_monthly_roster') {
       if (body.divisionSchedules) setSystemSetting_('DIVISION_SCHEDULES', JSON.stringify(body.divisionSchedules));
       if (body.monthlyRoster) setSystemSetting_('MONTHLY_ROSTER', JSON.stringify(body.monthlyRoster));
@@ -3822,13 +3897,15 @@ function setSystemSetting_(key, val) {
 }
 
 function readEmployees_() {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_MASTER);
-  const rows = sh.getDataRange().getValues();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const shM = ss.getSheetByName(SHEET_MASTER);
+  const rows = shM.getDataRange().getValues();
   const list = [];
+  const masterMap = {};
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
     if (!r[1] && !r[2]) continue;
-    list.push({
+    const emp = {
       no: Number(r[0]) || list.length + 1,
       nik: String(r[1] || '').trim(),
       nama: String(r[2] || '').trim(),
@@ -3838,9 +3915,79 @@ function readEmployees_() {
       noHp: String(r[6] || '').trim(),
       jadwalMasuk: String(r[7] || '08:00').trim(),
       jadwalKeluar: String(r[8] || '16:00').trim()
+    };
+    list.push(emp);
+    masterMap[emp.nik.toUpperCase()] = true;
+  }
+
+  // Jika ada karyawan di Presensi_Harian hari ini yang belum di Master_Karyawan, ikutkan
+  const shP = ss.getSheetByName(SHEET_PRESENSI);
+  const lastRow = shP.getLastRow();
+  if (lastRow >= 6) {
+    const todayStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+    const pData = shP.getRange(6, 1, lastRow - 5, 21).getValues();
+    pData.forEach(r => {
+      const rDate = r[1] instanceof Date ? Utilities.formatDate(r[1], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(r[1]);
+      const nik = String(r[2] || '').trim();
+      if (rDate === todayStr && nik && !masterMap[nik.toUpperCase()]) {
+        masterMap[nik.toUpperCase()] = true;
+        list.push({
+          no: list.length + 1,
+          nik: nik,
+          nama: String(r[3] || nik).trim(),
+          jabatan: String(r[4] || 'Kitchen').trim(),
+          shift: String(r[5] || 'P').trim(),
+          pin: '123456',
+          noHp: '',
+          jadwalMasuk: String(r[6] || '08:00').trim(),
+          jadwalKeluar: String(r[7] || '16:00').trim()
+        });
+      }
     });
   }
   return list;
+}
+
+function deleteEmployeesEverywhere_(niks, dateStr) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const targetSet = {};
+  niks.forEach(n => { targetSet[String(n || '').toUpperCase().trim()] = true; });
+
+  const shM = ss.getSheetByName(SHEET_MASTER);
+  const mRows = shM.getDataRange().getValues();
+  for (let i = mRows.length - 1; i >= 1; i--) {
+    if (targetSet[String(mRows[i][1] || '').toUpperCase().trim()]) {
+      shM.deleteRow(i + 1);
+    }
+  }
+
+  const shP = ss.getSheetByName(SHEET_PRESENSI);
+  const lastRow = shP.getLastRow();
+  if (lastRow >= 6) {
+    const tDate = dateStr || Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+    const pData = shP.getRange(6, 1, lastRow - 5, 3).getValues();
+    for (let i = pData.length - 1; i >= 0; i--) {
+      const rDate = pData[i][1] instanceof Date ? Utilities.formatDate(pData[i][1], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(pData[i][1]);
+      const rNik = String(pData[i][2] || '').toUpperCase().trim();
+      if (rDate === tDate && targetSet[rNik]) {
+        shP.deleteRow(6 + i);
+      }
+    }
+  }
+}
+
+function resetTodayRows_(dateStr) {
+  const shP = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_PRESENSI);
+  const lastRow = shP.getLastRow();
+  if (lastRow < 6) return;
+  const tDate = dateStr || Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  const pData = shP.getRange(6, 1, lastRow - 5, 2).getValues();
+  for (let i = pData.length - 1; i >= 0; i--) {
+    const rDate = pData[i][1] instanceof Date ? Utilities.formatDate(pData[i][1], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(pData[i][1]);
+    if (rDate === tDate) {
+      shP.deleteRow(6 + i);
+    }
+  }
 }
 
 function upsertEmployee_(emp) {
