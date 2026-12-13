@@ -2,7 +2,11 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0E4194">
   <title>Absensi Jiwa Raga</title>
   <link rel="icon" type="image/jpeg" href="https://lh3.googleusercontent.com/d/1zK4jHesgL9pjVOHFlvAQCGYsf14a5k6J=w128">
   <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1zK4jHesgL9pjVOHFlvAQCGYsf14a5k6J=w256">
@@ -226,8 +230,13 @@
     .scrollbar-hide::-webkit-scrollbar { display: none; }
     .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
     .toast { animation: fadeIn 0.3s ease-out; }
-    .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom, 0px), 14px); }
+    .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px); }
     .safe-top { padding-top: max(env(safe-area-inset-top, 0px), 0px); }
+    .h-mobile-screen { height: 100vh; height: 100dvh; }
+    main, .overflow-y-auto, .overflow-auto { -webkit-overflow-scrolling: touch; }
+    @media (max-width: 768px) {
+      input:not([type="checkbox"]):not([type="radio"]), textarea { font-size: 16px !important; }
+    }
 
     #qr-reader { border: none !important; border-radius: 16px; overflow: hidden; background: #000; }
     #qr-reader video { object-fit: cover !important; border-radius: 16px; width: 100% !important; }
@@ -261,7 +270,7 @@
     })();
   </script>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0 flex flex-col h-screen overflow-hidden">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0 flex flex-col h-mobile-screen overflow-hidden">
 
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <!-- 1. LOGIN SCREEN (Untuk Perangkat Karyawan Pribadi) -->
@@ -338,7 +347,7 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <!-- 2. MODE KARYAWAN PRIBADI (PERSONAL DEVICE VIEW) -->
   <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <div id="view-employee" class="hidden flex-1 flex flex-col h-screen overflow-hidden jiwa-bg-app">
+  <div id="view-employee" class="hidden flex-1 flex flex-col h-mobile-screen overflow-hidden jiwa-bg-app">
     <!-- Header Akun Karyawan -->
     <header class="bg-[#0E4194] text-white border-b-[3px] border-[#111111] px-4 py-3 safe-top flex-shrink-0 shadow-sm">
       <div class="flex items-center justify-between gap-3">
@@ -504,11 +513,14 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <!-- 3. MODE KIOS / ADMIN / PENGAWAS (SUPERVISOR & ALL-EMPLOYEES VIEW) -->
   <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <div id="view-kiosk" class="hidden flex-1 flex flex-col h-screen overflow-hidden jiwa-bg-app">
+  <div id="view-kiosk" class="hidden flex-1 flex flex-col h-mobile-screen overflow-hidden jiwa-bg-app">
     <header class="sticky top-0 z-30 bg-[#0E4194] text-white border-b-[3px] border-[#111111] safe-top">
-      <div class="flex items-center justify-between px-4 py-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 jiwa-logo-wrap" title="Absensi Jiwa Raga">
+      <div class="flex items-center justify-between px-3 py-2.5 gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button onclick="switchToEmployeeMode()" class="w-9 h-9 rounded-xl bg-[#FBBF18] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0_#111111] active:translate-x-[1px] active:translate-y-[1px] flex items-center justify-center flex-shrink-0 cursor-pointer" title="Kembali" aria-label="Kembali">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="w-8 h-8 jiwa-logo-wrap" title="Absensi Jiwa Raga">
             <img
               src="https://lh3.googleusercontent.com/d/1zK4jHesgL9pjVOHFlvAQCGYsf14a5k6J=w256"
               alt="Logo Jiwa Raga"
@@ -517,14 +529,11 @@
             />
           </div>
           <div class="min-w-0">
-            <h1 class="text-base font-bold leading-tight truncate text-white">Jiwa Raga • Kios</h1>
-            <p id="kioskSyncStatusText" class="text-[11px] text-[#FFD426] font-semibold leading-tight truncate">Siap Sinkronisasi</p>
+            <h1 class="text-sm sm:text-base font-bold leading-tight truncate text-white">Mode Admin</h1>
+            <p id="kioskSyncStatusText" class="text-[10px] sm:text-[11px] text-[#FFD426] font-semibold leading-tight truncate">Siap Sinkronisasi</p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 flex-shrink-0">
-          <button onclick="switchToEmployeeMode()" class="px-2.5 py-1.5 rounded-xl bg-[#FFD426] text-[#111111] border-2 border-[#111111] text-xs font-extrabold jr-btn cursor-pointer flex items-center gap-1" title="Kembali ke Mode Karyawan">
-            <span>👤 Mode HP</span>
-          </button>
+        <div class="flex items-center gap-1 flex-shrink-0">
           <button onclick="syncNowWithSheets(true)" id="kioskSyncBtn" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 flex items-center justify-center cursor-pointer text-white" title="Sync Google Sheets">
             <svg id="kioskSyncIcon" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           </button>
@@ -613,12 +622,12 @@
     </header>
 
     <!-- List Seluruh Karyawan (Admin/Kios) -->
-    <main id="employeeList" class="flex-1 overflow-y-auto px-3 py-3 space-y-3 pb-28"></main>
+    <main id="employeeList" class="flex-1 overflow-y-auto px-3 py-3 space-y-2.5 pb-20"></main>
 
     <!-- Empty State -->
-    <div id="emptyState" class="hidden flex-1 flex-col items-center justify-center px-6 pb-28">
+    <div id="emptyState" class="hidden flex-1 flex-col items-center justify-center px-6 pb-20">
       <div class="jr-card-lg rounded-3xl p-6 flex flex-col items-center text-center max-w-xs">
-        <svg class="w-16 h-16 text-[var(--muted-foreground)] opacity-50 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-14 h-14 text-[var(--muted-foreground)] opacity-50 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
         </svg>
         <p class="text-sm font-extrabold text-[var(--foreground)]">Data karyawan tidak ditemukan</p>
@@ -626,32 +635,32 @@
       </div>
     </div>
 
-    <!-- Bottom Action Bar (Kios) -->
-    <div class="fixed bottom-0 left-0 right-0 z-40 bg-[var(--card)] border-t-[3px] border-[#111111] safe-bottom">
-      <div class="grid grid-cols-5 items-center px-1 py-2 max-w-md mx-auto">
-        <button onclick="openDivisionScheduleModal()" class="flex flex-col items-center gap-0.5 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
-          <svg class="w-5 h-5 text-[#F25019]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <span class="text-[10px] text-[var(--foreground)] font-extrabold">Jadwal</span>
+    <!-- Compact Bottom Action Bar (Mode Admin) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[var(--card)] border-t-2 border-[#111111] safe-bottom">
+      <div class="grid grid-cols-5 items-center px-1.5 py-1 max-w-md mx-auto">
+        <button onclick="openDivisionScheduleModal()" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer hover:bg-[var(--content)] active:scale-95 transition-transform">
+          <svg class="w-[18px] h-[18px] text-[#F25019]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="text-[9.5px] text-[var(--foreground)] font-extrabold leading-none">Jadwal</span>
         </button>
-        <button onclick="openModal('import')" class="flex flex-col items-center gap-0.5 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
-          <svg class="w-5 h-5 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-          <span class="text-[10px] text-[var(--muted-foreground)] font-bold">Koneksi</span>
+        <button onclick="openModal('import')" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer hover:bg-[var(--content)] active:scale-95 transition-transform">
+          <svg class="w-[18px] h-[18px] text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          <span class="text-[9.5px] text-[var(--muted-foreground)] font-bold leading-none">Koneksi</span>
         </button>
         <div class="flex justify-center">
-          <button onclick="openAddEmployeeModal()" class="flex items-center justify-center w-14 h-14 -mt-7 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer" title="Tambah Karyawan">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+          <button onclick="openAddEmployeeModal()" class="flex items-center justify-center w-11 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] border-2 border-[#111111] shadow-[2px_2px_0_var(--ink-shadow)] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer" title="Tambah Karyawan" aria-label="Tambah Karyawan">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" d="M12 4v16m8-8H4"/></svg>
           </button>
         </div>
-        <button onclick="openModal('export')" class="flex flex-col items-center gap-0.5 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
-          <svg class="w-5 h-5 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          <span class="text-[10px] text-[var(--muted-foreground)] font-bold">Export</span>
+        <button onclick="openModal('export')" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer hover:bg-[var(--content)] active:scale-95 transition-transform">
+          <svg class="w-[18px] h-[18px] text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span class="text-[9.5px] text-[var(--muted-foreground)] font-bold leading-none">Export</span>
         </button>
-        <button onclick="openKioskToolsMenu()" class="flex flex-col items-center gap-0.5 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
-          <svg class="w-5 h-5 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-          <span class="text-[10px] text-[var(--muted-foreground)] font-bold">Kelola</span>
+        <button onclick="openKioskToolsMenu()" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer hover:bg-[var(--content)] active:scale-95 transition-transform">
+          <svg class="w-[18px] h-[18px] text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          <span class="text-[9.5px] text-[var(--muted-foreground)] font-bold leading-none">Kelola</span>
         </button>
       </div>
-    </div>
+    </nav>
   </div>
 
   <!-- ════════════════════════════════════════════════════════════════════════ -->
