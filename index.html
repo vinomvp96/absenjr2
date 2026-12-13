@@ -6,86 +6,165 @@
   <title>Absensi Jiwa Raga</title>
   <link rel="icon" type="image/jpeg" href="https://lh3.googleusercontent.com/d/1zK4jHesgL9pjVOHFlvAQCGYsf14a5k6J=w128">
   <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1zK4jHesgL9pjVOHFlvAQCGYsf14a5k6J=w256">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>tailwind.config = { darkMode: "class" };</script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root {
-      --background: #f8fafc;
-      --foreground: #0f172a;
-      --card: #ffffff;
-      --card-border: #e2e8f0;
-      --content: #f1f5f9;
-      --border: #cbd5e1;
-      --primary: #0f172a;
+      --background: #EFE2CE;
+      --foreground: #111111;
+      --card: #FFF8EC;
+      --card-border: #111111;
+      --content: #E9D9BF;
+      --border: #111111;
+      --primary: #F25019;
       --primary-foreground: #ffffff;
-      --muted-foreground: #64748b;
-      --placeholder: #94a3b8;
-      --link: #2563eb;
-      --success: #16a34a;
-      --warning: #d97706;
-      --warning-bg: #fef3c7;
-      --error: #dc2626;
-      --highlight: #fde047;
-      --brand-amber: #f8b50e;
-      --brand-red: #df3b06;
+      --secondary-blue: #0E4194;
+      --accent-yellow: #FBBF18;
+      --accent-lime: #88B04B;
+      --accent-green: #106B3E;
+      --muted-foreground: #4F4639;
+      --placeholder: #857866;
+      --link: #0E4194;
+      --success: #106B3E;
+      --warning: #D97706;
+      --warning-bg: #FEF3C7;
+      --error: #D92D20;
+      --highlight: #FBBF18;
+      --brand-amber: #FBBF18;
+      --brand-red: #F25019;
+      --ink-shadow: #111111;
       --bg-pattern: url('https://lh3.googleusercontent.com/d/1fJcOyIqKoJIfgwYxsKEdQwvIzh97_oZZ=w1920');
       color-scheme: light;
     }
 
     html.dark {
-      --background: #09090b;
-      --foreground: #fafafa;
-      --card: #141417;
-      --card-border: #27272a;
-      --content: #1f1f23;
-      --border: #3f3f46;
-      --primary: #fafafa;
-      --primary-foreground: #09090b;
-      --muted-foreground: #a1a1aa;
-      --placeholder: #71717a;
-      --link: #60a5fa;
-      --success: #22c55e;
-      --warning: #fbbf24;
-      --warning-bg: rgba(234, 179, 8, 0.16);
-      --error: #ef4444;
-      --highlight: #eab308;
+      --background: #0B1938;
+      --foreground: #EFE2CE;
+      --card: #132652;
+      --card-border: #FBBF18;
+      --content: #1B336B;
+      --border: #2C4685;
+      --primary: #F25019;
+      --primary-foreground: #ffffff;
+      --secondary-blue: #38BDF8;
+      --accent-yellow: #FBBF18;
+      --accent-lime: #88B04B;
+      --accent-green: #22C55E;
+      --muted-foreground: #B8C4E0;
+      --placeholder: #7D8EB8;
+      --link: #FBBF18;
+      --success: #22C55E;
+      --warning: #FBBF18;
+      --warning-bg: rgba(251, 191, 24, 0.16);
+      --error: #F87171;
+      --highlight: #FBBF18;
+      --ink-shadow: #050A17;
       color-scheme: dark;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { overscroll-behavior: none; background-color: var(--background); color: var(--foreground); }
+    html, body {
+      overscroll-behavior: none;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      letter-spacing: -0.015em;
+    }
 
-    /* Background Pattern Jiwa Raga */
+    h1, h2, h3, .font-display {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .font-mono, code {
+      font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace !important;
+    }
+
+    .font-serif-accent {
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    /* Background Pattern Jiwa Raga Vintage Poster */
     .jiwa-bg-login {
-      background-color: var(--brand-amber);
+      background-color: #EFE2CE;
       background-image:
-        linear-gradient(rgba(255, 248, 225, 0.16), rgba(248, 181, 14, 0.25)),
+        radial-gradient(circle at 14% 16%, rgba(251, 191, 24, 0.38) 0%, transparent 46%),
+        radial-gradient(circle at 86% 84%, rgba(242, 80, 25, 0.20) 0%, transparent 48%),
+        linear-gradient(rgba(239, 226, 206, 0.72), rgba(239, 226, 206, 0.78)),
         var(--bg-pattern);
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
     }
     html.dark .jiwa-bg-login {
-      background-color: #09090b;
+      background-color: #0B1938;
       background-image:
-        linear-gradient(rgba(9, 9, 11, 0.80), rgba(9, 9, 11, 0.88)),
+        radial-gradient(circle at 18% 18%, rgba(242, 80, 25, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(14, 65, 148, 0.45) 0%, transparent 50%),
+        linear-gradient(rgba(11, 25, 56, 0.86), rgba(11, 25, 56, 0.92)),
         var(--bg-pattern);
     }
 
     .jiwa-bg-app {
-      background-color: #fef6dc;
+      background-color: var(--background);
       background-image:
-        linear-gradient(rgba(255, 250, 236, 0.74), rgba(254, 243, 199, 0.80)),
+        radial-gradient(circle at 8% 8%, rgba(251, 191, 24, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 92% 90%, rgba(136, 176, 75, 0.16) 0%, transparent 42%),
+        linear-gradient(rgba(239, 226, 206, 0.88), rgba(239, 226, 206, 0.92)),
         var(--bg-pattern);
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
     }
     html.dark .jiwa-bg-app {
-      background-color: #09090b;
+      background-color: #0B1938;
       background-image:
-        linear-gradient(rgba(9, 9, 11, 0.88), rgba(9, 9, 11, 0.92)),
+        radial-gradient(circle at 15% 10%, rgba(242, 80, 25, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(251, 191, 24, 0.08) 0%, transparent 45%),
+        linear-gradient(rgba(11, 25, 56, 0.90), rgba(11, 25, 56, 0.94)),
         var(--bg-pattern);
+    }
+
+    /* Retro 1930s Cartoon / Vintage Poster Cards & Buttons (Diagonal Ink Shadow) */
+    .jr-card {
+      background-color: var(--card);
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0 var(--ink-shadow);
+    }
+    .jr-card-lg {
+      background-color: var(--card);
+      border: 2.5px solid var(--border);
+      box-shadow: 5px 5px 0 var(--ink-shadow);
+    }
+    .jr-btn {
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0 var(--ink-shadow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+    }
+    .jr-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink-shadow);
+    }
+    .jr-pill {
+      border: 1.5px solid var(--border);
+      box-shadow: 2px 2px 0 var(--ink-shadow);
+    }
+    .jr-title-comic {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-weight: 800;
+      color: #FBBF18;
+      -webkit-text-stroke: 1.5px #111111;
+      text-shadow: 3px 3px 0 #111111;
+      letter-spacing: -0.03em;
+    }
+    html.dark .jr-title-comic {
+      color: #FBBF18;
+      -webkit-text-stroke: 1.2px #050A17;
+      text-shadow: 3px 3px 0 #050A17;
     }
 
     /* Circular Logo Cropping */
@@ -93,6 +172,8 @@
       border-radius: 9999px;
       overflow: hidden;
       background-color: var(--brand-amber);
+      border: 2px solid #111111;
+      box-shadow: 2px 2px 0 #111111;
       flex-shrink: 0;
     }
     .jiwa-logo-img {
@@ -103,28 +184,38 @@
       display: block;
     }
 
-    .highlight { background: var(--highlight); color: #000; border-radius: 2px; padding: 0 2px; font-weight: 600; }
+    .highlight { background: var(--highlight); color: #111111; border-radius: 4px; padding: 0 3px; font-weight: 700; }
     input, select, textarea { color: var(--foreground); }
     input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
 
-    .status-pill { display: inline-flex; align-items: center; gap: 4px; height: 24px; border-radius: 6px; font-weight: 700; font-size: 11px; padding: 0 8px; }
-    .status-hadir { background: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); }
-    .status-terlambat { background: var(--warning-bg); color: var(--warning); }
-    .status-absen { background: color-mix(in srgb, var(--error) 14%, transparent); color: var(--error); }
-    .status-off { background: color-mix(in srgb, #64748b 18%, transparent); color: var(--muted-foreground); }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 26px; border-radius: 9999px;
+      font-weight: 800; font-size: 11px; padding: 0 10px;
+      border: 1.5px solid #111111;
+      box-shadow: 2px 2px 0 #111111;
+    }
+    .status-hadir { background: #B9D256; color: #111111; }
+    .status-terlambat { background: #FFD426; color: #111111; }
+    .status-absen { background: #FEE2E2; color: #991B1B; }
+    .status-off { background: #E2E8F0; color: #1E293B; }
+
+    html.dark .status-pill { border-color: #060D1F; box-shadow: 0 2px 0 #060D1F; }
+    html.dark .status-absen { background: #7F1D1D; color: #FECACA; }
+    html.dark .status-off { background: #1E293B; color: #CBD5E1; }
 
     /* Badge Warna Kode Shift P, S, LS, OFF, CUTI */
-    .shift-badge-P { background: rgba(2, 132, 199, 0.16); color: #0284c7; border: 1px solid rgba(2, 132, 199, 0.35); }
-    .shift-badge-S { background: rgba(217, 119, 6, 0.16); color: #d97706; border: 1px solid rgba(217, 119, 6, 0.35); }
-    .shift-badge-LS { background: rgba(124, 58, 237, 0.16); color: #7c3aed; border: 1px solid rgba(124, 58, 237, 0.35); }
-    .shift-badge-OFF { background: rgba(100, 116, 139, 0.18); color: #64748b; border: 1px solid rgba(100, 116, 139, 0.35); }
-    .shift-badge-CUTI { background: rgba(220, 38, 38, 0.16); color: #dc2626; border: 1px solid rgba(220, 38, 38, 0.35); }
+    .shift-badge-P { background: #DBEAFE; color: #0E4194; border: 1.5px solid #111111; }
+    .shift-badge-S { background: #FFD426; color: #111111; border: 1.5px solid #111111; }
+    .shift-badge-LS { background: #EDE9FE; color: #5B21B6; border: 1.5px solid #111111; }
+    .shift-badge-OFF { background: #E2E8F0; color: #334155; border: 1.5px solid #111111; }
+    .shift-badge-CUTI { background: #FEE2E2; color: #991B1B; border: 1.5px solid #111111; }
 
-    html.dark .shift-badge-P { color: #38bdf8; }
-    html.dark .shift-badge-S { color: #fbbf24; }
-    html.dark .shift-badge-LS { color: #c084fc; }
-    html.dark .shift-badge-OFF { color: #a1a1aa; }
-    html.dark .shift-badge-CUTI { color: #f87171; }
+    html.dark .shift-badge-P { background: #1E3A8A; color: #BAE6FD; border-color: #38BDF8; }
+    html.dark .shift-badge-S { background: #92400E; color: #FDE68A; border-color: #FFD426; }
+    html.dark .shift-badge-LS { background: #4C1D95; color: #DDD6FE; border-color: #C084FC; }
+    html.dark .shift-badge-OFF { background: #1E293B; color: #CBD5E1; border-color: #475569; }
+    html.dark .shift-badge-CUTI { background: #7F1D1D; color: #FECACA; border-color: #F87171; }
 
     .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -160,11 +251,13 @@
   </style>
   <script>
     (function() {
-      const savedTheme = localStorage.getItem('absensi_theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.classList.add('dark');
-      }
+      try {
+        const savedTheme = localStorage.getItem('absensi_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
     })();
   </script>
 </head>
@@ -174,9 +267,13 @@
   <!-- 1. LOGIN SCREEN (Untuk Perangkat Karyawan Pribadi) -->
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="view-login" class="hidden fixed inset-0 z-50 flex flex-col justify-center items-center px-4 py-6 jiwa-bg-login overflow-y-auto">
-    <div class="w-full max-w-sm bg-[var(--card)]/95 backdrop-blur-md border border-[var(--border)] rounded-3xl p-6 shadow-2xl space-y-5 my-auto">
-      <div class="text-center space-y-2">
-        <div class="w-20 h-20 jiwa-logo-wrap mx-auto shadow-lg ring-4 ring-[#df3b06]/25">
+    <div class="w-full max-w-sm jr-card-lg rounded-3xl p-6 space-y-5 my-auto relative overflow-hidden">
+      <!-- Retro Poster Corner Sparkle Stars -->
+      <svg class="w-7 h-7 text-[#FBBF18] absolute top-3 left-3 pointer-events-none" viewBox="0 0 24 24" fill="currentColor" stroke="#111111" stroke-width="1.5"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z"/></svg>
+      <svg class="w-5 h-5 text-[#F25019] absolute top-4 right-4 pointer-events-none" viewBox="0 0 24 24" fill="currentColor" stroke="#111111" stroke-width="1.5"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z"/></svg>
+
+      <div class="text-center space-y-2.5 pt-1">
+        <div class="w-20 h-20 jiwa-logo-wrap mx-auto">
           <img
             src="https://lh3.googleusercontent.com/d/1zK4jHesgL9pjVOHFlvAQCGYsf14a5k6J=w512"
             alt="Logo Absensi Jiwa Raga"
@@ -184,52 +281,58 @@
             onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1zK4jHesgL9pjVOHFlvAQCGYsf14a5k6J&sz=w512';"
           />
         </div>
-        <h1 class="text-xl font-black tracking-tight">Absensi Jiwa Raga</h1>
-        <p class="text-xs text-[var(--muted-foreground)]">Masuk ke akun Anda untuk absensi di perangkat ini</p>
+        <div class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-xl bg-[#EEE1CA] border-2 border-[#111111] shadow-[2px_2px_0_var(--ink-shadow)]">
+          <img src="data:image/png;base64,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" alt="Jiwa raga®" class="h-7 w-auto object-contain block" />
+        </div>
+        <h1 class="text-3xl font-extrabold jr-title-comic leading-none">Absensi Karyawan</h1>
+        <p class="text-xs text-[var(--muted-foreground)] font-serif-accent italic font-semibold">Masuk ke akun Anda untuk absensi di perangkat ini</p>
       </div>
 
       <form id="loginForm" onsubmit="handleEmployeeLogin(event)" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-bold text-[var(--muted-foreground)] mb-1">Pilih / Ketik NIK Anda</label>
+          <label class="block text-xs font-bold text-[var(--foreground)] mb-1">Pilih / Ketik NIK Anda</label>
           <div class="relative">
             <input id="loginNik" type="text" placeholder="Contoh: EMP001" required autocomplete="username"
-              class="w-full px-3.5 py-3 text-sm font-mono uppercase rounded-xl border border-[var(--border)] bg-[var(--content)] placeholder:text-[var(--placeholder)]"
+              class="w-full px-3.5 py-3 text-sm font-mono font-bold uppercase rounded-xl border-2 border-[var(--border)] bg-[var(--content)] placeholder:text-[var(--placeholder)]"
               list="employeeDatalist" oninput="autoFillLoginName()" onchange="autoFillLoginName()" />
             <datalist id="employeeDatalist"></datalist>
           </div>
-          <p id="loginEmployeeNameHint" class="text-[11px] text-[var(--link)] font-semibold mt-1 min-h-[16px]"></p>
+          <p id="loginEmployeeNameHint" class="text-[11px] text-[var(--link)] font-bold mt-1 min-h-[16px]"></p>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-[var(--muted-foreground)] mb-1">PIN / Password</label>
+          <label class="block text-xs font-bold text-[var(--foreground)] mb-1">PIN / Password</label>
           <input id="loginPin" type="password" placeholder="Default: 123456" required autocomplete="current-password"
-            class="w-full px-3.5 py-3 text-sm font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+            class="w-full px-3.5 py-3 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
         </div>
 
         <div class="flex items-center justify-between pt-1">
-          <label class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] cursor-pointer">
+          <label class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] font-semibold cursor-pointer">
             <input id="loginRemember" type="checkbox" checked class="w-4 h-4 rounded accent-[var(--primary)]" />
             <span>Ingat di HP Ini</span>
           </label>
-          <button type="button" onclick="showDefaultPinTip()" class="text-[11px] text-[var(--link)] hover:underline">Bantuan PIN?</button>
+          <button type="button" onclick="showDefaultPinTip()" class="text-[11px] text-[var(--link)] font-bold hover:underline cursor-pointer">Bantuan PIN?</button>
         </div>
 
-        <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold shadow-lg hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2">
+        <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-extrabold jr-btn hover:opacity-95 cursor-pointer flex items-center justify-center gap-2">
           <span>Masuk ke Akun Saya</span>
           <span>→</span>
         </button>
       </form>
 
-      <div class="pt-3 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-        <button onclick="switchToKioskMode(true)" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-semibold flex items-center gap-1 cursor-pointer">
+      <div class="pt-3 border-t-2 border-dashed border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+        <button onclick="switchToKioskMode(true)" class="hover:text-[var(--foreground)] font-bold flex items-center gap-1 cursor-pointer">
           <span>🖥️ Mode Kios / Admin</span>
         </button>
-        <button onclick="toggleTheme()" class="hover:text-[var(--foreground)] flex items-center gap-1 cursor-pointer">
+        <button onclick="toggleTheme()" class="hover:text-[var(--foreground)] font-bold flex items-center gap-1 cursor-pointer">
           <span id="loginThemeIcon">🌓 Tema</span>
         </button>
       </div>
     </div>
-    <p class="text-[11px] text-[var(--foreground)]/80 bg-[var(--card)]/90 backdrop-blur-sm border border-[var(--card-border)] px-3.5 py-1.5 rounded-full shadow-sm text-center mt-4 font-medium">Tersinkronisasi langsung dengan Google Sheets & Drive</p>
+    <div id="loginSyncStatusBadge" class="flex items-center gap-2 text-[11px] text-white bg-[#F25019] border-2 border-[#111111] px-4 py-1.5 rounded-full shadow-[3px_3px_0_var(--ink-shadow)] text-center mt-4 font-extrabold">
+      <span id="loginSyncDot" class="w-2.5 h-2.5 rounded-full bg-[#FBBF18] border border-[#111111] animate-pulse flex-shrink-0"></span>
+      <span id="loginSyncStatusText">Menghubungkan 2 arah ke Google Sheets...</span>
+    </div>
   </div>
 
   <!-- ════════════════════════════════════════════════════════════════════════ -->
@@ -237,10 +340,10 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="view-employee" class="hidden flex-1 flex flex-col h-screen overflow-hidden jiwa-bg-app">
     <!-- Header Akun Karyawan -->
-    <header class="bg-[var(--card)]/95 backdrop-blur-md border-b border-[var(--border)] px-4 py-3 safe-top flex-shrink-0">
+    <header class="bg-[#0E4194] text-white border-b-[3px] border-[#111111] px-4 py-3 safe-top flex-shrink-0 shadow-sm">
       <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-9 h-9 jiwa-logo-wrap shadow-sm ring-2 ring-[#df3b06]/25" title="Absensi Jiwa Raga">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 jiwa-logo-wrap" title="Absensi Jiwa Raga">
             <img
               src="https://lh3.googleusercontent.com/d/1zK4jHesgL9pjVOHFlvAQCGYsf14a5k6J=w256"
               alt="Logo Jiwa Raga"
@@ -248,23 +351,21 @@
               onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1zK4jHesgL9pjVOHFlvAQCGYsf14a5k6J&sz=w256';"
             />
           </div>
-          <div id="empAvatar" class="w-8 h-8 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-extrabold text-xs flex-shrink-0 shadow-sm">
+          <div id="empAvatar" class="w-9 h-9 rounded-xl bg-[#FFD426] text-[#111111] border-2 border-[#111111] flex items-center justify-center font-extrabold text-xs flex-shrink-0 shadow-[0_2px_0_#111111]">
             AP
           </div>
           <div class="min-w-0">
-            <h1 id="empDisplayNama" class="text-sm font-bold leading-tight truncate">Nama Karyawan</h1>
-            <p id="empDisplayMeta" class="text-[11px] text-[var(--muted-foreground)] leading-tight truncate">EMP001 • Divisi Kitchen</p>
+            <h1 id="empDisplayNama" class="text-base font-bold leading-tight truncate text-white">Nama Karyawan</h1>
+            <p id="empDisplayMeta" class="text-[11px] text-[#FFD426] font-semibold leading-tight truncate">EMP001 • Divisi Kitchen</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-1 flex-shrink-0">
-          <!-- Refresh / Sync status -->
-          <button onclick="syncNowWithSheets(false)" id="empSyncBtn" class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-[var(--content)] cursor-pointer text-[var(--muted-foreground)]" title="Sinkronkan Data">
-            <svg id="empSyncIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button onclick="syncNowWithSheets(false)" id="empSyncBtn" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 flex items-center justify-center cursor-pointer text-white transition-colors" title="Sinkronkan Data">
+            <svg id="empSyncIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           </button>
-          <!-- Ganti Mode / Akun -->
-          <button onclick="openEmployeeAccountMenu()" class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-[var(--content)] cursor-pointer text-[var(--muted-foreground)]" title="Menu Akun">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/></svg>
+          <button onclick="openEmployeeAccountMenu()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 flex items-center justify-center cursor-pointer text-white transition-colors" title="Menu Akun">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/></svg>
           </button>
         </div>
       </div>
@@ -273,58 +374,58 @@
     <!-- Content Utama Karyawan (Scrollable) -->
     <main class="flex-1 overflow-y-auto px-4 py-4 space-y-4 pb-20">
       <!-- Banner Status Sinkronisasi Real-Time -->
-      <div id="empSyncBanner" class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-[var(--card)]/95 backdrop-blur-sm text-[11px] text-[var(--muted-foreground)] border border-[var(--card-border)] shadow-sm">
-        <span class="flex items-center gap-2">
-          <span id="syncIndicatorDot" class="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse"></span>
-          <span id="empSyncStatusText">Tersinkronisasi dengan Google Sheets</span>
+      <div id="empSyncBanner" class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl jr-card text-[11px] text-[var(--muted-foreground)] font-semibold">
+        <span class="flex items-center gap-2 min-w-0">
+          <span id="syncIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-[var(--success)] border border-[#111111] animate-pulse flex-shrink-0"></span>
+          <span id="empSyncStatusText" class="truncate">Tersinkronisasi dengan Google Sheets</span>
         </span>
-        <span id="empLiveClock" class="font-mono font-bold text-[var(--foreground)]">00:00:00</span>
+        <span id="empLiveClock" class="font-mono font-extrabold text-[var(--foreground)] bg-[#FFD426] text-[#111111] px-2.5 py-0.5 rounded-lg border border-[#111111] flex-shrink-0">00:00:00</span>
       </div>
 
       <!-- CARD 1: STATUS PRESENSI HARI INI & JADWAL OTOMATIS DIVISI -->
-      <div class="rounded-3xl border border-[var(--card-border)] bg-[var(--card)] p-5 shadow-md space-y-4">
+      <div class="rounded-3xl jr-card-lg p-5 space-y-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-[11px] text-[var(--muted-foreground)] font-semibold uppercase tracking-wider">Status Kehadiran Hari Ini</p>
-            <p id="empTodayDate" class="text-xs font-semibold text-[var(--foreground)] mt-0.5">Senin, 30 Nov 2026</p>
+            <p class="text-[11px] text-[var(--muted-foreground)] font-extrabold uppercase tracking-wider">Status Kehadiran Hari Ini</p>
+            <p id="empTodayDate" class="text-sm font-bold text-[var(--foreground)] mt-0.5">Senin, 30 Nov 2026</p>
           </div>
           <span id="empStatusPill" class="status-pill status-absen text-xs py-1 px-3">Belum Absen Masuk</span>
         </div>
 
         <!-- Banner Jadwal Otomatis Berdasarkan NIK, Divisi & Roster Bulanan -->
-        <div class="p-3.5 rounded-2xl border border-[#f8b50e]/40 bg-[color-mix(in_srgb,#f8b50e_12%,transparent)] flex items-center justify-between gap-2">
+        <div class="p-3.5 rounded-2xl border-2 border-[var(--border)] bg-[#FFD426]/25 flex items-center justify-between gap-2">
           <div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#df3b06] text-white" id="empDivisionBadge">DIVISI KITCHEN</span>
-              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded shift-badge-P" id="empShiftCodeBadge">KODE: P</span>
+            <div class="flex items-center gap-1.5 flex-wrap py-0.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F25019] text-white border border-[#111111]" id="empDivisionBadge">DIVISI KITCHEN</span>
+              <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full shift-badge-P" id="empShiftCodeBadge">KODE: P</span>
               <span class="text-[10px] font-mono font-bold text-[var(--muted-foreground)]" id="empNikBadge">NIK: EMP001</span>
             </div>
-            <p class="text-xs font-bold text-[var(--foreground)] mt-1.5" id="empAutoScheduleTitle">Jadwal Hari Ini: Pagi (P)</p>
-            <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5" id="empAutoScheduleDetail">Masuk 08:00 • Pulang 16:00 (Toleransi 15 mnt)</p>
+            <p class="text-xs font-extrabold text-[var(--foreground)] mt-1.5" id="empAutoScheduleTitle">Jadwal Hari Ini: Pagi (P)</p>
+            <p class="text-[11px] text-[var(--muted-foreground)] font-medium mt-0.5" id="empAutoScheduleDetail">Masuk 08:00 • Pulang 16:00 (Toleransi 15 mnt)</p>
           </div>
-          <div class="text-right flex-shrink-0">
-            <span class="text-[10px] text-[var(--muted-foreground)] block">Batas Masuk</span>
+          <div class="text-right flex-shrink-0 bg-[var(--card)] px-2.5 py-1.5 rounded-xl border-2 border-[var(--border)]">
+            <span class="text-[9px] font-bold uppercase text-[var(--muted-foreground)] block">Batas Masuk</span>
             <span id="empDeadlineTime" class="text-sm font-mono font-black text-[var(--foreground)]">08:15</span>
           </div>
         </div>
 
         <!-- Schedule & Actual details -->
-        <div class="grid grid-cols-2 gap-2.5 p-3 rounded-2xl bg-[var(--content)] text-xs">
+        <div class="grid grid-cols-2 gap-2.5 p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--border)] text-xs">
           <div>
-            <span class="text-[10px] text-[var(--muted-foreground)] block">Divisi & Shift</span>
-            <span id="empScheduleShift" class="font-bold text-[var(--foreground)]">Kitchen • P (08:00 - 16:00)</span>
+            <span class="text-[10px] font-bold text-[var(--muted-foreground)] block">Divisi & Shift</span>
+            <span id="empScheduleShift" class="font-extrabold text-[var(--foreground)]">Kitchen • P (08:00 - 16:00)</span>
           </div>
           <div>
-            <span class="text-[10px] text-[var(--muted-foreground)] block">Jam Masuk Anda</span>
-            <span id="empActualCheckIn" class="font-mono font-bold text-[var(--foreground)]">-</span>
+            <span class="text-[10px] font-bold text-[var(--muted-foreground)] block">Jam Masuk Anda</span>
+            <span id="empActualCheckIn" class="font-mono font-extrabold text-[var(--foreground)]">-</span>
           </div>
           <div>
-            <span class="text-[10px] text-[var(--muted-foreground)] block">Durasi Istirahat</span>
-            <span id="empActualBreak" class="font-bold text-[var(--foreground)]">-</span>
+            <span class="text-[10px] font-bold text-[var(--muted-foreground)] block">Durasi Istirahat</span>
+            <span id="empActualBreak" class="font-extrabold text-[var(--foreground)]">-</span>
           </div>
           <div>
-            <span class="text-[10px] text-[var(--muted-foreground)] block">Total Jam Kerja Bersih</span>
-            <span id="empActualWorkHours" class="font-bold text-[var(--foreground)]">-</span>
+            <span class="text-[10px] font-bold text-[var(--muted-foreground)] block">Total Jam Kerja Bersih</span>
+            <span id="empActualWorkHours" class="font-extrabold text-[var(--foreground)]">-</span>
           </div>
         </div>
 
@@ -332,66 +433,66 @@
         <div id="empActionButtonsContainer" class="space-y-2.5 pt-1"></div>
 
         <!-- GPS Indicator -->
-        <div class="flex items-center justify-between text-[11px] text-[var(--muted-foreground)] px-1 pt-1">
+        <div class="flex items-center justify-between text-[11px] text-[var(--muted-foreground)] px-1 pt-1 font-medium">
           <span class="flex items-center gap-1.5 truncate">
             <span>📍</span>
             <span id="empGpsStatus">Mendeteksi lokasi GPS...</span>
           </span>
-          <button onclick="refreshGpsLocation()" class="text-[var(--link)] font-semibold hover:underline flex-shrink-0 cursor-pointer">Perbarui GPS</button>
+          <button onclick="refreshGpsLocation()" class="text-[var(--link)] font-bold hover:underline flex-shrink-0 cursor-pointer">Perbarui GPS</button>
         </div>
       </div>
 
-      <!-- CARD 2: JADWAL BULANAN SAYA (7 HARI KE DEPAN & RINGKASAN BULAN INI) -->
-      <div class="rounded-3xl border border-[var(--card-border)] bg-[var(--card)] p-5 shadow-md space-y-3">
-        <div class="flex items-center justify-between">
+      <!-- CARD 2: JADWAL BULANAN SAYA -->
+      <div class="rounded-3xl jr-card p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Jadwal Bulanan Saya</h2>
-            <p id="empMyMonthLabel" class="text-[11px] font-semibold text-[var(--foreground)] mt-0.5">November 2026</p>
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">Jadwal Bulanan Saya</h2>
+            <p id="empMyMonthLabel" class="text-xs font-bold text-[var(--foreground)] mt-0.5">November 2026</p>
           </div>
-          <div id="empMyMonthSummary" class="flex items-center gap-1 text-[10px] font-bold"></div>
+          <div id="empMyMonthSummary" class="flex items-center gap-1 text-[10px] font-bold flex-wrap justify-end"></div>
         </div>
-        <div id="empMyMonthStrip" class="flex gap-2 overflow-x-auto pb-1 scrollbar-hide"></div>
+        <div id="empMyMonthStrip" class="flex gap-2 overflow-x-auto py-1.5 px-1 scrollbar-hide"></div>
       </div>
 
       <!-- CARD 3: BUKTI FOTO ABSENSI HARI INI -->
-      <div class="rounded-3xl border border-[var(--card-border)] bg-[var(--card)] p-5 shadow-md space-y-3">
+      <div class="rounded-3xl jr-card p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Galeri Foto Hari Ini</h2>
-          <span class="text-[10px] text-[var(--muted-foreground)]">Tercetak Watermark Jam & GPS</span>
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">Galeri Foto Hari Ini</h2>
+          <span class="text-[10px] font-semibold text-[var(--muted-foreground)]">Watermark Jam & GPS</span>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <div id="thumb-in" onclick="viewPhotoOrRetake('in')" class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--content)] aspect-[4/3] flex flex-col items-center justify-center p-2 text-center cursor-pointer hover:border-[var(--primary)] transition-all overflow-hidden relative group">
+          <div id="thumb-in" onclick="viewPhotoOrRetake('in')" class="rounded-2xl border-2 border-dashed border-[var(--border)] bg-[var(--content)] aspect-[4/3] flex flex-col items-center justify-center p-2 text-center cursor-pointer hover:border-[var(--primary)] transition-all overflow-hidden relative group">
             <span class="text-xl mb-1">📸</span>
-            <span class="text-[11px] font-bold">Foto Masuk</span>
+            <span class="text-[11px] font-extrabold">Foto Masuk</span>
             <span id="thumb-time-in" class="text-[10px] text-[var(--muted-foreground)] font-mono mt-0.5">Belum diambil</span>
           </div>
 
-          <div id="thumb-breakStart" onclick="viewPhotoOrRetake('breakStart')" class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--content)] aspect-[4/3] flex flex-col items-center justify-center p-2 text-center cursor-pointer hover:border-[var(--primary)] transition-all overflow-hidden relative group">
+          <div id="thumb-breakStart" onclick="viewPhotoOrRetake('breakStart')" class="rounded-2xl border-2 border-dashed border-[var(--border)] bg-[var(--content)] aspect-[4/3] flex flex-col items-center justify-center p-2 text-center cursor-pointer hover:border-[var(--primary)] transition-all overflow-hidden relative group">
             <span class="text-xl mb-1">☕</span>
-            <span class="text-[11px] font-bold">Mulai Istirahat</span>
+            <span class="text-[11px] font-extrabold">Mulai Istirahat</span>
             <span id="thumb-time-breakStart" class="text-[10px] text-[var(--muted-foreground)] font-mono mt-0.5">-</span>
           </div>
 
-          <div id="thumb-breakEnd" onclick="viewPhotoOrRetake('breakEnd')" class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--content)] aspect-[4/3] flex flex-col items-center justify-center p-2 text-center cursor-pointer hover:border-[var(--primary)] transition-all overflow-hidden relative group">
+          <div id="thumb-breakEnd" onclick="viewPhotoOrRetake('breakEnd')" class="rounded-2xl border-2 border-dashed border-[var(--border)] bg-[var(--content)] aspect-[4/3] flex flex-col items-center justify-center p-2 text-center cursor-pointer hover:border-[var(--primary)] transition-all overflow-hidden relative group">
             <span class="text-xl mb-1">🔄</span>
-            <span class="text-[11px] font-bold">Selesai Istirahat</span>
+            <span class="text-[11px] font-extrabold">Selesai Istirahat</span>
             <span id="thumb-time-breakEnd" class="text-[10px] text-[var(--muted-foreground)] font-mono mt-0.5">-</span>
           </div>
 
-          <div id="thumb-out" onclick="viewPhotoOrRetake('out')" class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--content)] aspect-[4/3] flex flex-col items-center justify-center p-2 text-center cursor-pointer hover:border-[var(--primary)] transition-all overflow-hidden relative group">
+          <div id="thumb-out" onclick="viewPhotoOrRetake('out')" class="rounded-2xl border-2 border-dashed border-[var(--border)] bg-[var(--content)] aspect-[4/3] flex flex-col items-center justify-center p-2 text-center cursor-pointer hover:border-[var(--primary)] transition-all overflow-hidden relative group">
             <span class="text-xl mb-1">🏁</span>
-            <span class="text-[11px] font-bold">Foto Pulang</span>
+            <span class="text-[11px] font-extrabold">Foto Pulang</span>
             <span id="thumb-time-out" class="text-[10px] text-[var(--muted-foreground)] font-mono mt-0.5">-</span>
           </div>
         </div>
       </div>
 
       <!-- CARD 4: RIWAYAT SAYA -->
-      <div class="rounded-3xl border border-[var(--card-border)] bg-[var(--card)] p-5 shadow-md space-y-3">
+      <div class="rounded-3xl jr-card p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Riwayat Absensi Saya</h2>
-          <button onclick="fetchEmployeePersonalHistory()" class="text-[11px] text-[var(--link)] font-semibold hover:underline cursor-pointer">Muat Riwayat</button>
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">Riwayat Absensi Saya</h2>
+          <button onclick="fetchEmployeePersonalHistory()" class="px-2.5 py-1 rounded-lg bg-[#FFD426] text-[#111111] border border-[#111111] text-[11px] font-extrabold cursor-pointer hover:opacity-90">Muat Riwayat</button>
         </div>
         <div id="personalHistoryList" class="space-y-2 text-xs text-[var(--muted-foreground)]">
           <p class="text-center py-3 text-[11px]">Tekan "Muat Riwayat" untuk melihat riwayat absensi bulan ini dari Google Sheets.</p>
@@ -404,10 +505,10 @@
   <!-- 3. MODE KIOS / ADMIN / PENGAWAS (SUPERVISOR & ALL-EMPLOYEES VIEW) -->
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="view-kiosk" class="hidden flex-1 flex flex-col h-screen overflow-hidden jiwa-bg-app">
-    <header class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur-md border-b border-[var(--border)] safe-top">
+    <header class="sticky top-0 z-30 bg-[#0E4194] text-white border-b-[3px] border-[#111111] safe-top">
       <div class="flex items-center justify-between px-4 py-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 jiwa-logo-wrap shadow-sm ring-2 ring-[#df3b06]/25" title="Absensi Jiwa Raga">
+          <div class="w-9 h-9 jiwa-logo-wrap" title="Absensi Jiwa Raga">
             <img
               src="https://lh3.googleusercontent.com/d/1zK4jHesgL9pjVOHFlvAQCGYsf14a5k6J=w256"
               alt="Logo Jiwa Raga"
@@ -416,50 +517,50 @@
             />
           </div>
           <div class="min-w-0">
-            <h1 class="text-sm font-bold leading-tight truncate">Jiwa Raga • Kios</h1>
-            <p id="kioskSyncStatusText" class="text-[11px] text-[var(--muted-foreground)] leading-tight truncate">Siap Sinkronisasi</p>
+            <h1 class="text-base font-bold leading-tight truncate text-white">Jiwa Raga • Kios</h1>
+            <p id="kioskSyncStatusText" class="text-[11px] text-[#FFD426] font-semibold leading-tight truncate">Siap Sinkronisasi</p>
           </div>
         </div>
-        <div class="flex items-center gap-1 flex-shrink-0">
-          <button onclick="switchToEmployeeMode()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-bold hover:bg-[var(--content)] cursor-pointer flex items-center gap-1" title="Kembali ke Mode Karyawan">
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button onclick="switchToEmployeeMode()" class="px-2.5 py-1.5 rounded-xl bg-[#FFD426] text-[#111111] border-2 border-[#111111] text-xs font-extrabold jr-btn cursor-pointer flex items-center gap-1" title="Kembali ke Mode Karyawan">
             <span>👤 Mode HP</span>
           </button>
-          <button onclick="syncNowWithSheets(true)" id="kioskSyncBtn" class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-[var(--content)] cursor-pointer text-[var(--muted-foreground)]" title="Sync Google Sheets">
-            <svg id="kioskSyncIcon" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <button onclick="syncNowWithSheets(true)" id="kioskSyncBtn" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 flex items-center justify-center cursor-pointer text-white" title="Sync Google Sheets">
+            <svg id="kioskSyncIcon" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           </button>
-          <button onclick="toggleTheme()" class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-[var(--content)] cursor-pointer text-[var(--muted-foreground)]" title="Ganti Tema">
+          <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 flex items-center justify-center cursor-pointer text-white" title="Ganti Tema">
             <span id="kioskThemeIcon">🌓</span>
           </button>
-          <button onclick="toggleSort()" class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-[var(--content)] cursor-pointer text-[var(--muted-foreground)]" title="Urutkan">
-            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/></svg>
+          <button onclick="toggleSort()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 flex items-center justify-center cursor-pointer text-white" title="Urutkan">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/></svg>
           </button>
-          <button onclick="toggleFilters()" id="filterToggle" class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-[var(--content)] cursor-pointer text-[var(--muted-foreground)] relative" title="Filter">
-            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
-            <span id="filterBadge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[9px] font-bold flex items-center justify-center">0</span>
+          <button onclick="toggleFilters()" id="filterToggle" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 flex items-center justify-center cursor-pointer text-white relative" title="Filter">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+            <span id="filterBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#F25019] text-white border border-[#111111] text-[9px] font-extrabold flex items-center justify-center">0</span>
           </button>
         </div>
       </div>
 
       <!-- Banner Apps Script Web App -->
-      <div id="setupWebAppBanner" class="hidden mx-4 mb-2.5 px-3 py-2 rounded-xl bg-[var(--warning-bg)] border border-[var(--warning)]/30 flex items-center justify-between gap-2">
-        <p class="text-[11px] text-[var(--warning)] font-medium">⚠️ Pasang URL Web App Apps Script agar foto & data otomatis masuk ke Google Sheets & Drive.</p>
-        <button onclick="openModal('import')" class="px-2.5 py-1 rounded-lg bg-[var(--warning)] text-white text-[10px] font-bold flex-shrink-0 cursor-pointer">Atur</button>
+      <div id="setupWebAppBanner" class="hidden mx-4 mb-2.5 px-3 py-2 rounded-xl bg-[#FFD426] border-2 border-[#111111] flex items-center justify-between gap-2 text-[#111111]">
+        <p class="text-[11px] font-bold">⚠️ Pasang URL Web App Apps Script agar foto & data otomatis masuk ke Google Sheets & Drive.</p>
+        <button onclick="openModal('import')" class="px-2.5 py-1 rounded-lg bg-[#F25019] text-white border border-[#111111] text-[10px] font-extrabold flex-shrink-0 cursor-pointer">Atur</button>
       </div>
 
       <!-- Search + Barcode/QR Scanner -->
-      <div class="px-4 pb-3">
+      <div class="px-4 pb-3 bg-[var(--card)] pt-3 border-t-2 border-[#111111]">
         <div class="relative flex items-center">
-          <svg class="absolute left-3 w-4 h-4 text-[var(--muted-foreground)] pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          <svg class="absolute left-3.5 w-4 h-4 text-[var(--muted-foreground)] pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
           <input id="searchInput" type="text" placeholder="Cari nama, NIK, divisi, atau scan kartu..."
-            class="w-full pl-9 pr-20 py-2.5 text-sm rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]"
+            class="w-full pl-10 pr-20 py-2.5 text-sm font-medium rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]"
             oninput="filterData()" />
           <div class="absolute right-2 flex items-center gap-1">
-            <button id="clearBtn" onclick="clearSearch()" class="w-7 h-7 rounded-lg bg-[var(--border)] text-[var(--muted-foreground)] flex items-center justify-center text-sm hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] cursor-pointer hidden" title="Hapus pencarian">&times;</button>
-            <button id="scanBarcodeBtn" onclick="openScanner()" class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center hover:opacity-90 active:scale-95 transition-all cursor-pointer" title="Scan NIK / QR Karyawan">
+            <button id="clearBtn" onclick="clearSearch()" class="w-7 h-7 rounded-lg bg-[var(--border)] text-[var(--card)] flex items-center justify-center text-sm hover:bg-[var(--primary)] cursor-pointer hidden" title="Hapus pencarian">&times;</button>
+            <button id="scanBarcodeBtn" onclick="openScanner()" class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] border border-[#111111] flex items-center justify-center hover:opacity-95 active:scale-95 transition-all cursor-pointer" title="Scan NIK / QR Karyawan">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 8v8m3-8v8m4-8v8m3-8v8"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 8v8m3-8v8m4-8v8m3-8v8"/>
               </svg>
             </button>
           </div>
@@ -467,87 +568,87 @@
       </div>
 
       <!-- Filters panel -->
-      <div id="filtersPanel" class="hidden border-t border-[var(--card-border)] px-4 py-3 space-y-2 bg-[var(--card)]">
-        <div class="flex gap-2 overflow-x-auto scrollbar-hide pb-1">
-          <select id="filterJabatan" onchange="filterData()" class="py-2 px-3 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+      <div id="filtersPanel" class="hidden border-t-2 border-[var(--card-border)] px-4 py-3 space-y-2 bg-[var(--card)] text-[var(--foreground)]">
+        <div class="flex gap-2 overflow-x-auto scrollbar-hide py-1 px-0.5">
+          <select id="filterJabatan" onchange="filterData()" class="py-2 px-3 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
             <option value="">Semua Divisi</option>
           </select>
-          <select id="filterShift" onchange="filterData()" class="py-2 px-3 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          <select id="filterShift" onchange="filterData()" class="py-2 px-3 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
             <option value="">Semua Jadwal</option>
           </select>
-          <select id="filterStatus" onchange="filterData()" class="py-2 px-3 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          <select id="filterStatus" onchange="filterData()" class="py-2 px-3 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
             <option value="">Semua Status</option>
             <option value="Hadir">Hadir</option>
             <option value="Terlambat">Terlambat</option>
             <option value="Tidak Hadir">Tidak Hadir</option>
           </select>
         </div>
-        <button onclick="resetFilters()" class="text-[11px] text-[var(--link)] cursor-pointer hover:underline">Reset semua filter</button>
+        <button onclick="resetFilters()" class="text-[11px] font-bold text-[var(--link)] cursor-pointer hover:underline">Reset semua filter</button>
       </div>
 
       <!-- Sort Panel -->
-      <div id="sortPanel" class="hidden border-t border-[var(--card-border)] px-4 py-3 bg-[var(--card)]">
-        <p class="text-[11px] text-[var(--muted-foreground)] mb-2 font-semibold uppercase tracking-wide">Urutkan berdasarkan</p>
-        <div class="flex flex-wrap gap-1.5">
-          <button onclick="sortBy('nik')" class="sort-btn px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="nik">NIK</button>
-          <button onclick="sortBy('nama')" class="sort-btn px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="nama">Nama</button>
-          <button onclick="sortBy('jabatan')" class="sort-btn px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="jabatan">Divisi</button>
-          <button onclick="sortBy('shift')" class="sort-btn px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="shift">Jadwal</button>
-          <button onclick="sortBy('checkIn')" class="sort-btn px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="checkIn">Jam Masuk</button>
-          <button onclick="sortBy('status')" class="sort-btn px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="status">Status</button>
+      <div id="sortPanel" class="hidden border-t-2 border-[var(--card-border)] px-4 py-3 bg-[var(--card)] text-[var(--foreground)]">
+        <p class="text-[11px] text-[var(--muted-foreground)] mb-2 font-extrabold uppercase tracking-wide">Urutkan berdasarkan</p>
+        <div class="flex flex-wrap gap-2 py-0.5">
+          <button onclick="sortBy('nik')" class="sort-btn px-3 py-1.5 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="nik">NIK</button>
+          <button onclick="sortBy('nama')" class="sort-btn px-3 py-1.5 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="nama">Nama</button>
+          <button onclick="sortBy('jabatan')" class="sort-btn px-3 py-1.5 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="jabatan">Divisi</button>
+          <button onclick="sortBy('shift')" class="sort-btn px-3 py-1.5 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="shift">Jadwal</button>
+          <button onclick="sortBy('checkIn')" class="sort-btn px-3 py-1.5 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="checkIn">Jam Masuk</button>
+          <button onclick="sortBy('status')" class="sort-btn px-3 py-1.5 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-[var(--primary)]" data-key="status">Status</button>
         </div>
       </div>
 
       <!-- Live Clock & KPI Counters -->
-      <div class="px-4 py-2 flex items-center justify-between gap-2 text-[11px] border-t border-[var(--card-border)] bg-[var(--card)]/85 overflow-x-auto scrollbar-hide whitespace-nowrap">
-        <div class="flex items-center gap-2.5">
+      <div class="px-4 py-2 flex items-center justify-between gap-2 text-[11px] border-t-2 border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] overflow-x-auto scrollbar-hide whitespace-nowrap">
+        <div class="flex items-center gap-2.5 font-bold">
           <span class="text-[var(--muted-foreground)]"><strong id="resultCount" class="text-[var(--foreground)]">0</strong> karyawan</span>
-          <span class="text-[var(--card-border)]">•</span>
-          <span class="text-[var(--success)] font-semibold">✓ <span id="statHadir">0</span></span>
-          <span class="text-[var(--warning)] font-semibold">⚠ <span id="statTerlambat">0</span></span>
-          <span class="text-[var(--error)] font-semibold">✕ <span id="statAbsen">0</span></span>
+          <span class="opacity-40">•</span>
+          <span class="text-[var(--success)] font-extrabold">✓ <span id="statHadir">0</span></span>
+          <span class="text-[var(--warning)] font-extrabold">⚠ <span id="statTerlambat">0</span></span>
+          <span class="text-[var(--error)] font-extrabold">✕ <span id="statAbsen">0</span></span>
         </div>
-        <div id="kioskLiveClock" class="font-mono font-bold text-[var(--foreground)] px-2 py-0.5 rounded bg-[var(--content)]">00:00:00</div>
+        <div id="kioskLiveClock" class="font-mono font-extrabold text-[#111111] bg-[#FFD426] border border-[#111111] px-2.5 py-0.5 rounded-lg">00:00:00</div>
       </div>
     </header>
 
     <!-- List Seluruh Karyawan (Admin/Kios) -->
-    <main id="employeeList" class="flex-1 overflow-y-auto px-3 py-3 space-y-2.5 pb-28"></main>
+    <main id="employeeList" class="flex-1 overflow-y-auto px-3 py-3 space-y-3 pb-28"></main>
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden flex-1 flex-col items-center justify-center px-6 pb-28">
-      <div class="bg-[var(--card)]/95 backdrop-blur-md border border-[var(--card-border)] rounded-3xl p-6 shadow-md flex flex-col items-center text-center max-w-xs">
-        <svg class="w-16 h-16 text-[var(--muted-foreground)] opacity-40 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="jr-card-lg rounded-3xl p-6 flex flex-col items-center text-center max-w-xs">
+        <svg class="w-16 h-16 text-[var(--muted-foreground)] opacity-50 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
         </svg>
-        <p class="text-sm font-semibold text-[var(--foreground)]">Data karyawan tidak ditemukan</p>
+        <p class="text-sm font-extrabold text-[var(--foreground)]">Data karyawan tidak ditemukan</p>
         <p class="text-xs text-[var(--muted-foreground)] mt-1">Tekan tombol + di bawah untuk menambah karyawan</p>
       </div>
     </div>
 
     <!-- Bottom Action Bar (Kios) -->
-    <div class="fixed bottom-0 left-0 right-0 z-40 bg-[var(--card)]/95 backdrop-blur-md border-t border-[var(--border)] safe-bottom">
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-[var(--card)] border-t-[3px] border-[#111111] safe-bottom">
       <div class="grid grid-cols-5 items-center px-1 py-2 max-w-md mx-auto">
         <button onclick="openDivisionScheduleModal()" class="flex flex-col items-center gap-0.5 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
-          <svg class="w-5 h-5 text-[#df3b06]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <span class="text-[10px] text-[var(--foreground)] font-bold">Jadwal</span>
+          <svg class="w-5 h-5 text-[#F25019]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="text-[10px] text-[var(--foreground)] font-extrabold">Jadwal</span>
         </button>
         <button onclick="openModal('import')" class="flex flex-col items-center gap-0.5 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
           <svg class="w-5 h-5 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-          <span class="text-[10px] text-[var(--muted-foreground)] font-medium">Koneksi</span>
+          <span class="text-[10px] text-[var(--muted-foreground)] font-bold">Koneksi</span>
         </button>
         <div class="flex justify-center">
-          <button onclick="openAddEmployeeModal()" class="flex items-center justify-center w-14 h-14 -mt-6 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] shadow-lg cursor-pointer hover:opacity-90 transition-all active:scale-95" title="Tambah Karyawan">
+          <button onclick="openAddEmployeeModal()" class="flex items-center justify-center w-14 h-14 -mt-7 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer" title="Tambah Karyawan">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
           </button>
         </div>
         <button onclick="openModal('export')" class="flex flex-col items-center gap-0.5 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
           <svg class="w-5 h-5 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          <span class="text-[10px] text-[var(--muted-foreground)] font-medium">Export</span>
+          <span class="text-[10px] text-[var(--muted-foreground)] font-bold">Export</span>
         </button>
         <button onclick="openKioskToolsMenu()" class="flex flex-col items-center gap-0.5 py-1.5 rounded-xl cursor-pointer hover:bg-[var(--content)] transition-colors active:scale-95">
           <svg class="w-5 h-5 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-          <span class="text-[10px] text-[var(--muted-foreground)] font-medium">Kelola</span>
+          <span class="text-[10px] text-[var(--muted-foreground)] font-bold">Kelola</span>
         </button>
       </div>
     </div>
@@ -556,15 +657,15 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <!-- SELECT BAR (Untuk Mode Bulk Edit/Hapus di Admin) -->
   <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <div id="selectBar" class="fixed bottom-0 left-0 right-0 z-50 bg-[var(--card)] border-t border-[var(--border)] safe-bottom hidden">
+  <div id="selectBar" class="fixed bottom-0 left-0 right-0 z-50 bg-[var(--card)] border-t-[3px] border-[#111111] safe-bottom hidden">
     <div class="flex items-center justify-between px-4 py-3">
       <div class="flex items-center gap-3">
-        <button onclick="exitSelectMode()" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--content)] cursor-pointer text-[var(--muted-foreground)]">&times;</button>
-        <span class="text-sm"><strong id="selectedCount">0</strong> dipilih</span>
+        <button onclick="exitSelectMode()" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--content)] cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
+        <span class="text-sm font-bold"><strong id="selectedCount">0</strong> dipilih</span>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="selectAllVisible()" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] hover:bg-[var(--content)] cursor-pointer">Pilih Semua</button>
-        <button onclick="bulkDelete()" id="bulkDelBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--error)] text-white hover:opacity-90 cursor-pointer disabled:opacity-40" disabled>Hapus</button>
+        <button onclick="selectAllVisible()" class="px-3 py-1.5 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] hover:opacity-90 cursor-pointer">Pilih Semua</button>
+        <button onclick="bulkDelete()" id="bulkDelBtn" class="px-3 py-1.5 text-xs font-extrabold rounded-xl bg-[var(--error)] text-white border-2 border-[#111111] cursor-pointer disabled:opacity-40" disabled>Hapus</button>
       </div>
     </div>
   </div>
@@ -574,48 +675,48 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-schedule" class="fixed inset-0 z-50 hidden">
     <div class="modal-backdrop absolute inset-0 bg-black/65" onclick="closeModal('schedule')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 h-[94vh] bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+    <div class="modal-slide absolute bottom-0 left-0 right-0 h-[94vh] bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
       <!-- Header Modal -->
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border)] flex-shrink-0">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-[#0E4194] text-white border-b-2 border-[#111111] flex-shrink-0">
         <div>
           <h2 class="text-base font-bold">Master Jadwal Bulanan per Divisi</h2>
-          <p class="text-[11px] text-[var(--muted-foreground)]">Atur jadwal per karyawan dalam satu divisi (P, S, LS, OFF, CUTI)</p>
+          <p class="text-[11px] text-[#FFD426] font-semibold">Atur jadwal per karyawan dalam satu divisi (P, S, LS, OFF, CUTI)</p>
         </div>
-        <button onclick="closeModal('schedule')" class="w-8 h-8 rounded-lg hover:bg-[var(--card)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] text-lg">&times;</button>
+        <button onclick="closeModal('schedule')" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer text-white text-lg font-bold">&times;</button>
       </div>
 
       <!-- Mode Sub-Tab: Matriks Bulanan vs Pengaturan Jam Shift -->
-      <div class="px-4 py-2 border-b border-[var(--card-border)] bg-[var(--card)] flex items-center justify-between gap-2 flex-shrink-0">
-        <div class="flex gap-1.5 bg-[var(--content)] p-1 rounded-xl">
-          <button type="button" id="subTabRosterBtn" onclick="switchScheduleSubTab('roster')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm">
+      <div class="px-4 py-2.5 border-b-2 border-[var(--card-border)] bg-[var(--card)] flex items-center justify-between gap-2 flex-shrink-0 flex-wrap">
+        <div class="flex gap-1.5 bg-[var(--content)] p-1 rounded-xl border border-[var(--border)]">
+          <button type="button" id="subTabRosterBtn" onclick="switchScheduleSubTab('roster')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">
             📅 Matriks Bulanan
           </button>
-          <button type="button" id="subTabHoursBtn" onclick="switchScheduleSubTab('hours')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          <button type="button" id="subTabHoursBtn" onclick="switchScheduleSubTab('hours')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
             ⏰ Jam & Toleransi Divisi
           </button>
         </div>
 
         <div id="rosterMonthSelectorWrap" class="flex items-center gap-1.5">
-          <input type="month" id="rosterMonthInput" onchange="onRosterMonthChange()" class="px-2.5 py-1.5 text-xs font-bold rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer" />
+          <input type="month" id="rosterMonthInput" onchange="onRosterMonthChange()" class="px-2.5 py-1.5 text-xs font-extrabold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] cursor-pointer" />
         </div>
       </div>
 
       <!-- Tab Pilihan Divisi -->
-      <div class="px-4 py-2 border-b border-[var(--card-border)] bg-[var(--card)] flex gap-1.5 overflow-x-auto scrollbar-hide flex-shrink-0" id="divisionTabsContainer"></div>
+      <div class="px-4 py-2.5 border-b-2 border-[var(--card-border)] bg-[var(--card)] flex gap-2 overflow-x-auto scrollbar-hide flex-shrink-0" id="divisionTabsContainer"></div>
 
       <!-- PANEL A: MATRIKS ROSTER BULANAN PER KARYAWAN DI DIVISI TERPILIH -->
       <div id="schedulePanelRoster" class="flex-1 flex flex-col overflow-hidden">
         <!-- Toolbar Cepat & Legenda Kode -->
-        <div class="px-4 py-2.5 border-b border-[var(--card-border)] bg-[var(--content)]/60 flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
-          <div class="flex items-center gap-1.5 flex-wrap text-[10px] font-bold">
-            <span class="px-2 py-0.5 rounded shift-badge-P">P = Pagi</span>
-            <span class="px-2 py-0.5 rounded shift-badge-S">S = Siang</span>
-            <span class="px-2 py-0.5 rounded shift-badge-LS">LS = Long Shift</span>
-            <span class="px-2 py-0.5 rounded shift-badge-OFF">OFF = Libur</span>
-            <span class="px-2 py-0.5 rounded shift-badge-CUTI">CUTI = Cuti</span>
+        <div class="px-4 py-2.5 border-b-2 border-[var(--card-border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
+          <div class="flex items-center gap-1.5 flex-wrap text-[10px] font-extrabold">
+            <span class="px-2 py-0.5 rounded-full shift-badge-P">P = Pagi</span>
+            <span class="px-2 py-0.5 rounded-full shift-badge-S">S = Siang</span>
+            <span class="px-2 py-0.5 rounded-full shift-badge-LS">LS = Long Shift</span>
+            <span class="px-2 py-0.5 rounded-full shift-badge-OFF">OFF = Libur</span>
+            <span class="px-2 py-0.5 rounded-full shift-badge-CUTI">CUTI = Cuti</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <button type="button" onclick="autoDistributeDivisionPattern()" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[11px] font-bold hover:border-[var(--primary)] cursor-pointer" title="Isi otomatis rotasi P / S / OFF untuk semua anggota divisi bulan ini">
+            <button type="button" onclick="autoDistributeDivisionPattern()" class="px-3 py-1.5 rounded-xl border-2 border-[var(--border)] bg-[#FFD426] text-[#111111] text-[11px] font-extrabold jr-btn cursor-pointer" title="Isi otomatis rotasi P / S / OFF untuk semua anggota divisi bulan ini">
               ✨ Isi Pola Otomatis (P/S/OFF)
             </button>
           </div>
@@ -623,11 +724,11 @@
 
         <!-- Tabel Matriks Scrollable Horizontal & Vertikal -->
         <div class="flex-1 overflow-auto p-3">
-          <div id="monthlyRosterMatrixContainer" class="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] overflow-x-auto shadow-sm">
+          <div id="monthlyRosterMatrixContainer" class="rounded-2xl border-2 border-[var(--border)] bg-[var(--card)] overflow-x-auto shadow-sm">
             <!-- Dirender oleh JS -->
           </div>
-          <p class="text-[11px] text-[var(--muted-foreground)] mt-2.5 px-1">
-            💡 <strong>Tips:</strong> Klik kotak tanggal untuk mengganti kode jadwal secara berurutan (<code class="font-mono">P → S → LS → OFF → CUTI</code>), atau pilih langsung dari daftar.
+          <p class="text-[11px] text-[var(--muted-foreground)] mt-2.5 px-1 font-medium">
+            💡 <strong>Tips:</strong> Klik kotak tanggal untuk mengganti kode jadwal secara berurutan (<code class="font-mono font-bold">P → S → LS → OFF → CUTI</code>), atau pilih langsung dari daftar.
           </p>
         </div>
       </div>
@@ -636,18 +737,18 @@
       <div id="schedulePanelHours" class="hidden flex-1 overflow-y-auto p-5 space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <h3 id="scheduleActiveDivisionTitle" class="text-sm font-extrabold">Divisi Kitchen</h3>
-            <p id="scheduleActiveDivisionCount" class="text-[11px] text-[var(--muted-foreground)]">0 karyawan terdaftar di divisi ini</p>
+            <h3 id="scheduleActiveDivisionTitle" class="text-base font-extrabold">Divisi Kitchen</h3>
+            <p id="scheduleActiveDivisionCount" class="text-[11px] text-[var(--muted-foreground)] font-medium">0 karyawan terdaftar di divisi ini</p>
           </div>
-          <span class="text-[11px] text-[var(--muted-foreground)] bg-[var(--content)] px-2.5 py-1 rounded-lg border border-[var(--border)]">Berlaku otomatis untuk P, S, LS</span>
+          <span class="text-[11px] text-[var(--foreground)] font-bold bg-[#FFD426]/40 px-2.5 py-1 rounded-xl border border-[var(--border)]">Berlaku otomatis untuk P, S, LS</span>
         </div>
 
         <div id="divisionShiftFormsContainer" class="space-y-3"></div>
       </div>
 
       <!-- Footer Simpan -->
-      <div class="px-5 py-3 border-t border-[var(--border)] bg-[var(--card)] flex gap-2 flex-shrink-0">
-        <button onclick="saveMasterScheduleAll()" class="flex-1 py-3.5 text-sm font-bold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-[0.99] cursor-pointer shadow-md">
+      <div class="px-5 py-3 border-t-2 border-[var(--border)] bg-[var(--card)] flex gap-2 flex-shrink-0">
+        <button onclick="saveMasterScheduleAll()" class="flex-1 py-3.5 text-sm font-extrabold rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer">
           💾 Simpan Master Jadwal & Sinkronkan
         </button>
       </div>
@@ -659,30 +760,30 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-kiosktools" class="fixed inset-0 z-50 hidden">
     <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal('kiosktools')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
         <h2 class="text-base font-bold">Menu Pengelolaan Kios</h2>
-        <button onclick="closeModal('kiosktools')" class="w-8 h-8 rounded-lg hover:bg-[var(--card)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)]">&times;</button>
+        <button onclick="closeModal('kiosktools')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
       </div>
       <div class="p-5 space-y-3">
-        <button onclick="closeModal('kiosktools'); openDivisionScheduleModal();" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer text-left">
+        <button onclick="closeModal('kiosktools'); openDivisionScheduleModal();" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
           <span class="text-xl">📅</span>
           <div>
-            <p class="text-sm font-semibold">Master Jadwal Bulanan per Divisi</p>
+            <p class="text-sm font-extrabold">Master Jadwal Bulanan per Divisi</p>
             <p class="text-[11px] text-[var(--muted-foreground)]">Atur matriks P, S, LS, OFF, CUTI per karyawan setiap bulan</p>
           </div>
         </button>
-        <button onclick="closeModal('kiosktools'); selectMode();" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer text-left">
+        <button onclick="closeModal('kiosktools'); selectMode();" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
           <span class="text-xl">☑️</span>
           <div>
-            <p class="text-sm font-semibold">Pilih Banyak Karyawan</p>
+            <p class="text-sm font-extrabold">Pilih Banyak Karyawan</p>
             <p class="text-[11px] text-[var(--muted-foreground)]">Tandai beberapa karyawan untuk dihapus sekaligus</p>
           </div>
         </button>
-        <button onclick="closeModal('kiosktools'); resetTodayAttendance();" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--error)]/30 bg-[color-mix(in_srgb,var(--error)_8%,transparent)] text-[var(--error)] hover:bg-[var(--error)] hover:text-white cursor-pointer text-left transition-colors">
+        <button onclick="closeModal('kiosktools'); resetTodayAttendance();" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 border-[#111111] bg-[#FEE2E2] text-[#991B1B] shadow-[0_3px_0_#111111] hover:opacity-95 cursor-pointer text-left transition-all">
           <span class="text-xl">🔄</span>
           <div>
-            <p class="text-sm font-bold">Reset Presensi Hari Ini</p>
+            <p class="text-sm font-extrabold">Reset Presensi Hari Ini</p>
             <p class="text-[11px] opacity-80">Kosongkan jam masuk, istirahat & foto hari ini</p>
           </div>
         </button>
@@ -695,23 +796,23 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-photo" class="fixed inset-0 z-50 hidden">
     <div class="modal-backdrop absolute inset-0 bg-black/85" onclick="closePhotoModal()"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[96vh] bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border)]">
+    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[96vh] bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
         <div>
           <div class="flex items-center gap-2">
-            <span id="photoActionBadge" class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[var(--success)] text-white">ABSEN MASUK</span>
+            <span id="photoActionBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-[var(--success)] text-white border border-[#111111]">ABSEN MASUK</span>
             <h2 id="photoEmpName" class="text-sm font-bold truncate max-w-[180px]">Nama Karyawan</h2>
           </div>
-          <p id="photoEmpMeta" class="text-[11px] text-[var(--muted-foreground)] mt-0.5">EMP001 • Kitchen • Shift P</p>
+          <p id="photoEmpMeta" class="text-[11px] text-[var(--muted-foreground)] font-medium mt-0.5">EMP001 • Kitchen • Shift P</p>
         </div>
         <div class="flex items-center gap-1.5">
-          <button onclick="switchPhotoCamera()" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer" title="Ganti Kamera Depan/Belakang">🔄 Balik</button>
-          <button onclick="closePhotoModal()" class="w-8 h-8 rounded-lg hover:bg-[var(--card)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] text-lg">&times;</button>
+          <button onclick="switchPhotoCamera()" class="px-2.5 py-1.5 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer" title="Ganti Kamera Depan/Belakang">🔄 Balik</button>
+          <button onclick="closePhotoModal()" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
         </div>
       </div>
 
       <div class="p-4 space-y-3 overflow-y-auto">
-        <div class="relative rounded-2xl overflow-hidden bg-black aspect-[4/3] max-h-[52vh] mx-auto w-full border border-[var(--border)] flex items-center justify-center shadow-inner">
+        <div class="relative rounded-2xl overflow-hidden bg-black aspect-[4/3] max-h-[52vh] mx-auto w-full border-2 border-[#111111] flex items-center justify-center shadow-inner">
           <video id="photoVideo" autoplay playsinline muted class="w-full h-full object-cover mirror-video"></video>
           <canvas id="photoCanvas" class="hidden"></canvas>
 
@@ -732,9 +833,9 @@
           </div>
         </div>
 
-        <p id="photoCamHint" class="text-[11px] text-center text-[var(--muted-foreground)]">Posisikan wajah di dalam frame. Jam dan lokasi otomatis tercetak permanen pada foto.</p>
+        <p id="photoCamHint" class="text-[11px] text-center text-[var(--muted-foreground)] font-medium">Posisikan wajah di dalam frame. Jam dan lokasi otomatis tercetak permanen pada foto.</p>
 
-        <button id="capturePhotoBtn" onclick="captureAttendancePhoto()" class="w-full py-4 text-sm font-bold rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg">
+        <button id="capturePhotoBtn" onclick="captureAttendancePhoto()" class="w-full py-4 text-sm font-extrabold rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer flex items-center justify-center gap-2">
           <span class="text-lg">📸</span>
           <span id="captureBtnText">Ambil Foto Sekarang</span>
         </button>
@@ -747,16 +848,16 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-photoview" class="fixed inset-0 z-[55] hidden">
     <div class="modal-backdrop absolute inset-0 bg-black/85" onclick="closeModal('photoview')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[94vh] bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border)]">
+    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[94vh] bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
         <h2 id="photoViewTitle" class="text-sm font-bold">Bukti Foto Absensi</h2>
-        <button onclick="closeModal('photoview')" class="w-8 h-8 rounded-lg hover:bg-[var(--card)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] text-lg">&times;</button>
+        <button onclick="closeModal('photoview')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
       </div>
       <div class="p-4 space-y-3 overflow-y-auto text-center">
-        <img id="photoViewImg" src="" alt="Bukti Foto" class="w-full max-h-[62vh] object-contain rounded-2xl border border-[var(--border)] bg-black mx-auto" />
-        <div class="flex gap-2">
-          <button id="photoViewDownloadBtn" class="flex-1 py-3 text-xs font-bold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">⬇️ Unduh Foto</button>
-          <button id="photoViewRetakeBtn" class="flex-1 py-3 text-xs font-semibold rounded-xl border border-[var(--border)] hover:bg-[var(--card)] cursor-pointer">📸 Foto Ulang</button>
+        <img id="photoViewImg" src="" alt="Bukti Foto" class="w-full max-h-[62vh] object-contain rounded-2xl border-2 border-[#111111] bg-black mx-auto" />
+        <div class="flex gap-2.5">
+          <button id="photoViewDownloadBtn" class="flex-1 py-3 text-xs font-extrabold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer">⬇️ Unduh Foto</button>
+          <button id="photoViewRetakeBtn" class="flex-1 py-3 text-xs font-extrabold rounded-xl bg-[var(--card)] jr-btn cursor-pointer">📸 Foto Ulang</button>
         </div>
       </div>
     </div>
@@ -767,29 +868,29 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-scanner" class="fixed inset-0 z-50 hidden">
     <div class="modal-backdrop absolute inset-0 bg-black/75" onclick="closeScanner()"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-[var(--success)] animate-pulse"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[var(--success)] border border-[#111111] animate-pulse"></span>
           <h2 class="text-base font-bold">Scan Kartu / NIK Karyawan</h2>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="torchBtn" onclick="toggleTorch()" class="hidden px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">🔦 Flash</button>
-          <button onclick="closeScanner()" class="w-8 h-8 rounded-lg hover:bg-[var(--card)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] text-lg">&times;</button>
+          <button id="torchBtn" onclick="toggleTorch()" class="hidden px-2.5 py-1.5 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] cursor-pointer">🔦 Flash</button>
+          <button onclick="closeScanner()" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
         </div>
       </div>
       <div class="p-5 space-y-4">
-        <div class="flex items-center justify-between p-3 rounded-xl bg-[var(--card)] border border-[var(--card-border)]">
+        <div class="flex items-center justify-between p-3.5 rounded-2xl jr-card">
           <div>
-            <p class="text-xs font-semibold">Langsung Buka Kamera Foto setelah Scan</p>
+            <p class="text-xs font-extrabold">Langsung Buka Kamera Foto setelah Scan</p>
             <p class="text-[11px] text-[var(--muted-foreground)]">Otomatis arahkan ke Masuk / Istirahat / Pulang</p>
           </div>
           <input type="checkbox" id="autoPhotoToggle" checked class="w-5 h-5 accent-[var(--primary)] cursor-pointer" />
         </div>
-        <div class="relative rounded-2xl overflow-hidden bg-black border border-[var(--border)]">
+        <div class="relative rounded-2xl overflow-hidden bg-black border-2 border-[#111111]">
           <div id="qr-reader" class="w-full"></div>
         </div>
-        <p id="scannerHint" class="text-xs text-center text-[var(--muted-foreground)]">Arahkan kamera ke QR Code atau Barcode NIK karyawan</p>
+        <p id="scannerHint" class="text-xs text-center text-[var(--muted-foreground)] font-medium">Arahkan kamera ke QR Code atau Barcode NIK karyawan</p>
       </div>
     </div>
   </div>
@@ -799,52 +900,69 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-import" class="fixed inset-0 z-50 hidden">
     <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal('import')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[92vh] bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[92vh] bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
         <h2 class="text-base font-bold">Koneksi & Sinkronisasi 2 Arah</h2>
-        <button onclick="closeModal('import')" class="w-8 h-8 rounded-lg hover:bg-[var(--card)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)]">&times;</button>
+        <button onclick="closeModal('import')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
       </div>
       <div class="flex-1 overflow-auto p-5 space-y-4">
-        <div class="p-4 rounded-2xl bg-[color-mix(in_srgb,var(--success)_10%,transparent)] border border-[var(--success)]/30 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label class="block text-xs font-bold text-[var(--success)]">1. URL Web App Apps Script (Wajib untuk Foto & Multi-Device)</label>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--success)] text-white">2 Arah</span>
+        <div class="p-3.5 rounded-2xl bg-[#B9D256]/35 border-2 border-[var(--border)] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-3 h-3 rounded-full bg-[var(--success)] border border-[#111111] flex-shrink-0"></span>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-[var(--foreground)]">Koneksi 2 Arah Tertanam di HTML</p>
+              <p class="text-[11px] text-[var(--muted-foreground)]">Perangkat baru otomatis terhubung ke Google Sheets & Drive tanpa setup.</p>
+            </div>
           </div>
-          <input id="webAppUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
-          <p class="text-[11px] text-[var(--muted-foreground)]">URL didapat setelah Deploy Apps Script sebagai Web App (Akses: Anyone).</p>
-          <div class="flex gap-2">
-            <button onclick="saveAndTestWebAppUrl()" class="flex-1 py-2 text-xs font-bold rounded-xl bg-[var(--success)] text-white hover:opacity-90 cursor-pointer">Simpan & Tes Koneksi</button>
-            <button onclick="pushAllToSheets()" class="px-3 py-2 text-xs font-semibold rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">Kirim Data Lokal ↑</button>
+          <button type="button" onclick="toggleConnectionEditMode()" id="toggleConnEditBtn" class="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] text-[10px] font-extrabold flex-shrink-0 cursor-pointer">Ubah Manual</button>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#B9D256]/25 border-2 border-[var(--border)] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-extrabold text-[var(--foreground)]">1. URL Web App Apps Script (Tertanam)</label>
+            <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#B9D256] text-[#111111] border border-[#111111]">2 Arah Aktif</span>
+          </div>
+          <input id="webAppUrlInput" type="url" readonly placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] opacity-85" />
+          <p class="text-[11px] text-[var(--muted-foreground)]">URL Web App sudah ditanam langsung di dalam file HTML ini.</p>
+          <div class="flex gap-2 pt-1">
+            <button onclick="saveAndTestWebAppUrl()" class="flex-1 py-2.5 text-xs font-extrabold rounded-xl bg-[var(--success)] text-white jr-btn cursor-pointer">Tes Koneksi 2 Arah</button>
+            <button onclick="pushAllToSheets()" class="px-3 py-2.5 text-xs font-extrabold rounded-xl bg-[var(--card)] jr-btn cursor-pointer">Kirim Data Lokal ↑</button>
           </div>
         </div>
 
-        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] space-y-2.5">
-          <label class="block text-xs font-bold text-[var(--foreground)]">2. Tautan Google Spreadsheet</label>
-          <input id="sheetUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/..."
-            class="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+        <div class="p-4 rounded-2xl jr-card space-y-2.5">
+          <label class="block text-xs font-extrabold text-[var(--foreground)]">2. Tautan Google Spreadsheet (Tertanam)</label>
+          <input id="sheetUrlInput" type="url" readonly placeholder="https://docs.google.com/spreadsheets/d/..."
+            class="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] opacity-85" />
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium mb-1 text-[var(--muted-foreground)]">Sheet Presensi</label>
+              <label class="block text-xs font-bold mb-1 text-[var(--muted-foreground)]">Sheet Presensi</label>
               <input id="sheetNameInput" type="text" value="Presensi_Harian"
-                class="w-full px-3.5 py-2 text-xs rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]" />
+                class="w-full px-3.5 py-2 text-xs font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]" />
             </div>
             <div>
-              <label class="block text-xs font-medium mb-1 text-[var(--muted-foreground)]">Range</label>
+              <label class="block text-xs font-bold mb-1 text-[var(--muted-foreground)]">Range</label>
               <input id="sheetRangeInput" type="text" value="A5:U100"
-                class="w-full px-3.5 py-2 text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]" />
+                class="w-full px-3.5 py-2 text-xs font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]" />
             </div>
           </div>
-          <button onclick="fetchFromGoogleSheets(false)" id="fetchSheetBtn" class="w-full py-2.5 text-xs font-bold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer flex items-center justify-center gap-2">
+          <button onclick="fetchFromGoogleSheets(false)" id="fetchSheetBtn" class="w-full py-2.5 text-xs font-extrabold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer flex items-center justify-center gap-2">
             <span>Tarik Data Terbaru dari Sheets ↓</span>
           </button>
         </div>
 
-        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] space-y-2">
-          <label class="block text-xs font-bold text-[var(--foreground)]">3. PIN Admin / Supervisor</label>
+        <div class="p-4 rounded-2xl jr-card space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-extrabold text-[var(--foreground)]">3. PIN Mode Kios / Admin</label>
+            <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#FFD426] text-[#111111] border border-[#111111]">Tersimpan di Sheets</span>
+          </div>
           <input id="adminPinInput" type="password" value="8888" placeholder="Default: 8888"
-            class="w-full px-3.5 py-2 text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
-          <p class="text-[10px] text-[var(--muted-foreground)]">Digunakan untuk beralih ke Mode Admin atau mengubah konfigurasi.</p>
+            class="w-full px-3.5 py-2 text-xs font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
+          <p class="text-[10px] text-[var(--muted-foreground)]">Digunakan untuk beralih ke Mode Kios / Admin dan disinkronkan ke Google Sheets.</p>
+          <button type="button" onclick="saveAdminPinToSheets()" class="w-full py-2.5 text-xs font-extrabold rounded-xl bg-[#0E4194] text-white jr-btn cursor-pointer">
+            🔐 Simpan PIN Kios / Admin ke Sheets
+          </button>
         </div>
       </div>
     </div>
@@ -855,40 +973,40 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-account" class="fixed inset-0 z-50 hidden">
     <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal('account')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
         <h2 class="text-base font-bold">Pengaturan Akun</h2>
-        <button onclick="closeModal('account')" class="w-8 h-8 rounded-lg hover:bg-[var(--card)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)]">&times;</button>
+        <button onclick="closeModal('account')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
       </div>
       <div class="p-5 space-y-3">
-        <button onclick="openChangePinModal()" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer text-left">
+        <button onclick="openChangePinModal()" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
           <span class="text-xl">🔐</span>
           <div>
-            <p class="text-sm font-semibold">Ubah PIN Mandiri</p>
+            <p class="text-sm font-extrabold">Ubah PIN Mandiri</p>
             <p class="text-[11px] text-[var(--muted-foreground)]">Ganti PIN untuk login di perangkat ini</p>
           </div>
         </button>
 
-        <button onclick="switchToKioskMode(true)" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer text-left">
+        <button onclick="switchToKioskMode(true)" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
           <span class="text-xl">🖥️</span>
           <div>
-            <p class="text-sm font-semibold">Beralih ke Mode Kios / Admin</p>
+            <p class="text-sm font-extrabold">Beralih ke Mode Kios / Admin</p>
             <p class="text-[11px] text-[var(--muted-foreground)]">Untuk supervisor atau tablet absen bersama</p>
           </div>
         </button>
 
-        <button onclick="toggleTheme()" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer text-left">
+        <button onclick="toggleTheme()" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
           <span class="text-xl">🌓</span>
           <div>
-            <p class="text-sm font-semibold">Ganti Tema Gelap / Terang</p>
+            <p class="text-sm font-extrabold">Ganti Tema Gelap / Terang</p>
             <p class="text-[11px] text-[var(--muted-foreground)]">Sesuaikan kenyamanan mata</p>
           </div>
         </button>
 
-        <button onclick="logoutEmployee()" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--error)]/30 bg-[color-mix(in_srgb,var(--error)_8%,transparent)] text-[var(--error)] hover:bg-[var(--error)] hover:text-white cursor-pointer text-left transition-colors">
+        <button onclick="logoutEmployee()" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 border-[#111111] bg-[#FEE2E2] text-[#991B1B] shadow-[0_3px_0_#111111] hover:opacity-95 cursor-pointer text-left transition-all">
           <span class="text-xl">🚪</span>
           <div>
-            <p class="text-sm font-bold">Keluar / Ganti Akun</p>
+            <p class="text-sm font-extrabold">Keluar / Ganti Akun</p>
             <p class="text-[11px] opacity-80">Hapus sesi akun ini dari perangkat</p>
           </div>
         </button>
@@ -901,18 +1019,18 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-changepin" class="fixed inset-0 z-[55] hidden">
     <div class="modal-backdrop absolute inset-0 bg-black/70" onclick="closeModal('changepin')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
         <h2 class="text-base font-bold">Ubah PIN Karyawan</h2>
-        <button onclick="closeModal('changepin')" class="w-8 h-8 rounded-lg hover:bg-[var(--card)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)]">&times;</button>
+        <button onclick="closeModal('changepin')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
       </div>
       <div class="p-5 space-y-3">
         <div>
-          <label class="block text-xs font-semibold mb-1 text-[var(--muted-foreground)]">PIN Baru (Minimal 4 Angka)</label>
+          <label class="block text-xs font-bold mb-1 text-[var(--muted-foreground)]">PIN Baru (Minimal 4 Angka)</label>
           <input id="newPinInput" type="password" placeholder="Contoh: 654321" maxlength="10"
-            class="w-full px-3.5 py-3 text-sm font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+            class="w-full px-3.5 py-3 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
         </div>
-        <button onclick="submitChangePin()" class="w-full py-3.5 text-sm font-bold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Simpan PIN Baru</button>
+        <button onclick="submitChangePin()" class="w-full py-3.5 text-sm font-extrabold rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer">Simpan PIN Baru</button>
       </div>
     </div>
   </div>
@@ -922,21 +1040,21 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-add" class="fixed inset-0 z-50 hidden">
     <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal('add')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[92vh] bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[92vh] bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
         <h2 id="addModalTitle" class="text-base font-bold">Tambah Karyawan</h2>
-        <button onclick="closeModal('add')" class="w-8 h-8 rounded-lg hover:bg-[var(--card)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)]">&times;</button>
+        <button onclick="closeModal('add')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
       </div>
       <div class="flex-1 overflow-auto p-5">
         <form id="employeeForm" class="space-y-3">
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">NIK *</label>
-              <input id="f-nik" type="text" placeholder="EMP006" class="w-full px-3.5 py-2.5 text-sm font-mono uppercase rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+              <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">NIK *</label>
+              <input id="f-nik" type="text" placeholder="EMP006" class="w-full px-3.5 py-2.5 text-sm font-mono font-bold uppercase rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
             </div>
             <div>
-              <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">Divisi *</label>
-              <select id="f-jabatan" onchange="autoFillShiftSchedule()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[var(--border)] bg-[var(--content)]">
+              <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">Divisi *</label>
+              <select id="f-jabatan" onchange="autoFillShiftSchedule()" class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]">
                 <option value="Kitchen">Kitchen</option>
                 <option value="Bar">Bar</option>
                 <option value="Server">Server</option>
@@ -946,13 +1064,13 @@
             </div>
           </div>
           <div>
-            <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">Nama Karyawan *</label>
-            <input id="f-nama" type="text" placeholder="Nama lengkap..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+            <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">Nama Karyawan *</label>
+            <input id="f-nama" type="text" placeholder="Nama lengkap..." class="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">Jadwal Default</label>
-              <select id="f-shift" onchange="autoFillShiftSchedule()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[var(--border)] bg-[var(--content)]">
+              <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">Jadwal Default</label>
+              <select id="f-shift" onchange="autoFillShiftSchedule()" class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]">
                 <option value="P">P (Pagi)</option>
                 <option value="S">S (Siang)</option>
                 <option value="LS">LS (Long Shift)</option>
@@ -961,35 +1079,35 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">PIN Akun (Login)</label>
-              <input id="f-pin" type="text" value="123456" placeholder="123456" class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+              <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">PIN Akun (Login)</label>
+              <input id="f-pin" type="text" value="123456" placeholder="123456" class="w-full px-3.5 py-2.5 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
             </div>
           </div>
           <div>
-            <label class="block text-xs font-medium mb-1.5 text-[var(--muted-foreground)]">No WhatsApp</label>
-            <input id="f-nohp" type="tel" placeholder="08123456789" class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+            <label class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)]">No WhatsApp</label>
+            <input id="f-nohp" type="tel" placeholder="08123456789" class="w-full px-3.5 py-2.5 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
           </div>
-          <div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+          <div class="p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--border)] space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">Jam Absen (Otomatis dari Divisi)</span>
-              <button type="button" onclick="autoFillShiftSchedule()" class="text-[10px] text-[var(--link)] font-semibold hover:underline cursor-pointer">Reset ke Default Divisi</button>
+              <span class="text-[11px] font-extrabold text-[var(--muted-foreground)]">Jam Absen (Otomatis dari Divisi)</span>
+              <button type="button" onclick="autoFillShiftSchedule()" class="text-[10px] text-[var(--link)] font-extrabold hover:underline cursor-pointer">Reset ke Default Divisi</button>
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-[10px] font-medium mb-1 text-[var(--muted-foreground)]">Jadwal Masuk</label>
-                <input id="f-jadwalMasuk" type="time" value="08:00" class="w-full px-3 py-2 text-sm rounded-xl border border-[var(--border)] bg-[var(--background)]" />
+                <label class="block text-[10px] font-bold mb-1 text-[var(--muted-foreground)]">Jadwal Masuk</label>
+                <input id="f-jadwalMasuk" type="time" value="08:00" class="w-full px-3 py-2 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--card)]" />
               </div>
               <div>
-                <label class="block text-[10px] font-medium mb-1 text-[var(--muted-foreground)]">Jadwal Keluar</label>
-                <input id="f-jadwalKeluar" type="time" value="16:00" class="w-full px-3 py-2 text-sm rounded-xl border border-[var(--border)] bg-[var(--background)]" />
+                <label class="block text-[10px] font-bold mb-1 text-[var(--muted-foreground)]">Jadwal Keluar</label>
+                <input id="f-jadwalKeluar" type="time" value="16:00" class="w-full px-3 py-2 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--card)]" />
               </div>
             </div>
           </div>
           <input id="f-editIndex" type="hidden" value="-1" />
         </form>
       </div>
-      <div class="px-5 py-3 border-t border-[var(--border)]">
-        <button onclick="saveEmployee()" class="w-full py-3.5 text-sm font-semibold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Simpan & Perbarui Master</button>
+      <div class="px-5 py-3 border-t-2 border-[var(--card-border)] bg-[var(--card)]">
+        <button onclick="saveEmployee()" class="w-full py-3.5 text-sm font-extrabold rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer">Simpan & Perbarui Master</button>
       </div>
     </div>
   </div>
@@ -999,8 +1117,8 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-detail" class="fixed inset-0 z-50 hidden">
     <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal('detail')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[92vh] bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="w-10 h-1 rounded-full bg-[var(--border)] mx-auto mt-3"></div>
+    <div class="modal-slide absolute bottom-0 left-0 right-0 max-h-[92vh] bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="w-12 h-1.5 rounded-full bg-[var(--border)] mx-auto mt-3"></div>
       <div id="detailContent" class="p-5 overflow-y-auto"></div>
     </div>
   </div>
@@ -1010,21 +1128,42 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="modal-export" class="fixed inset-0 z-50 hidden">
     <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeModal('export')"></div>
-    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
         <h2 class="text-base font-bold">Export Laporan Absensi</h2>
-        <button onclick="closeModal('export')" class="w-8 h-8 rounded-lg hover:bg-[var(--card)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)]">&times;</button>
+        <button onclick="closeModal('export')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
       </div>
       <div class="p-5 space-y-3">
-        <button onclick="exportData('csv')" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer text-left">
+        <button onclick="exportData('csv')" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
           <span class="text-xl">📄</span>
-          <div><p class="text-sm font-semibold">Export CSV Lengkap</p><p class="text-[11px] text-[var(--muted-foreground)]">Unduh laporan lengkap dengan rincian istirahat</p></div>
+          <div><p class="text-sm font-extrabold">Export CSV Lengkap</p><p class="text-[11px] text-[var(--muted-foreground)]">Unduh laporan lengkap dengan rincian istirahat</p></div>
         </button>
-        <button onclick="exportData('tsv')" class="w-full flex items-center gap-3 p-3.5 rounded-2xl border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer text-left">
+        <button onclick="exportData('tsv')" class="w-full flex items-center gap-3 p-3.5 rounded-2xl jr-card jr-btn cursor-pointer text-left">
           <span class="text-xl">📊</span>
-          <div><p class="text-sm font-semibold">Export TSV (Excel / Sheets)</p><p class="text-[11px] text-[var(--muted-foreground)]">Format tab-separated untuk copy-paste</p></div>
+          <div><p class="text-sm font-extrabold">Export TSV (Excel / Sheets)</p><p class="text-[11px] text-[var(--muted-foreground)]">Format tab-separated untuk copy-paste</p></div>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <!-- MODAL: PIN ADMIN / SUPERVISOR -->
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <div id="modal-adminpin" class="fixed inset-0 z-[60] hidden">
+    <div class="modal-backdrop absolute inset-0 bg-black/70" onclick="closeModal('adminpin')"></div>
+    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
+        <h2 class="text-base font-bold">PIN Admin / Supervisor</h2>
+        <button onclick="closeModal('adminpin')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
+      </div>
+      <form onsubmit="submitAdminPinModal(event)" class="p-5 space-y-3">
+        <div>
+          <label class="block text-xs font-bold mb-1 text-[var(--muted-foreground)]">Masukkan PIN Admin (Default: 8888)</label>
+          <input id="kioskAdminPinPromptInput" type="password" placeholder="8888" required
+            class="w-full px-3.5 py-3 text-sm font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
+        </div>
+        <button type="submit" class="w-full py-3.5 text-sm font-extrabold rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer">Masuk Mode Kios / Admin</button>
+      </form>
     </div>
   </div>
 
@@ -1035,13 +1174,14 @@
 // ════════════════════════════════════════════════════════════════════════════
 // KONFIGURASI DATABASE GOOGLE SHEETS, DIVISI & MASTER JADWAL BULANAN
 // ════════════════════════════════════════════════════════════════════════════
-const DEFAULT_CONFIG = {
+const EMBEDDED_CONFIG = Object.freeze({
   sheetUrl: "https://docs.google.com/spreadsheets/d/1GZkbuMXJzMdCtq2chGEsHpnl3CZ6NtWdHiz_ogaEXvU/edit?gid=0#gid=0",
   sheetName: "Presensi_Harian",
   sheetRange: "A5:U100",
   webAppUrl: "https://script.google.com/macros/s/AKfycbxWGpyTvTvrUPTBRnYvIgYncQdKMNAhhoQhLnbHXVNS92aQG1Ag1MrqGP5I9hu70qAE1Q/exec",
   adminPin: "8888"
-};
+});
+const DEFAULT_CONFIG = EMBEDDED_CONFIG;
 
 const OLD_WEBAPP_URLS = [
   "https://script.google.com/macros/s/AKfycbwawtQwFgoSgNVKsv1ViMflrheX-ttZcwD8OfzloI-NCOIvPe3NutJXIkNkwJj0Tx4cGw/exec"
@@ -1108,7 +1248,6 @@ const KEY_MONTHLY_ROSTER = 'absensi_monthly_roster_v1';
 let employees = [];
 let filtered = [];
 let divisionSchedules = {};
-// Struktur monthlyRoster: { "2026-11": { "EMP001": { "1": "P", "2": "S", ..., "30": "OFF" } } }
 let monthlyRoster = {};
 let activeScheduleDivisionTab = 'Kitchen';
 let activeRosterMonthKey = '';
@@ -1294,11 +1433,11 @@ function switchScheduleSubTab(subTab) {
   const btnHours = document.getElementById('subTabHoursBtn');
 
   if (isRoster) {
-    btnRoster.className = 'px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm';
-    btnHours.className = 'px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+    btnRoster.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+    btnHours.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
   } else {
-    btnHours.className = 'px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm';
-    btnRoster.className = 'px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+    btnHours.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+    btnRoster.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
   }
 }
 
@@ -1338,13 +1477,13 @@ function renderDivisionScheduleModal() {
   tabsEl.innerHTML = DIVISIONS.map(div => {
     const isActive = div === activeScheduleDivisionTab;
     const count = employees.filter(e => normalizeDivisionName(e.jabatan).toLowerCase() === div.toLowerCase()).length;
-    return `<button type="button" onclick="selectScheduleDivisionTab('${div}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-all flex items-center gap-1.5 ${
+    return `<button type="button" onclick="selectScheduleDivisionTab('${div}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer transition-all flex items-center gap-1.5 ${
       isActive
-        ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
-        : 'bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]'
+        ? 'bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn'
+        : 'bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border-2 border-[var(--border)]'
     }">
       <span>${div}</span>
-      <span class="px-1.5 py-0.2 rounded-full text-[10px] ${isActive ? 'bg-white/20 text-white' : 'bg-[var(--card)] text-[var(--muted-foreground)]'}">${count}</span>
+      <span class="px-1.5 py-0.2 rounded-full text-[10px] ${isActive ? 'bg-white/25 text-white' : 'bg-[var(--card)] text-[var(--foreground)]'}">${count}</span>
     </button>`;
   }).join('');
 
@@ -1359,7 +1498,7 @@ function renderMonthlyRosterMatrix() {
   if (divMembers.length === 0) {
     container.innerHTML = `
       <div class="p-8 text-center space-y-2">
-        <p class="text-sm font-bold text-[var(--foreground)]">Belum ada karyawan di Divisi ${activeScheduleDivisionTab}</p>
+        <p class="text-sm font-extrabold text-[var(--foreground)]">Belum ada karyawan di Divisi ${activeScheduleDivisionTab}</p>
         <p class="text-xs text-[var(--muted-foreground)]">Tambahkan karyawan dengan divisi ${activeScheduleDivisionTab} terlebih dahulu melalui tombol + di Kios.</p>
       </div>
     `;
@@ -1383,9 +1522,9 @@ function renderMonthlyRosterMatrix() {
     const isSunday = dt.getDay() === 0;
     const isToday = isCurrentMonth && d === todayDay;
     headerDaysHtml += `
-      <th class="px-1 py-2 text-center border-b border-r border-[var(--card-border)] min-w-[44px] ${isToday ? 'bg-[#f8b50e]/25' : ''}">
-        <span class="block text-[9px] font-semibold ${isSunday ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]'}">${dayName}</span>
-        <span class="block text-xs font-mono font-extrabold ${isToday ? 'text-[#df3b06]' : ''}">${d}</span>
+      <th class="px-1 py-2 text-center border-b-2 border-r border-[var(--card-border)] min-w-[44px] ${isToday ? 'bg-[#FFD426]/40' : ''}">
+        <span class="block text-[9px] font-bold ${isSunday ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]'}">${dayName}</span>
+        <span class="block text-xs font-mono font-extrabold ${isToday ? 'text-[#F25019]' : ''}">${d}</span>
       </th>
     `;
   }
@@ -1410,7 +1549,7 @@ function renderMonthlyRosterMatrix() {
       const isToday = isCurrentMonth && d === todayDay;
 
       cellsHtml += `
-        <td class="p-1 text-center border-b border-r border-[var(--card-border)] ${isToday ? 'bg-[#f8b50e]/12' : ''}">
+        <td class="p-1 text-center border-b border-r border-[var(--card-border)] ${isToday ? 'bg-[#FFD426]/20' : ''}">
           <button type="button"
             onclick="cycleEmployeeDayCode('${nik}', ${d})"
             title="${emp.nama} • Tgl ${d}: ${meta.label} (Klik untuk ganti)"
@@ -1423,13 +1562,13 @@ function renderMonthlyRosterMatrix() {
 
     return `
       <tr class="hover:bg-[var(--content)]/40">
-        <td class="sticky-col px-3 py-2 border-b border-r border-[var(--card-border)] min-w-[145px] max-w-[165px]">
+        <td class="sticky-col px-3 py-2 border-b border-r-2 border-[var(--card-border)] min-w-[145px] max-w-[165px]">
           <div class="flex items-center justify-between gap-1">
             <div class="min-w-0">
-              <p class="text-xs font-bold truncate">${escapeHtml(emp.nama)}</p>
-              <p class="text-[10px] font-mono text-[var(--muted-foreground)]">${escapeHtml(emp.nik)}</p>
+              <p class="text-xs font-extrabold truncate">${escapeHtml(emp.nama)}</p>
+              <p class="text-[10px] font-mono font-bold text-[var(--muted-foreground)]">${escapeHtml(emp.nik)}</p>
             </div>
-            <select onchange="fillWholeMonthForEmployee('${nik}', this.value); this.value='';" title="Isi 1 bulan penuh untuk ${escapeHtml(emp.nama)}" class="text-[10px] px-1 py-0.5 rounded border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+            <select onchange="fillWholeMonthForEmployee('${nik}', this.value); this.value='';" title="Isi 1 bulan penuh untuk ${escapeHtml(emp.nama)}" class="text-[10px] font-bold px-1 py-0.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">
               <option value="">Set All</option>
               <option value="P">Semua P</option>
               <option value="S">Semua S</option>
@@ -1438,7 +1577,7 @@ function renderMonthlyRosterMatrix() {
               <option value="CUTI">Semua CUTI</option>
             </select>
           </div>
-          <div class="flex items-center gap-1 mt-1 text-[9px] font-mono text-[var(--muted-foreground)]">
+          <div class="flex items-center gap-1 mt-1 text-[9px] font-mono font-bold text-[var(--muted-foreground)]">
             <span>P:${countP}</span>•<span>S:${countS}</span>•<span>LS:${countLS}</span>•<span>OFF:${countOFF}</span>${countCUTI > 0 ? `•<span class="text-[var(--error)]">C:${countCUTI}</span>` : ''}
           </div>
         </td>
@@ -1451,7 +1590,7 @@ function renderMonthlyRosterMatrix() {
     <table class="roster-table w-full border-collapse text-left">
       <thead class="bg-[var(--content)]">
         <tr>
-          <th class="sticky-col px-3 py-2 text-[11px] font-bold uppercase tracking-wider border-b border-r border-[var(--card-border)] min-w-[145px]">
+          <th class="sticky-col px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider border-b-2 border-r-2 border-[var(--card-border)] min-w-[145px]">
             Karyawan (${divMembers.length})
           </th>
           ${headerDaysHtml}
@@ -1522,23 +1661,23 @@ function renderDivisionHoursForm() {
     const sData = divPlan[code] || { masuk: '08:00', keluar: '16:00', toleransi: 15 };
     const meta = SCHEDULE_CODE_META[code];
     return `
-      <div class="p-4 rounded-2xl border border-[var(--card-border)] bg-[var(--card)] space-y-3 shadow-sm">
+      <div class="p-4 rounded-2xl jr-card space-y-3">
         <div class="flex items-center justify-between">
-          <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${meta.badgeClass}">${code} • ${meta.label}</span>
-          <span class="text-[11px] text-[var(--muted-foreground)]">Batas toleransi: <strong>${sData.toleransi} mnt</strong></span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${meta.badgeClass}">${code} • ${meta.label}</span>
+          <span class="text-[11px] text-[var(--muted-foreground)] font-medium">Batas toleransi: <strong>${sData.toleransi} mnt</strong></span>
         </div>
         <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label class="block text-[10px] font-semibold text-[var(--muted-foreground)] mb-1">Jam Masuk</label>
-            <input type="time" id="sched-${code}-masuk" value="${sData.masuk}" class="w-full px-2.5 py-2 text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+            <label class="block text-[10px] font-bold text-[var(--muted-foreground)] mb-1">Jam Masuk</label>
+            <input type="time" id="sched-${code}-masuk" value="${sData.masuk}" class="w-full px-2.5 py-2 text-xs font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
           </div>
           <div>
-            <label class="block text-[10px] font-semibold text-[var(--muted-foreground)] mb-1">Jam Keluar</label>
-            <input type="time" id="sched-${code}-keluar" value="${sData.keluar}" class="w-full px-2.5 py-2 text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+            <label class="block text-[10px] font-bold text-[var(--muted-foreground)] mb-1">Jam Keluar</label>
+            <input type="time" id="sched-${code}-keluar" value="${sData.keluar}" class="w-full px-2.5 py-2 text-xs font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
           </div>
           <div>
-            <label class="block text-[10px] font-semibold text-[var(--muted-foreground)] mb-1">Toleransi (Mnt)</label>
-            <input type="number" min="0" max="120" id="sched-${code}-toleransi" value="${sData.toleransi}" class="w-full px-2.5 py-2 text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--content)]" />
+            <label class="block text-[10px] font-bold text-[var(--muted-foreground)] mb-1">Toleransi (Mnt)</label>
+            <input type="number" min="0" max="120" id="sched-${code}-toleransi" value="${sData.toleransi}" class="w-full px-2.5 py-2 text-xs font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
           </div>
         </div>
       </div>
@@ -1584,16 +1723,50 @@ function getConfig() {
     const raw = localStorage.getItem(KEY_CONFIG);
     if (raw) {
       const parsed = JSON.parse(raw);
-      const isOldUrl = !parsed.webAppUrl || OLD_WEBAPP_URLS.includes(parsed.webAppUrl);
+      const useCustom = parsed.customOverride === true && parsed.webAppUrl && !OLD_WEBAPP_URLS.includes(parsed.webAppUrl);
       return {
-        ...DEFAULT_CONFIG,
-        ...parsed,
-        webAppUrl: isOldUrl ? DEFAULT_CONFIG.webAppUrl : parsed.webAppUrl,
-        sheetUrl: parsed.sheetUrl || DEFAULT_CONFIG.sheetUrl
+        ...EMBEDDED_CONFIG,
+        adminPin: parsed.adminPin || EMBEDDED_CONFIG.adminPin,
+        sheetName: parsed.sheetName || EMBEDDED_CONFIG.sheetName,
+        sheetRange: parsed.sheetRange || EMBEDDED_CONFIG.sheetRange,
+        webAppUrl: useCustom ? parsed.webAppUrl : EMBEDDED_CONFIG.webAppUrl,
+        sheetUrl: (parsed.customOverride === true && parsed.sheetUrl) ? parsed.sheetUrl : EMBEDDED_CONFIG.sheetUrl,
+        customOverride: Boolean(parsed.customOverride)
       };
     }
   } catch (e) {}
-  return { ...DEFAULT_CONFIG };
+  return { ...EMBEDDED_CONFIG, customOverride: false };
+}
+
+function toggleConnectionEditMode() {
+  const webAppEl = document.getElementById('webAppUrlInput');
+  const sheetEl = document.getElementById('sheetUrlInput');
+  const btn = document.getElementById('toggleConnEditBtn');
+  if (!webAppEl || !sheetEl || !btn) return;
+  const isLocked = webAppEl.hasAttribute('readonly');
+  if (isLocked) {
+    webAppEl.removeAttribute('readonly');
+    sheetEl.removeAttribute('readonly');
+    webAppEl.classList.remove('opacity-85', 'bg-[var(--content)]');
+    webAppEl.classList.add('bg-[var(--card)]');
+    sheetEl.classList.remove('opacity-85');
+    btn.textContent = 'Reset ke Bawaan';
+  } else {
+    webAppEl.value = EMBEDDED_CONFIG.webAppUrl;
+    sheetEl.value = EMBEDDED_CONFIG.sheetUrl;
+    webAppEl.setAttribute('readonly', 'readonly');
+    sheetEl.setAttribute('readonly', 'readonly');
+    webAppEl.classList.add('opacity-85', 'bg-[var(--content)]');
+    webAppEl.classList.remove('bg-[var(--card)]');
+    sheetEl.classList.add('opacity-85');
+    btn.textContent = 'Ubah Manual';
+    const cfg = getConfig();
+    cfg.webAppUrl = EMBEDDED_CONFIG.webAppUrl;
+    cfg.sheetUrl = EMBEDDED_CONFIG.sheetUrl;
+    cfg.customOverride = false;
+    saveConfig(cfg);
+    showToast('Koneksi dikembalikan ke bawaan HTML', 'info');
+  }
 }
 
 function saveConfig(cfg) {
@@ -1630,8 +1803,12 @@ function updateWebAppBanner() {
 // MODE SWITCHER (KARYAWAN PRIBADI vs KIOS/ADMIN)
 // ════════════════════════════════════════════════════════════════════════════
 function initDeviceMode() {
-  const savedMode = localStorage.getItem(KEY_DEVICE_MODE);
-  const savedUser = localStorage.getItem(KEY_CURRENT_USER);
+  let savedMode = null;
+  let savedUser = null;
+  try {
+    savedMode = localStorage.getItem(KEY_DEVICE_MODE);
+    savedUser = localStorage.getItem(KEY_CURRENT_USER);
+  } catch (e) {}
 
   if (savedUser) {
     try {
@@ -1687,13 +1864,27 @@ function autoFillLoginName() {
   }
 }
 
-function handleEmployeeLogin(e) {
+async function handleEmployeeLogin(e) {
   e.preventDefault();
   const nik = document.getElementById('loginNik').value.trim().toUpperCase();
   const pin = document.getElementById('loginPin').value.trim();
   const remember = document.getElementById('loginRemember').checked;
+  const submitBtn = document.getElementById('loginSubmitBtn');
 
-  const found = employees.find(emp => emp.nik.toUpperCase() === nik);
+  let found = employees.find(emp => emp.nik.toUpperCase() === nik);
+  if (!found) {
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Menyinkronkan data Sheets...</span>';
+    }
+    await syncNowWithSheets(false);
+    found = employees.find(emp => emp.nik.toUpperCase() === nik);
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<span>Masuk ke Akun Saya</span><span>→</span>';
+    }
+  }
+
   if (!found) {
     showToast('NIK tidak terdaftar dalam database', 'error');
     return;
@@ -1707,8 +1898,10 @@ function handleEmployeeLogin(e) {
 
   loggedInUser = found;
   if (remember) {
-    localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(found));
-    localStorage.setItem(KEY_DEVICE_MODE, 'employee');
+    try {
+      localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(found));
+      localStorage.setItem(KEY_DEVICE_MODE, 'employee');
+    } catch (err) {}
   }
 
   showToast(`Selamat datang, ${found.nama}!`, 'success');
@@ -1718,12 +1911,11 @@ function handleEmployeeLogin(e) {
 }
 
 function showDefaultPinTip() {
-  alert('PIN default untuk seluruh karyawan adalah: 123456\n\nSetelah berhasil masuk, Anda dapat mengubah PIN secara mandiri melalui menu Pengaturan Akun.');
+  showToast('PIN default karyawan adalah 123456. Ubah di Pengaturan Akun setelah login.', 'info');
 }
 
 function logoutEmployee() {
-  if (!confirm('Keluar dari akun ini di perangkat ini?')) return;
-  localStorage.removeItem(KEY_CURRENT_USER);
+  try { localStorage.removeItem(KEY_CURRENT_USER); } catch (e) {}
   loggedInUser = null;
   closeModal('account');
   showView('login');
@@ -1733,16 +1925,35 @@ function logoutEmployee() {
 
 function switchToKioskMode(promptPin = true) {
   if (promptPin) {
-    const cfg = getConfig();
-    const pin = prompt('Masukkan PIN Admin / Supervisor:', '');
-    if (pin === null) return;
-    if (pin !== cfg.adminPin) {
-      showToast('PIN Admin salah!', 'error');
-      return;
-    }
+    const inp = document.getElementById('kioskAdminPinPromptInput');
+    if (inp) inp.value = '';
+    openModal('adminpin');
+    setTimeout(() => { if (inp) inp.focus(); }, 150);
+    return;
   }
 
-  localStorage.setItem(KEY_DEVICE_MODE, 'kiosk');
+  enterKioskModeConfirmed();
+}
+
+async function submitAdminPinModal(e) {
+  e.preventDefault();
+  let cfg = getConfig();
+  const pin = document.getElementById('kioskAdminPinPromptInput').value.trim();
+  if (pin !== cfg.adminPin) {
+    showToast('Memeriksa PIN terbaru dari Google Sheets...', 'info');
+    await syncNowWithSheets(false);
+    cfg = getConfig();
+  }
+  if (pin !== cfg.adminPin) {
+    showToast('PIN Admin salah!', 'error');
+    return;
+  }
+  closeModal('adminpin');
+  enterKioskModeConfirmed();
+}
+
+function enterKioskModeConfirmed() {
+  try { localStorage.setItem(KEY_DEVICE_MODE, 'kiosk'); } catch (e) {}
   closeModal('account');
   showView('kiosk');
   rebuildFilters();
@@ -1751,7 +1962,7 @@ function switchToKioskMode(promptPin = true) {
 }
 
 function switchToEmployeeMode() {
-  localStorage.setItem(KEY_DEVICE_MODE, 'employee');
+  try { localStorage.setItem(KEY_DEVICE_MODE, 'employee'); } catch (e) {}
   if (loggedInUser) {
     showView('employee');
     renderEmployeeDashboard();
@@ -1820,7 +2031,7 @@ function renderEmployeeDashboard() {
   document.getElementById('empDivisionBadge').textContent = `DIVISI ${eff.divisi.toUpperCase()}`;
   const codeBadgeEl = document.getElementById('empShiftCodeBadge');
   codeBadgeEl.textContent = `KODE: ${eff.code}`;
-  codeBadgeEl.className = `text-[10px] font-mono font-extrabold px-2 py-0.5 rounded ${eff.badgeClass}`;
+  codeBadgeEl.className = `text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full ${eff.badgeClass}`;
   document.getElementById('empNikBadge').textContent = `NIK: ${current.nik}`;
 
   if (eff.isWork) {
@@ -1871,16 +2082,16 @@ function renderEmployeeDashboard() {
   if (!hasIn) {
     if (!eff.isWork) {
       btnContainer.innerHTML = `
-        <div class="p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-center space-y-2">
-          <p class="text-xs font-bold text-[var(--foreground)]">Hari ini jadwal Anda adalah <span class="px-2 py-0.5 rounded ${eff.badgeClass}">${eff.code} (${eff.shiftLabel})</span></p>
-          <button onclick="openPhotoAttendance(${empIdx}, 'in')" class="w-full py-2.5 text-xs font-bold rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">
+        <div class="p-3.5 rounded-2xl bg-[var(--content)] border-2 border-[var(--border)] text-center space-y-2">
+          <p class="text-xs font-extrabold text-[var(--foreground)]">Hari ini jadwal Anda adalah <span class="px-2 py-0.5 rounded-full ${eff.badgeClass}">${eff.code} (${eff.shiftLabel})</span></p>
+          <button onclick="openPhotoAttendance(${empIdx}, 'in')" class="w-full py-2.5 text-xs font-extrabold rounded-xl bg-[var(--card)] jr-btn cursor-pointer">
             📸 Tetap Ambil Absen Masuk (Lembur / Ganti Shift)
           </button>
         </div>
       `;
     } else {
       btnContainer.innerHTML = `
-        <button onclick="openPhotoAttendance(${empIdx}, 'in')" class="w-full py-4 text-base font-extrabold rounded-2xl bg-[var(--success)] text-white hover:opacity-95 active:scale-[0.98] shadow-lg flex items-center justify-center gap-2.5 cursor-pointer">
+        <button onclick="openPhotoAttendance(${empIdx}, 'in')" class="w-full py-4 text-base font-extrabold rounded-2xl bg-[var(--success)] text-white jr-btn flex items-center justify-center gap-2.5 cursor-pointer">
           <span class="text-xl">📸</span>
           <span>Ambil Absen Masuk (${eff.code} • ${eff.masuk})</span>
         </button>
@@ -1888,7 +2099,7 @@ function renderEmployeeDashboard() {
     }
   } else if (onBreak) {
     btnContainer.innerHTML = `
-      <button onclick="openPhotoAttendance(${empIdx}, 'breakEnd')" class="w-full py-4 text-base font-extrabold rounded-2xl bg-[#0284c7] text-white hover:opacity-95 active:scale-[0.98] shadow-lg flex items-center justify-center gap-2.5 cursor-pointer">
+      <button onclick="openPhotoAttendance(${empIdx}, 'breakEnd')" class="w-full py-4 text-base font-extrabold rounded-2xl bg-[#0E4194] text-white jr-btn flex items-center justify-center gap-2.5 cursor-pointer">
         <span class="text-xl">🔄</span>
         <span>Selesai Istirahat & Kembali Bekerja</span>
       </button>
@@ -1898,17 +2109,17 @@ function renderEmployeeDashboard() {
     btnContainer.innerHTML = `
       <div class="grid grid-cols-2 gap-2.5">
         ${!doneBreak ? `
-          <button onclick="openPhotoAttendance(${empIdx}, 'breakStart')" class="py-3.5 text-sm font-bold rounded-2xl bg-[#d97706] text-white hover:opacity-95 active:scale-[0.98] shadow-md flex items-center justify-center gap-2 cursor-pointer">
+          <button onclick="openPhotoAttendance(${empIdx}, 'breakStart')" class="py-3.5 text-sm font-extrabold rounded-2xl bg-[#FFD426] text-[#111111] jr-btn flex items-center justify-center gap-2 cursor-pointer">
             <span>☕</span>
             <span>Mulai Istirahat</span>
           </button>
         ` : `
-          <div class="py-3 px-2 rounded-2xl bg-[var(--content)] border border-[var(--border)] text-center flex flex-col justify-center">
-            <span class="text-[10px] text-[var(--muted-foreground)]">Istirahat Selesai</span>
-            <span class="text-xs font-bold">${current.breakStart} - ${current.breakEnd}</span>
+          <div class="py-3 px-2 rounded-2xl bg-[var(--content)] border-2 border-[var(--border)] text-center flex flex-col justify-center">
+            <span class="text-[10px] font-bold text-[var(--muted-foreground)]">Istirahat Selesai</span>
+            <span class="text-xs font-extrabold">${current.breakStart} - ${current.breakEnd}</span>
           </div>
         `}
-        <button onclick="openPhotoAttendance(${empIdx}, 'out')" class="py-3.5 text-sm font-bold rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 active:scale-[0.98] shadow-md flex items-center justify-center gap-2 cursor-pointer ${doneBreak ? 'col-span-2 py-4 text-base' : ''}">
+        <button onclick="openPhotoAttendance(${empIdx}, 'out')" class="py-3.5 text-sm font-extrabold rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn flex items-center justify-center gap-2 cursor-pointer ${doneBreak ? 'col-span-2 py-4 text-base' : ''}">
           <span>🏁</span>
           <span>Ambil Absen Pulang</span>
         </button>
@@ -1916,9 +2127,9 @@ function renderEmployeeDashboard() {
     `;
   } else {
     btnContainer.innerHTML = `
-      <div class="p-4 rounded-2xl bg-[color-mix(in_srgb,var(--success)_12%,transparent)] border border-[var(--success)]/30 text-center">
-        <p class="text-sm font-bold text-[var(--success)]">🎉 Absensi Anda Hari Ini Telah Lengkap</p>
-        <p class="text-xs text-[var(--muted-foreground)] mt-1">Terima kasih atas kerja keras Anda hari ini!</p>
+      <div class="p-4 rounded-2xl bg-[#B9D256]/30 border-2 border-[#111111] text-center">
+        <p class="text-sm font-extrabold text-[var(--foreground)]">🎉 Absensi Anda Hari Ini Telah Lengkap</p>
+        <p class="text-xs text-[var(--muted-foreground)] font-medium mt-1">Terima kasih atas kerja keras Anda hari ini!</p>
       </div>
     `;
   }
@@ -1962,19 +2173,19 @@ function renderEmployeePersonalMonthStrip(emp, today) {
     const isToday = d === today.getDate();
 
     stripHtml += `
-      <div class="flex-shrink-0 w-12 rounded-2xl p-2 text-center border ${isToday ? 'border-[#df3b06] ring-2 ring-[#f8b50e]/40 bg-[#f8b50e]/10' : 'border-[var(--card-border)] bg-[var(--content)]'}">
-        <span class="block text-[9px] text-[var(--muted-foreground)]">${hariPendek[dt.getDay()]}</span>
+      <div class="flex-shrink-0 w-12 rounded-2xl p-2 text-center border-2 ${isToday ? 'border-[#F25019] bg-[#FFD426]/35 shadow-[0_3px_0_#111111]' : 'border-[var(--border)] bg-[var(--content)] shadow-[0_2px_0_var(--ink-shadow)]'}">
+        <span class="block text-[9px] font-bold text-[var(--muted-foreground)]">${hariPendek[dt.getDay()]}</span>
         <span class="block text-xs font-mono font-extrabold my-0.5">${d}</span>
-        <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-mono font-extrabold ${meta.badgeClass}">${code}</span>
+        <span class="inline-block px-1.5 py-0.5 rounded-md text-[9px] font-mono font-extrabold ${meta.badgeClass}">${code}</span>
       </div>
     `;
   }
 
   document.getElementById('empMyMonthSummary').innerHTML = `
-    <span class="px-1.5 py-0.5 rounded shift-badge-P">P:${cP}</span>
-    <span class="px-1.5 py-0.5 rounded shift-badge-S">S:${cS}</span>
-    <span class="px-1.5 py-0.5 rounded shift-badge-LS">LS:${cLS}</span>
-    <span class="px-1.5 py-0.5 rounded shift-badge-OFF">OFF:${cOFF}</span>
+    <span class="px-1.5 py-0.5 rounded-md shift-badge-P">P:${cP}</span>
+    <span class="px-1.5 py-0.5 rounded-md shift-badge-S">S:${cS}</span>
+    <span class="px-1.5 py-0.5 rounded-md shift-badge-LS">LS:${cLS}</span>
+    <span class="px-1.5 py-0.5 rounded-md shift-badge-OFF">OFF:${cOFF}</span>
   `;
   document.getElementById('empMyMonthStrip').innerHTML = stripHtml;
 }
@@ -1989,7 +2200,7 @@ function updateThumbCard(cardId, timeId, photoSrc, timeVal, label) {
     card.classList.add('border-solid', 'bg-black');
     card.innerHTML = `
       <img src="${photoSrc}" alt="${label}" class="w-full h-full object-cover rounded-xl" />
-      <div class="absolute inset-x-0 bottom-0 bg-black/70 p-1 text-white text-[10px] font-mono text-center truncate">
+      <div class="absolute inset-x-0 bottom-0 bg-black/75 p-1 text-white text-[10px] font-mono text-center truncate">
         ${label} • ${timeVal}
       </div>
     `;
@@ -2063,9 +2274,12 @@ async function syncNowWithSheets(isKiosk = false) {
   const cfg = getConfig();
   const icon = isKiosk ? document.getElementById('kioskSyncIcon') : document.getElementById('empSyncIcon');
   const statusEl = isKiosk ? document.getElementById('kioskSyncStatusText') : document.getElementById('empSyncStatusText');
+  const loginStatusEl = document.getElementById('loginSyncStatusText');
+  const loginDotEl = document.getElementById('loginSyncDot');
 
   if (icon) icon.classList.add('animate-spin-fast');
   if (statusEl) statusEl.textContent = 'Menyinkronkan data...';
+  if (loginStatusEl) loginStatusEl.textContent = 'Menyinkronkan 2 arah ke Google Sheets...';
 
   try {
     if (cfg.webAppUrl) {
@@ -2074,6 +2288,15 @@ async function syncNowWithSheets(isKiosk = false) {
       const data = await resp.json();
 
       if (data.ok) {
+        const remoteAdminPin = data.adminPin || (data.config && data.config.adminPin) || (data.settings && data.settings.adminPin);
+        if (remoteAdminPin) {
+          const curCfg = getConfig();
+          curCfg.adminPin = String(remoteAdminPin).trim();
+          saveConfig(curCfg);
+          const adminInput = document.getElementById('adminPinInput');
+          if (adminInput) adminInput.value = curCfg.adminPin;
+        }
+
         if (data.divisionSchedules && typeof data.divisionSchedules === 'object') {
           DIVISIONS.forEach(div => {
             if (data.divisionSchedules[div]) {
@@ -2132,13 +2355,30 @@ async function syncNowWithSheets(isKiosk = false) {
         }
 
         saveEmployees();
+        if (loggedInUser) {
+          const freshUser = employees.find(e => e.nik.toUpperCase() === loggedInUser.nik.toUpperCase());
+          if (freshUser) {
+            loggedInUser = freshUser;
+            try {
+              if (localStorage.getItem(KEY_CURRENT_USER)) {
+                localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(freshUser));
+              }
+            } catch (e) {}
+          }
+        }
         populateLoginDatalist();
+        autoFillLoginName();
         rebuildFilters();
         filterData();
         renderEmployeeDashboard();
 
         const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         if (statusEl) statusEl.textContent = `Tersinkronisasi Sheets • ${now}`;
+        if (loginStatusEl) loginStatusEl.textContent = `Terhubung 2 Arah • ${employees.length} karyawan (${now})`;
+        if (loginDotEl) {
+          loginDotEl.classList.remove('bg-[var(--warning)]', 'bg-[var(--error)]');
+          loginDotEl.classList.add('bg-[var(--success)]');
+        }
         return true;
       }
     }
@@ -2150,6 +2390,11 @@ async function syncNowWithSheets(isKiosk = false) {
 
   } catch (err) {
     if (statusEl) statusEl.textContent = 'Gagal sinkron (Offline)';
+    if (loginStatusEl) loginStatusEl.textContent = 'Mode Offline (cek koneksi internet)';
+    if (loginDotEl) {
+      loginDotEl.classList.remove('bg-[var(--warning)]', 'bg-[var(--success)]');
+      loginDotEl.classList.add('bg-[var(--error)]');
+    }
   } finally {
     if (icon) icon.classList.remove('animate-spin-fast');
   }
@@ -2157,10 +2402,15 @@ async function syncNowWithSheets(isKiosk = false) {
 }
 
 async function saveAndTestWebAppUrl() {
-  const url = document.getElementById('webAppUrlInput').value.trim();
+  const url = document.getElementById('webAppUrlInput').value.trim() || EMBEDDED_CONFIG.webAppUrl;
+  const sheetUrl = document.getElementById('sheetUrlInput').value.trim() || EMBEDDED_CONFIG.sheetUrl;
   const cfg = getConfig();
   cfg.webAppUrl = url;
-  cfg.adminPin = document.getElementById('adminPinInput').value.trim() || '8888';
+  cfg.sheetUrl = sheetUrl;
+  cfg.sheetName = document.getElementById('sheetNameInput').value.trim() || EMBEDDED_CONFIG.sheetName;
+  cfg.sheetRange = document.getElementById('sheetRangeInput').value.trim() || EMBEDDED_CONFIG.sheetRange;
+  cfg.adminPin = document.getElementById('adminPinInput').value.trim() || EMBEDDED_CONFIG.adminPin;
+  cfg.customOverride = (url !== EMBEDDED_CONFIG.webAppUrl || sheetUrl !== EMBEDDED_CONFIG.sheetUrl);
   saveConfig(cfg);
 
   if (!url) {
@@ -2173,6 +2423,7 @@ async function saveAndTestWebAppUrl() {
     const res = await fetch(`${url}?action=get_init&t=${Date.now()}`);
     const data = await res.json();
     if (data.ok) {
+      await pushPayloadToSheets({ action: 'update_admin_pin', adminPin: cfg.adminPin }, true);
       showToast('Koneksi 2 arah Google Sheets aktif!', 'success');
       syncNowWithSheets(true);
     } else {
@@ -2205,6 +2456,28 @@ async function pushPayloadToSheets(payload, silent = false) {
   return false;
 }
 
+async function saveAdminPinToSheets() {
+  const newPin = document.getElementById('adminPinInput').value.trim();
+  if (newPin.length < 4) {
+    showToast('PIN Admin minimal 4 karakter/angka', 'error');
+    return;
+  }
+  const cfg = getConfig();
+  cfg.adminPin = newPin;
+  saveConfig(cfg);
+
+  const ok = await pushPayloadToSheets({
+    action: 'update_admin_pin',
+    adminPin: newPin
+  }, true);
+
+  if (ok) {
+    showToast('PIN Mode Kios / Admin tersimpan di perangkat & Google Sheets!', 'success');
+  } else {
+    showToast('PIN tersimpan di perangkat ini (gagal kirim ke Sheets)', 'info');
+  }
+}
+
 async function pushAllToSheets() {
   const cfg = getConfig();
   if (!cfg.webAppUrl) {
@@ -2216,9 +2489,10 @@ async function pushAllToSheets() {
     action: 'sync_all',
     employees: employees,
     divisionSchedules: divisionSchedules,
-    monthlyRoster: monthlyRoster
+    monthlyRoster: monthlyRoster,
+    adminPin: cfg.adminPin
   });
-  if (ok) showToast('Semua data berhasil terkirim ke Sheets!', 'success');
+  if (ok) showToast('Semua data & PIN berhasil terkirim ke Sheets!', 'success');
 }
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -2234,28 +2508,28 @@ const PHOTO_TYPE_META = {
     badge: 'ABSEN MASUK',
     btnText: 'Ambil Foto & Catat Masuk',
     overlayTitle: '● ABSEN MASUK',
-    badgeClass: 'bg-[var(--success)] text-white',
+    badgeClass: 'bg-[var(--success)] text-white border border-[#111111]',
     watermarkColor: '#22c55e'
   },
   breakStart: {
     badge: 'MULAI ISTIRAHAT',
     btnText: 'Ambil Foto & Catat Istirahat',
     overlayTitle: '☕ MULAI ISTIRAHAT',
-    badgeClass: 'bg-[#d97706] text-white',
+    badgeClass: 'bg-[#FFD426] text-[#111111] border border-[#111111]',
     watermarkColor: '#fbbf24'
   },
   breakEnd: {
     badge: 'SELESAI ISTIRAHAT',
     btnText: 'Ambil Foto & Kembali Bekerja',
     overlayTitle: '🔄 SELESAI ISTIRAHAT',
-    badgeClass: 'bg-[#0284c7] text-white',
+    badgeClass: 'bg-[#0E4194] text-white border border-[#111111]',
     watermarkColor: '#38bdf8'
   },
   out: {
     badge: 'ABSEN PULANG',
     btnText: 'Ambil Foto & Catat Pulang',
     overlayTitle: '🏁 ABSEN PULANG',
-    badgeClass: 'bg-[var(--primary)] text-[var(--primary-foreground)]',
+    badgeClass: 'bg-[var(--primary)] text-[var(--primary-foreground)] border border-[#111111]',
     watermarkColor: '#f87171'
   }
 };
@@ -2304,7 +2578,7 @@ async function openPhotoAttendance(idx, type) {
 
   const badgeEl = document.getElementById('photoActionBadge');
   badgeEl.textContent = meta.badge;
-  badgeEl.className = `px-2.5 py-0.5 rounded text-[10px] font-bold uppercase ${meta.badgeClass}`;
+  badgeEl.className = `px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${meta.badgeClass}`;
 
   document.getElementById('photoEmpName').textContent = emp.nama;
   document.getElementById('photoEmpMeta').textContent = `${emp.nik} • Divisi ${eff.divisi} • Jadwal ${eff.code}`;
@@ -2549,9 +2823,9 @@ async function fetchEmployeePersonalHistory() {
 
     if (data.ok && Array.isArray(data.history) && data.history.length > 0) {
       listEl.innerHTML = data.history.map(item => `
-        <div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-between gap-2">
+        <div class="p-3 rounded-2xl bg-[var(--content)] border-2 border-[var(--border)] flex items-center justify-between gap-2">
           <div>
-            <p class="font-bold text-[var(--foreground)] text-xs">${item.tanggal} • Jadwal ${item.shift}</p>
+            <p class="font-extrabold text-[var(--foreground)] text-xs">${item.tanggal} • Jadwal ${item.shift}</p>
             <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">In: <strong>${item.checkIn}</strong> • Out: <strong>${item.checkOut}</strong> (Total: ${item.totalJam})</p>
           </div>
           <span class="status-pill ${item.status === 'Hadir' ? 'status-hadir' : (item.status === 'Terlambat' ? 'status-terlambat' : 'status-absen')} text-[10px]">${item.status}</span>
@@ -2712,27 +2986,27 @@ function renderCards(q) {
     let actionButtons = '';
     if (!inSelectMode) {
       if (!hasIn) {
-        actionButtons = `<button onclick="openPhotoAttendance(${idx}, 'in')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[var(--success)] text-white hover:opacity-90 active:scale-95 cursor-pointer flex items-center gap-1 shadow-sm">📷 Masuk</button>`;
+        actionButtons = `<button onclick="openPhotoAttendance(${idx}, 'in')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-[var(--success)] text-white jr-btn cursor-pointer flex items-center gap-1">📷 Masuk</button>`;
       } else if (onBreak) {
-        actionButtons = `<button onclick="openPhotoAttendance(${idx}, 'breakEnd')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#0284c7] text-white hover:opacity-90 active:scale-95 cursor-pointer flex items-center gap-1 shadow-sm">🔄 Selesai</button>`;
+        actionButtons = `<button onclick="openPhotoAttendance(${idx}, 'breakEnd')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-[#0E4194] text-white jr-btn cursor-pointer flex items-center gap-1">🔄 Selesai</button>`;
       } else if (!hasOut) {
         actionButtons = `
-          ${!doneBreak ? `<button onclick="openPhotoAttendance(${idx}, 'breakStart')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#d97706] text-white hover:opacity-90 active:scale-95 cursor-pointer shadow-sm">☕ Istirahat</button>` : ''}
-          <button onclick="openPhotoAttendance(${idx}, 'out')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-95 cursor-pointer shadow-sm">🏁 Pulang</button>
+          ${!doneBreak ? `<button onclick="openPhotoAttendance(${idx}, 'breakStart')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-[#FFD426] text-[#111111] jr-btn cursor-pointer">☕ Istirahat</button>` : ''}
+          <button onclick="openPhotoAttendance(${idx}, 'out')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] jr-btn cursor-pointer">🏁 Pulang</button>
         `;
       } else {
-        actionButtons = `<button onclick="showDetail(${idx})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">🖼️ Bukti</button>`;
+        actionButtons = `<button onclick="showDetail(${idx})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-[var(--content)] text-[var(--foreground)] jr-btn cursor-pointer">🖼️ Bukti</button>`;
       }
     }
 
     const schedText = eff.isWork ? `${eff.code} (${eff.masuk}-${eff.keluar})` : `${eff.code} (${eff.shiftLabel})`;
 
-    return `<div class="fade-in rounded-3xl border ${sel ? 'border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,var(--card))]' : 'border-[var(--card-border)] bg-[var(--card)]'} overflow-hidden shadow-md" data-idx="${idx}">
+    return `<div class="fade-in rounded-3xl ${sel ? 'border-[3px] border-[var(--primary)] bg-[#FFD426]/15 shadow-[0_4px_0_var(--ink-shadow)]' : 'jr-card'} overflow-hidden" data-idx="${idx}">
       <div class="p-4 cursor-pointer" onclick="${inSelectMode ? `toggleSelect(${idx})` : `showDetail(${idx})`}">
         <div class="flex items-start justify-between gap-2 mb-2">
           <div class="flex-1 min-w-0">
-            <p class="text-[14px] font-bold leading-snug truncate">${highlightText(emp.nama, q)}</p>
-            <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5 font-semibold">Divisi ${highlightText(eff.divisi, q)}</p>
+            <p class="text-[15px] font-extrabold leading-snug truncate">${highlightText(emp.nama, q)}</p>
+            <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5 font-bold">Divisi ${highlightText(eff.divisi, q)}</p>
           </div>
           ${inSelectMode ? `<div class="w-6 h-6 rounded-lg border-2 ${sel ? 'border-[var(--primary)] bg-[var(--primary)]' : 'border-[var(--border)]'} flex items-center justify-center flex-shrink-0 mt-0.5">${sel ? '<svg class="w-3.5 h-3.5 text-[var(--primary-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}</div>`
           : `<span class="status-pill ${statusClass} flex-shrink-0">${statusIcon} ${escapeHtml(statusText)}</span>`}
@@ -2740,8 +3014,8 @@ function renderCards(q) {
 
         <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-[color-mix(in_srgb,var(--link)_12%,transparent)] text-[var(--link)]">${highlightText(emp.nik, q)}</span>
-            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-bold ${eff.badgeClass}">${escapeHtml(schedText)}</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-extrabold bg-[var(--content)] border border-[var(--border)] text-[var(--link)]">${highlightText(emp.nik, q)}</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-extrabold ${eff.badgeClass}">${escapeHtml(schedText)}</span>
           </div>
 
           <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
@@ -2749,7 +3023,7 @@ function renderCards(q) {
           </div>
         </div>
 
-        ${timeSummary ? `<div class="mt-2.5 pt-2 border-t border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)] flex flex-wrap gap-x-1.5">${timeSummary}</div>` : ''}
+        ${timeSummary ? `<div class="mt-2.5 pt-2 border-t-2 border-dashed border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)] flex flex-wrap gap-x-1.5 font-medium">${timeSummary}</div>` : ''}
       </div>
     </div>`;
   }).join('');
@@ -2771,31 +3045,31 @@ function showDetail(idx) {
     <div class="space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <p class="text-lg font-bold leading-snug">${escapeHtml(emp.nama)}</p>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5 font-semibold">Divisi ${escapeHtml(eff.divisi)}</p>
+          <p class="text-lg font-extrabold leading-snug">${escapeHtml(emp.nama)}</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5 font-bold">Divisi ${escapeHtml(eff.divisi)}</p>
         </div>
         <span class="status-pill ${statusClass}">${escapeHtml(emp.status)}</span>
       </div>
 
       <div class="flex flex-wrap gap-2">
-        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-[color-mix(in_srgb,var(--link)_12%,transparent)] text-[var(--link)]">${escapeHtml(emp.nik)}</span>
-        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-bold ${eff.badgeClass}">Jadwal: ${escapeHtml(schedLabel)}</span>
-        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono bg-[var(--content)]">PIN: ${escapeHtml(emp.pin || '123456')}</span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-extrabold bg-[var(--content)] border border-[var(--border)] text-[var(--link)]">${escapeHtml(emp.nik)}</span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-extrabold ${eff.badgeClass}">Jadwal: ${escapeHtml(schedLabel)}</span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[var(--content)] border border-[var(--border)]">PIN: ${escapeHtml(emp.pin || '123456')}</span>
       </div>
 
-      <div class="grid grid-cols-2 gap-2">
-        <div class="p-3 rounded-2xl bg-[var(--content)] text-center">
-          <p class="text-[10px] text-[var(--muted-foreground)]">Durasi Istirahat</p>
-          <p class="text-xs font-bold mt-0.5">${escapeHtml(breakDurText)}</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="p-3 rounded-2xl bg-[var(--content)] border-2 border-[var(--border)] text-center">
+          <p class="text-[10px] font-bold text-[var(--muted-foreground)]">Durasi Istirahat</p>
+          <p class="text-xs font-extrabold mt-0.5">${escapeHtml(breakDurText)}</p>
         </div>
-        <div class="p-3 rounded-2xl bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-center">
-          <p class="text-[10px] text-[var(--muted-foreground)]">Total Jam Kerja Bersih</p>
-          <p class="text-xs font-bold mt-0.5">${escapeHtml(emp.totalJam)}</p>
+        <div class="p-3 rounded-2xl bg-[#FFD426]/30 border-2 border-[var(--border)] text-center">
+          <p class="text-[10px] font-bold text-[var(--muted-foreground)]">Total Jam Kerja Bersih</p>
+          <p class="text-xs font-extrabold mt-0.5">${escapeHtml(emp.totalJam)}</p>
         </div>
       </div>
 
-      <div class="border-t border-[var(--card-border)] pt-3">
-        <p class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wide mb-2.5">Bukti Foto & Jam Kehadiran</p>
+      <div class="border-t-2 border-dashed border-[var(--card-border)] pt-3">
+        <p class="text-xs font-extrabold text-[var(--muted-foreground)] uppercase tracking-wide mb-2.5">Bukti Foto & Jam Kehadiran</p>
         <div class="grid grid-cols-2 gap-2.5">
           ${renderPhotoThumbCard(idx, 'in', 'Masuk', emp.checkIn, emp.photoIn)}
           ${renderPhotoThumbCard(idx, 'breakStart', 'Mulai Istirahat', emp.breakStart, emp.photoBreakStart)}
@@ -2804,9 +3078,9 @@ function showDetail(idx) {
         </div>
       </div>
 
-      <div class="flex gap-2 pt-2">
-        <button onclick="closeModal('detail');editEmployee(${idx})" class="flex-1 py-3 text-xs font-semibold rounded-xl border border-[var(--border)] hover:bg-[var(--card)] cursor-pointer">✏️ Edit Data</button>
-        <button onclick="closeModal('detail');deleteEmployee(${idx})" class="flex-1 py-3 text-xs font-semibold rounded-xl border border-[var(--error)] text-[var(--error)] hover:bg-[var(--error)] hover:text-white cursor-pointer transition-colors">🗑 Hapus</button>
+      <div class="flex gap-2.5 pt-2">
+        <button onclick="closeModal('detail');editEmployee(${idx})" class="flex-1 py-3 text-xs font-extrabold rounded-xl bg-[var(--card)] jr-btn cursor-pointer">✏️ Edit Data</button>
+        <button onclick="closeModal('detail');deleteEmployee(${idx})" class="flex-1 py-3 text-xs font-extrabold rounded-xl bg-[#FEE2E2] text-[#991B1B] border-2 border-[#111111] shadow-[0_3px_0_#111111] cursor-pointer">🗑 Hapus</button>
       </div>
     </div>`;
   openModal('detail');
@@ -2814,22 +3088,22 @@ function showDetail(idx) {
 
 function renderPhotoThumbCard(idx, type, label, timeVal, photoSrc) {
   if (photoSrc) {
-    return `<div onclick="viewFullPhoto(${idx}, '${type}')" class="rounded-2xl border border-[var(--border)] bg-[var(--content)] overflow-hidden cursor-pointer group">
+    return `<div onclick="viewFullPhoto(${idx}, '${type}')" class="rounded-2xl border-2 border-[var(--border)] bg-[var(--content)] overflow-hidden cursor-pointer group">
       <div class="relative aspect-[4/3] bg-black overflow-hidden">
         <img src="${photoSrc}" alt="${label}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-        <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-white text-[9px] font-bold">Lihat</span>
+        <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 text-white text-[9px] font-bold">Lihat</span>
       </div>
       <div class="p-2 text-center">
-        <p class="text-[10px] text-[var(--muted-foreground)]">${label}</p>
-        <p class="text-xs font-mono font-bold">${escapeHtml(timeVal)}</p>
+        <p class="text-[10px] font-bold text-[var(--muted-foreground)]">${label}</p>
+        <p class="text-xs font-mono font-extrabold">${escapeHtml(timeVal)}</p>
       </div>
     </div>`;
   }
-  return `<div onclick="closeModal('detail');openPhotoAttendance(${idx}, '${type}')" class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--content)] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer hover:border-[var(--primary)] min-h-[104px]">
+  return `<div onclick="closeModal('detail');openPhotoAttendance(${idx}, '${type}')" class="rounded-2xl border-2 border-dashed border-[var(--border)] bg-[var(--content)] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer hover:border-[var(--primary)] min-h-[104px]">
     <span class="text-lg mb-1">📷</span>
-    <p class="text-[10px] font-semibold">${label}</p>
+    <p class="text-[10px] font-extrabold">${label}</p>
     <p class="text-[11px] font-mono text-[var(--muted-foreground)] mt-0.5">${escapeHtml(timeVal)}</p>
-    <span class="text-[9px] text-[var(--link)] mt-1 font-medium">+ Ambil Foto</span>
+    <span class="text-[9px] text-[var(--link)] mt-1 font-bold">+ Ambil Foto</span>
   </div>`;
 }
 
@@ -2943,17 +3217,15 @@ async function saveEmployee() {
 
 async function deleteEmployee(idx) {
   const target = employees[idx];
-  if (!confirm(`Hapus ${target.nama} (${target.nik}) dari sistem?`)) return;
   employees.splice(idx, 1);
   saveEmployees();
   populateLoginDatalist();
   rebuildFilters();
   filterData();
-  showToast('Karyawan dihapus', 'success');
+  showToast(`${target.nama} (${target.nik}) dihapus`, 'success');
 }
 
 async function resetTodayAttendance() {
-  if (!confirm('Kosongkan semua jam masuk & foto absensi hari ini untuk memulai hari baru?')) return;
   employees.forEach((e, i) => {
     e.no = i + 1;
     e.checkIn = '-';
@@ -3228,10 +3500,10 @@ function sortBy(key) {
   document.querySelectorAll('.sort-btn').forEach(b => {
     const k = b.dataset.key;
     if (k === key) {
-      b.classList.add('border-[var(--primary)]', 'bg-[color-mix(in_srgb,var(--primary)_10%,transparent)]');
+      b.classList.add('border-[var(--primary)]', 'bg-[#FFD426]', 'text-[#111111]');
       b.textContent = b.textContent.replace(/ [▲▼]/, '') + ' ' + (currentSort.asc ? '▲' : '▼');
     } else {
-      b.classList.remove('border-[var(--primary)]', 'bg-[color-mix(in_srgb,var(--primary)_10%,transparent)]');
+      b.classList.remove('border-[var(--primary)]', 'bg-[#FFD426]', 'text-[#111111]');
       b.textContent = b.textContent.replace(/ [▲▼]/, '');
     }
   });
@@ -3249,7 +3521,7 @@ function applySort() {
 
 function toggleTheme() {
   const isDark = document.documentElement.classList.toggle('dark');
-  localStorage.setItem('absensi_theme', isDark ? 'dark' : 'light');
+  try { localStorage.setItem('absensi_theme', isDark ? 'dark' : 'light'); } catch (e) {}
 }
 
 function toggleFilters() { document.getElementById('sortPanel').classList.add('hidden'); document.getElementById('filtersPanel').classList.toggle('hidden'); }
@@ -3260,17 +3532,17 @@ function selectMode() { inSelectMode = true; selectedIds.clear(); document.getEl
 function exitSelectMode() { inSelectMode = false; selectedIds.clear(); document.getElementById('selectBar').classList.add('hidden'); filterData(); }
 function toggleSelect(idx) { if (selectedIds.has(idx)) selectedIds.delete(idx); else selectedIds.add(idx); document.getElementById('selectedCount').textContent = selectedIds.size; document.getElementById('bulkDelBtn').disabled = selectedIds.size === 0; renderCards(document.getElementById('searchInput').value.trim().toLowerCase()); }
 function selectAllVisible() { filtered.forEach(e => selectedIds.add(employees.indexOf(e))); document.getElementById('selectedCount').textContent = selectedIds.size; document.getElementById('bulkDelBtn').disabled = false; renderCards(document.getElementById('searchInput').value.trim().toLowerCase()); }
-function bulkDelete() { if (!confirm(`Hapus ${selectedIds.size} karyawan?`)) return; [...selectedIds].sort((a, b) => b - a).forEach(i => employees.splice(i, 1)); selectedIds.clear(); exitSelectMode(); saveEmployees(); populateLoginDatalist(); rebuildFilters(); filterData(); showToast('Karyawan dihapus', 'success'); }
+function bulkDelete() { [...selectedIds].sort((a, b) => b - a).forEach(i => employees.splice(i, 1)); selectedIds.clear(); exitSelectMode(); saveEmployees(); populateLoginDatalist(); rebuildFilters(); filterData(); showToast('Karyawan terpilih dihapus', 'success'); }
 
 function openModal(id) { document.getElementById('modal-' + id).classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
 function closeModal(id) { document.getElementById('modal-' + id).classList.add('hidden'); document.body.style.overflow = ''; if (id === 'add') document.getElementById('f-editIndex').value = '-1'; }
 
 function showToast(msg, type = 'info') {
   const c = document.getElementById('toastContainer');
-  const colors = { success: 'bg-[var(--success)]', error: 'bg-[var(--error)]', info: 'bg-[var(--primary)]' };
+  const colors = { success: 'bg-[#B9D256] text-[#111111]', error: 'bg-[#F25019] text-white', info: 'bg-[#FFD426] text-[#111111]' };
   const icons = { success: '✓', error: '✕', info: 'ℹ' };
   const t = document.createElement('div');
-  t.className = `toast flex items-center gap-2 px-4 py-2.5 rounded-2xl shadow-xl text-xs font-semibold text-white ${colors[type] || colors.info}`;
+  t.className = `toast flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-[#111111] shadow-[0_3px_0_#111111] text-xs font-extrabold ${colors[type] || colors.info}`;
   t.innerHTML = `<span>${icons[type] || 'ℹ'}</span> <span>${escapeHtml(msg)}</span>`;
   c.appendChild(t);
   setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 300); }, 3200);
