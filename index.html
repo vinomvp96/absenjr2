@@ -71,7 +71,19 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
+    html {
+      height: 100%;
+      height: -webkit-fill-available;
+      background-color: var(--background);
+      overscroll-behavior: none;
+    }
+    body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      min-height: -webkit-fill-available;
       overscroll-behavior: none;
       background-color: var(--background);
       color: var(--foreground);
@@ -194,8 +206,9 @@
 
     .status-pill {
       display: inline-flex; align-items: center; gap: 4px;
-      height: 26px; border-radius: 9999px;
-      font-weight: 800; font-size: 11px; padding: 0 10px;
+      min-height: 26px; border-radius: 9999px;
+      font-weight: 800; font-size: 11px; padding: 3px 10px;
+      white-space: nowrap; line-height: 1.2;
       border: 1.5px solid #111111;
       box-shadow: 2px 2px 0 #111111;
     }
@@ -230,9 +243,20 @@
     .scrollbar-hide::-webkit-scrollbar { display: none; }
     .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
     .toast { animation: fadeIn 0.3s ease-out; }
-    .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px); }
-    .safe-top { padding-top: max(env(safe-area-inset-top, 0px), 0px); }
-    .h-mobile-screen { height: 100vh; height: 100dvh; }
+    /* Safe-area iOS Safari & PWA (tidak tertimpa Tailwind py-*) */
+    .safe-top { padding-top: env(safe-area-inset-top, 0px) !important; }
+    .safe-top-pad { padding-top: calc(env(safe-area-inset-top, 0px) + 12px) !important; }
+    .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom, 0px), 10px) !important; }
+    .safe-bottom-scroll { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5rem) !important; }
+    .safe-login-pad {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 24px) !important;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px) !important;
+    }
+    .h-mobile-screen {
+      height: 100%;
+      min-height: 100dvh;
+      min-height: -webkit-fill-available;
+    }
     main, .overflow-y-auto, .overflow-auto { -webkit-overflow-scrolling: touch; }
     @media (max-width: 768px) {
       input:not([type="checkbox"]):not([type="radio"]), textarea { font-size: 16px !important; }
@@ -283,7 +307,7 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <!-- 1. LOGIN SCREEN (Untuk Perangkat Karyawan Pribadi) -->
   <!-- ════════════════════════════════════════════════════════════════════════ -->
-  <div id="view-login" class="hidden fixed inset-0 z-50 flex flex-col justify-center items-center px-4 py-6 jiwa-bg-login overflow-y-auto">
+  <div id="view-login" class="hidden fixed inset-0 z-50 flex flex-col justify-center items-center px-4 safe-login-pad jiwa-bg-login overflow-y-auto">
     <div class="w-full max-w-sm jr-card-lg rounded-3xl p-6 space-y-5 my-auto relative overflow-hidden">
       <!-- Retro Poster Corner Sparkle Stars -->
       <svg class="w-7 h-7 text-[#FBBF18] absolute top-3 left-3 pointer-events-none" viewBox="0 0 24 24" fill="currentColor" stroke="#111111" stroke-width="1.5"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z"/></svg>
@@ -357,8 +381,8 @@
   <!-- ════════════════════════════════════════════════════════════════════════ -->
   <div id="view-employee" class="hidden flex-1 flex flex-col h-mobile-screen overflow-hidden jiwa-bg-app">
     <!-- Header Akun Karyawan -->
-    <header class="bg-[#0E4194] text-white border-b-[3px] border-[#111111] px-4 py-3 safe-top flex-shrink-0 shadow-sm">
-      <div class="flex items-center justify-between gap-3">
+    <header class="bg-[#0E4194] text-white border-b-[3px] border-[#111111] safe-top flex-shrink-0 shadow-sm">
+      <div class="flex items-center justify-between gap-3 px-4 py-3">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-10 h-10 jiwa-logo-wrap" title="Absensi Jiwa Raga">
             <img
@@ -389,7 +413,7 @@
     </header>
 
     <!-- Content Utama Karyawan (Scrollable) -->
-    <main class="flex-1 overflow-y-auto px-4 py-4 space-y-4 pb-20">
+    <main class="flex-1 overflow-y-auto px-4 pt-4 space-y-4 safe-bottom-scroll">
       <!-- Banner Status Sinkronisasi Real-Time -->
       <div id="empSyncBanner" class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl jr-card text-[11px] text-[var(--muted-foreground)] font-semibold">
         <span class="flex items-center gap-2 min-w-0">
@@ -406,7 +430,7 @@
             <p class="text-[11px] text-[var(--muted-foreground)] font-extrabold uppercase tracking-wider">Status Kehadiran Hari Ini</p>
             <p id="empTodayDate" class="text-sm font-bold text-[var(--foreground)] mt-0.5">Senin, 30 Nov 2026</p>
           </div>
-          <span id="empStatusPill" class="status-pill status-absen text-xs py-1 px-3">Belum Absen Masuk</span>
+          <span id="empStatusPill" class="status-pill status-absen text-xs py-1 px-3 flex-shrink-0">Belum Absen Masuk</span>
         </div>
 
         <!-- Banner Jadwal Otomatis Berdasarkan NIK, Divisi & Roster Bulanan -->
@@ -1213,7 +1237,7 @@
   </div>
 
   <!-- Toast Container -->
-  <div id="toastContainer" class="fixed top-4 left-4 right-4 z-[70] space-y-2 flex flex-col items-center pointer-events-none"></div>
+  <div id="toastContainer" class="fixed left-4 right-4 z-[70] space-y-2 flex flex-col items-center pointer-events-none safe-top-pad"></div>
 
 <script>
 // ════════════════════════════════════════════════════════════════════════════
@@ -2114,19 +2138,19 @@ function renderEmployeeDashboard() {
   const hasOut = current.checkOut && current.checkOut !== '-';
 
   if (!hasIn && !eff.isWork) {
-    statusEl.className = 'status-pill status-off text-xs py-1 px-3';
+    statusEl.className = 'status-pill status-off text-xs py-1 px-3 flex-shrink-0';
     statusEl.textContent = `🗓️ Jadwal ${eff.code} (${eff.shiftLabel})`;
   } else if (!hasIn) {
-    statusEl.className = 'status-pill status-absen text-xs py-1 px-3';
+    statusEl.className = 'status-pill status-absen text-xs py-1 px-3 flex-shrink-0';
     statusEl.textContent = '⚪ Belum Absen Masuk';
   } else if (onBreak) {
-    statusEl.className = 'status-pill status-terlambat text-xs py-1 px-3';
+    statusEl.className = 'status-pill status-terlambat text-xs py-1 px-3 flex-shrink-0';
     statusEl.textContent = '☕ Sedang Istirahat';
   } else if (hasOut) {
-    statusEl.className = 'status-pill status-hadir text-xs py-1 px-3';
+    statusEl.className = 'status-pill status-hadir text-xs py-1 px-3 flex-shrink-0';
     statusEl.textContent = '✓ Selesai Kerja Hari Ini';
   } else {
-    statusEl.className = `status-pill ${current.status === 'Terlambat' ? 'status-terlambat' : 'status-hadir'} text-xs py-1 px-3`;
+    statusEl.className = `status-pill ${current.status === 'Terlambat' ? 'status-terlambat' : 'status-hadir'} text-xs py-1 px-3 flex-shrink-0`;
     statusEl.textContent = current.status === 'Terlambat' ? '⚠️ Sedang Bekerja (Terlambat)' : '🟢 Sedang Bekerja (Tepat Waktu)';
   }
 
