@@ -877,9 +877,46 @@
           </button>
         </div>
 
+        <div class="p-4 rounded-2xl jr-card space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block text-xs font-extrabold text-[var(--foreground)]">4. Lokasi & Radius Absen Karyawan (GPS)</label>
+            <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#FFD426] text-[#111111] border border-[#111111]">Geofence</span>
+          </div>
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="geofenceEnabledInput" type="checkbox" class="w-4 h-4 accent-[#F25019] rounded cursor-pointer" />
+            <span class="text-xs font-bold text-[var(--foreground)]">Wajibkan karyawan berada di dalam radius lokasi</span>
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold mb-1 text-[var(--muted-foreground)]">Latitude</label>
+              <input id="geofenceLatInput" type="text" placeholder="-0.947083"
+                class="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold mb-1 text-[var(--muted-foreground)]">Longitude</label>
+              <input id="geofenceLngInput" type="text" placeholder="100.417181"
+                class="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold mb-1 text-[var(--muted-foreground)]">Radius Maksimal (meter)</label>
+            <input id="geofenceRadiusInput" type="number" min="10" step="5" value="100" placeholder="100"
+              class="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border-2 border-[var(--border)] bg-[var(--content)]" />
+          </div>
+          <p class="text-[10px] text-[var(--muted-foreground)]">Jika aktif, karyawan tidak dapat membuka kamera absen apabila berada di luar jarak radius yang ditentukan.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="fillCurrentCoordsForGeofence()" class="py-2.5 text-xs font-extrabold rounded-xl bg-[var(--content)] text-[var(--foreground)] jr-btn cursor-pointer">
+              📍 Ambil Lokasi Saat Ini
+            </button>
+            <button type="button" onclick="saveGeofenceToSheets()" class="py-2.5 text-xs font-extrabold rounded-xl bg-[#0E4194] text-white jr-btn cursor-pointer">
+              💾 Simpan Radius
+            </button>
+          </div>
+        </div>
+
         <div class="p-4 rounded-2xl jr-card space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <label class="block text-xs font-extrabold text-[var(--foreground)]">4. Kode Google Apps Script (Code.gs)</label>
+            <label class="block text-xs font-extrabold text-[var(--foreground)]">5. Kode Google Apps Script (Code.gs)</label>
             <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#B9D256] text-[#111111] border border-[#111111]">Siap Pakai</span>
           </div>
           <p class="text-[11px] text-[var(--muted-foreground)]">
@@ -1259,7 +1296,11 @@ const EMBEDDED_CONFIG = Object.freeze({
   sheetName: "Presensi_Harian",
   sheetRange: "A5:U100",
   webAppUrl: "https://script.google.com/macros/s/AKfycbw2z6AVhamuDKi3kPp7IqFk8iCS6ctUH0SVXZnyQUaMx1jouYffINw44A7n-pAWZWO7kg/exec",
-  adminPin: "8888"
+  adminPin: "8888",
+  geofenceEnabled: false,
+  geofenceLat: "",
+  geofenceLng: "",
+  geofenceRadius: 100
 });
 const DEFAULT_CONFIG = EMBEDDED_CONFIG;
 
@@ -1817,6 +1858,10 @@ function getConfig() {
       return {
         ...EMBEDDED_CONFIG,
         adminPin: parsed.adminPin || EMBEDDED_CONFIG.adminPin,
+        geofenceEnabled: typeof parsed.geofenceEnabled === 'boolean' ? parsed.geofenceEnabled : EMBEDDED_CONFIG.geofenceEnabled,
+        geofenceLat: parsed.geofenceLat !== undefined ? parsed.geofenceLat : EMBEDDED_CONFIG.geofenceLat,
+        geofenceLng: parsed.geofenceLng !== undefined ? parsed.geofenceLng : EMBEDDED_CONFIG.geofenceLng,
+        geofenceRadius: Number(parsed.geofenceRadius) || EMBEDDED_CONFIG.geofenceRadius,
         sheetName: parsed.sheetName || EMBEDDED_CONFIG.sheetName,
         sheetRange: parsed.sheetRange || EMBEDDED_CONFIG.sheetRange,
         webAppUrl: useCustom ? parsed.webAppUrl : EMBEDDED_CONFIG.webAppUrl,
@@ -2080,7 +2125,17 @@ function startGpsTracking() {
         acc: Math.round(accuracy)
       };
       const gpsEl = document.getElementById('empGpsStatus');
-      if (gpsEl) gpsEl.textContent = `${currentGpsCoords.lat}, ${currentGpsCoords.lng} (±${currentGpsCoords.acc}m)`;
+      if (gpsEl) {
+        const cfgG = getConfig();
+        if (cfgG.geofenceEnabled && cfgG.geofenceLat !== '' && cfgG.geofenceLng !== '') {
+          const dist = Math.round(calcDistanceMeters(Number(currentGpsCoords.lat), Number(currentGpsCoords.lng), Number(cfgG.geofenceLat), Number(cfgG.geofenceLng)));
+          const maxR = Number(cfgG.geofenceRadius) || 100;
+          const statusTxt = dist <= maxR ? `Dalam radius (${dist}m / ${maxR}m)` : `Di luar radius (${dist}m / maks ${maxR}m)`;
+          gpsEl.textContent = `${currentGpsCoords.lat}, ${currentGpsCoords.lng} • ${statusTxt}`;
+        } else {
+          gpsEl.textContent = `${currentGpsCoords.lat}, ${currentGpsCoords.lng} (±${currentGpsCoords.acc}m)`;
+        }
+      }
     },
     err => {
       const gpsEl = document.getElementById('empGpsStatus');
@@ -2438,6 +2493,16 @@ async function syncNowWithSheets(isKiosk = false) {
           if (adminInput) adminInput.value = curCfg.adminPin;
         }
 
+        if (data.geofenceConfig && typeof data.geofenceConfig === 'object') {
+          const curCfg = getConfig();
+          curCfg.geofenceEnabled = Boolean(data.geofenceConfig.enabled);
+          curCfg.geofenceLat = data.geofenceConfig.lat !== undefined ? String(data.geofenceConfig.lat) : '';
+          curCfg.geofenceLng = data.geofenceConfig.lng !== undefined ? String(data.geofenceConfig.lng) : '';
+          curCfg.geofenceRadius = Number(data.geofenceConfig.radius) || 100;
+          saveConfig(curCfg);
+          populateGeofenceInputs(curCfg);
+        }
+
         if (data.divisionSchedules && typeof data.divisionSchedules === 'object') {
           DIVISIONS.forEach(div => {
             if (data.divisionSchedules[div]) {
@@ -2619,6 +2684,115 @@ async function pushPayloadToSheets(payload, silent = false) {
   return false;
 }
 
+function calcDistanceMeters(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const toRad = d => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function populateGeofenceInputs(cfg) {
+  const c = cfg || getConfig();
+  const enEl = document.getElementById('geofenceEnabledInput');
+  const latEl = document.getElementById('geofenceLatInput');
+  const lngEl = document.getElementById('geofenceLngInput');
+  const radEl = document.getElementById('geofenceRadiusInput');
+  if (enEl) enEl.checked = Boolean(c.geofenceEnabled);
+  if (latEl) latEl.value = c.geofenceLat || '';
+  if (lngEl) lngEl.value = c.geofenceLng || '';
+  if (radEl) radEl.value = Number(c.geofenceRadius) || 100;
+}
+
+function fillCurrentCoordsForGeofence() {
+  if (!navigator.geolocation) {
+    showToast('Browser tidak mendukung GPS', 'error');
+    return;
+  }
+  showToast('Mengambil koordinat lokasi saat ini...', 'info');
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lng = pos.coords.longitude.toFixed(6);
+      const latEl = document.getElementById('geofenceLatInput');
+      const lngEl = document.getElementById('geofenceLngInput');
+      const enEl = document.getElementById('geofenceEnabledInput');
+      if (latEl) latEl.value = lat;
+      if (lngEl) lngEl.value = lng;
+      if (enEl && !enEl.checked) enEl.checked = true;
+      currentGpsCoords = { lat, lng, acc: Math.round(pos.coords.accuracy), ts: Date.now() };
+      showToast(`Koordinat diisi: ${lat}, ${lng} (±${Math.round(pos.coords.accuracy)}m)`, 'success');
+    },
+    err => {
+      showToast('Gagal mengambil GPS. Pastikan izin lokasi aktif.', 'error');
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+  );
+}
+
+async function saveGeofenceToSheets() {
+  const enabled = Boolean(document.getElementById('geofenceEnabledInput')?.checked);
+  const latRaw = (document.getElementById('geofenceLatInput')?.value || '').trim().replace(',', '.');
+  const lngRaw = (document.getElementById('geofenceLngInput')?.value || '').trim().replace(',', '.');
+  const radius = Number(document.getElementById('geofenceRadiusInput')?.value) || 100;
+
+  if (enabled) {
+    const latNum = Number(latRaw), lngNum = Number(lngRaw);
+    if (!latRaw || !lngRaw || isNaN(latNum) || isNaN(lngNum) || latNum < -90 || latNum > 90 || lngNum < -180 || lngNum > 180) {
+      showToast('Masukkan Latitude & Longitude yang valid terlebih dahulu', 'error');
+      return;
+    }
+    if (radius < 10) {
+      showToast('Radius minimal adalah 10 meter', 'error');
+      return;
+    }
+  }
+
+  const cfg = getConfig();
+  cfg.geofenceEnabled = enabled;
+  cfg.geofenceLat = latRaw;
+  cfg.geofenceLng = lngRaw;
+  cfg.geofenceRadius = radius;
+  saveConfig(cfg);
+
+  const ok = await pushPayloadToSheets({
+    action: 'update_geofence',
+    geofenceConfig: { enabled, lat: latRaw, lng: lngRaw, radius }
+  }, true);
+
+  if (ok) {
+    showToast('Pengaturan koordinat & radius tersimpan di Sheets!', 'success');
+  } else {
+    showToast('Pengaturan radius tersimpan di perangkat ini', 'info');
+  }
+}
+
+function getFreshGpsPosition() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error('GPS tidak didukung di browser ini'));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        const coords = {
+          lat: pos.coords.latitude.toFixed(6),
+          lng: pos.coords.longitude.toFixed(6),
+          acc: Math.round(pos.coords.accuracy),
+          ts: Date.now()
+        };
+        currentGpsCoords = coords;
+        resolve(coords);
+      },
+      err => reject(err),
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 }
+    );
+  });
+}
+
 async function saveAdminPinToSheets() {
   const newPin = document.getElementById('adminPinInput').value.trim();
   if (newPin.length < 4) {
@@ -2733,6 +2907,30 @@ async function openPhotoAttendance(idx, type) {
   if ((type === 'breakStart' || type === 'breakEnd' || type === 'out') && (!emp.checkIn || emp.checkIn === '-')) {
     showToast('Harus mengambil Absen Masuk terlebih dahulu', 'error');
     return;
+  }
+
+  const cfgGeo = getConfig();
+  if (cfgGeo.geofenceEnabled && cfgGeo.geofenceLat !== '' && cfgGeo.geofenceLng !== '') {
+    const targetLat = Number(cfgGeo.geofenceLat);
+    const targetLng = Number(cfgGeo.geofenceLng);
+    const maxRadius = Number(cfgGeo.geofenceRadius) || 100;
+    if (!isNaN(targetLat) && !isNaN(targetLng)) {
+      let coords = currentGpsCoords;
+      if (!coords || !coords.ts || (Date.now() - coords.ts > 30000)) {
+        showToast('Memeriksa lokasi GPS Anda...', 'info');
+        try {
+          coords = await getFreshGpsPosition();
+        } catch (err) {
+          showToast('Izin GPS wajib aktif untuk mengambil absen di dalam radius!', 'error');
+          return;
+        }
+      }
+      const dist = calcDistanceMeters(Number(coords.lat), Number(coords.lng), targetLat, targetLng);
+      if (dist > maxRadius) {
+        showToast(`Di luar radius absen! Jarak Anda ${Math.round(dist)}m (maks ${maxRadius}m).`, 'error');
+        return;
+      }
+    }
   }
 
   currentPhotoTarget = { idx, type };
@@ -3850,6 +4048,7 @@ function doGet(e) {
         ok: true,
         adminPin: getSystemSetting_('ADMIN_PIN') || '8888',
         employees: readEmployees_(),
+        geofenceConfig: parseJsonSafe_(getSystemSetting_('GEOFENCE_CONFIG'), null),
         divisionSchedules: parseJsonSafe_(getSystemSetting_('DIVISION_SCHEDULES'), null),
         monthlyRoster: readAllMonthlyRoster_(),
         todayAttendances: readTodayAttendances_(todayStr)
@@ -3896,6 +4095,11 @@ function doPost(e) {
       return jsonOut_({ ok: true });
     }
 
+    if (action === 'update_geofence') {
+      setSystemSetting_('GEOFENCE_CONFIG', JSON.stringify(body.geofenceConfig || {}));
+      return jsonOut_({ ok: true });
+    }
+
     if (action === 'delete_employees' && Array.isArray(body.niks)) {
       deleteEmployeesEverywhere_(body.niks, body.date);
       return jsonOut_({ ok: true });
@@ -3924,6 +4128,7 @@ function doPost(e) {
       if (body.divisionSchedules) setSystemSetting_('DIVISION_SCHEDULES', JSON.stringify(body.divisionSchedules));
       if (body.monthlyRoster) setSystemSetting_('MONTHLY_ROSTER', JSON.stringify(body.monthlyRoster));
       if (body.adminPin) setSystemSetting_('ADMIN_PIN', String(body.adminPin).trim());
+      if (body.geofenceConfig) setSystemSetting_('GEOFENCE_CONFIG', JSON.stringify(body.geofenceConfig));
       writeJadwalSheets_(body.monthlyRoster || readAllMonthlyRoster_(), Array.isArray(body.employees) ? body.employees : readEmployees_());
       return jsonOut_({ ok: true });
     }
@@ -4585,6 +4790,7 @@ function init() {
   document.getElementById('sheetNameInput').value = cfg.sheetName || 'Presensi_Harian';
   document.getElementById('sheetRangeInput').value = cfg.sheetRange || 'A5:U100';
   document.getElementById('adminPinInput').value = cfg.adminPin || '8888';
+  populateGeofenceInputs(cfg);
   const scriptEl = document.getElementById('appsScriptCodeArea');
   if (scriptEl) scriptEl.value = APPS_SCRIPT_TEMPLATE;
   updateWebAppBanner();
