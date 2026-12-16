@@ -1669,14 +1669,17 @@ function renderMonthlyRosterMatrix() {
     let cellsHtml = '';
 
     for (let d = 1; d <= daysInMonth; d++) {
-      const code = normalizeShiftCode(empMonthData[String(d)] || defaultCode);
+      const rawDayCode = empMonthData[String(d)];
+      const code = rawDayCode ? normalizeShiftCode(rawDayCode) : '-';
       if (code === 'P') countP++;
       else if (code === 'S') countS++;
       else if (code === 'LS') countLS++;
       else if (code === 'OFF') countOFF++;
       else if (code === 'CUTI') countCUTI++;
 
-      const meta = SCHEDULE_CODE_META[code] || SCHEDULE_CODE_META['P'];
+      const meta = code === '-'
+        ? { label: 'Belum dijadwalkan', badgeClass: 'border border-dashed border-[var(--border)] bg-transparent text-[var(--muted-foreground)]' }
+        : (SCHEDULE_CODE_META[code] || SCHEDULE_CODE_META['P']);
       const isToday = isCurrentMonth && d === todayDay;
 
       cellsHtml += `
@@ -3659,6 +3662,7 @@ async function clearAllDataExceptPinAndMaster() {
 
   filterData();
   if (loggedInUser) renderEmployeeDashboard();
+  renderDivisionScheduleModal();
   showToast('Semua data presensi & roster dihapus (PIN, Master & Jam Divisi dipertahankan)', 'success');
 
   await pushPayloadToSheets({
@@ -4413,7 +4417,7 @@ function writeJadwalSheets_(rosterMap, employees) {
       const mainRow = [mKey, nik, emp.nama || '', divName];
       const divRow = [mKey, nik, emp.nama || ''];
       for (let d = 1; d <= 31; d++) {
-        const val = normalizeShiftCodeGS_(empRoster[String(d)]) || defaultCode;
+        const val = normalizeShiftCodeGS_(empRoster[String(d)]) || '';
         mainRow.push(val);
         divRow.push(val);
       }
