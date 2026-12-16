@@ -2589,6 +2589,7 @@ async function syncNowWithSheets(isKiosk = false) {
           employees.forEach(emp => {
             const att = attMap.get(emp.nik.toUpperCase().trim());
             if (att) {
+              emp.tanggal = att.tanggal || getLocalDateIso();
               emp.checkIn = cleanTimeValue(att.checkIn);
               emp.photoIn = att.photoIn || '';
               emp.breakStart = cleanTimeValue(att.breakStart);
@@ -2601,6 +2602,7 @@ async function syncNowWithSheets(isKiosk = false) {
               emp.status = att.status || 'Tidak Hadir';
               recalculateAttendance(emp);
             } else {
+              emp.tanggal = getLocalDateIso();
               emp.checkIn = '-';
               emp.breakStart = '-';
               emp.breakEnd = '-';
@@ -3087,6 +3089,7 @@ async function captureAttendancePhoto() {
   ctx.drawImage(video, 0, 0, targetW, targetH);
   ctx.restore();
 
+  emp.tanggal = dateIso;
   if (type === 'in') emp.checkIn = timeHHMM;
   else if (type === 'breakStart') emp.breakStart = timeHHMM;
   else if (type === 'breakEnd') emp.breakEnd = timeHHMM;
@@ -3168,11 +3171,12 @@ async function captureAttendancePhoto() {
 
 function viewFullPhoto(idx, type) {
   const emp = employees[idx];
+  const dateLabel = formatShortDateId(emp.tanggal || getLocalDateIso());
   const photoMap = {
-    in: { src: emp.photoIn, title: `Foto Masuk • ${emp.nama} (${emp.checkIn})` },
-    breakStart: { src: emp.photoBreakStart, title: `Mulai Istirahat • ${emp.nama} (${emp.breakStart})` },
-    breakEnd: { src: emp.photoBreakEnd, title: `Selesai Istirahat • ${emp.nama} (${emp.breakEnd})` },
-    out: { src: emp.photoOut, title: `Foto Pulang • ${emp.nama} (${emp.checkOut})` }
+    in: { src: emp.photoIn, title: `Foto Masuk • ${emp.nama} (${dateLabel} • ${emp.checkIn})` },
+    breakStart: { src: emp.photoBreakStart, title: `Mulai Istirahat • ${emp.nama} (${dateLabel} • ${emp.breakStart})` },
+    breakEnd: { src: emp.photoBreakEnd, title: `Selesai Istirahat • ${emp.nama} (${dateLabel} • ${emp.breakEnd})` },
+    out: { src: emp.photoOut, title: `Foto Pulang • ${emp.nama} (${dateLabel} • ${emp.checkOut})` }
   };
   const item = photoMap[type];
   if (!item || !item.src) {
@@ -3228,7 +3232,7 @@ async function fetchEmployeePersonalHistory() {
       listEl.innerHTML = data.history.map(item => `
         <div class="p-3 rounded-2xl bg-[var(--content)] border-2 border-[var(--border)] flex items-center justify-between gap-2">
           <div>
-            <p class="font-extrabold text-[var(--foreground)] text-xs">${item.tanggal} • Jadwal ${item.shift}</p>
+            <p class="font-extrabold text-[var(--foreground)] text-xs">${escapeHtml(formatShortDateId(item.tanggal) || item.tanggal)} • Jadwal ${escapeHtml(item.shift)}</p>
             <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">In: <strong>${cleanTimeValue(item.checkIn)}</strong> • Out: <strong>${cleanTimeValue(item.checkOut)}</strong> (Total: ${item.totalJam})</p>
           </div>
           <span class="status-pill ${item.status === 'Hadir' ? 'status-hadir' : (item.status === 'Terlambat' ? 'status-terlambat' : 'status-absen')} text-[10px]">${item.status}</span>
@@ -3250,6 +3254,22 @@ function getLocalDateIso(d = new Date()) {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
+}
+
+function formatShortDateId(dateVal) {
+  if (!dateVal) return '';
+  const s = String(dateVal).trim();
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  if (m) {
+    const monIdx = parseInt(m[2], 10) - 1;
+    return `${parseInt(m[3], 10)} ${months[monIdx] || m[2]} ${m[1]}`;
+  }
+  const d = new Date(s);
+  if (!isNaN(d.getTime())) {
+    return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+  }
+  return s;
 }
 
 function cleanTimeValue(val) {
@@ -3473,6 +3493,7 @@ function showDetail(idx) {
   const breakMins = getBreakDurationMinutes(emp);
   const breakDurText = breakMins > 0 ? formatDurationMinutes(breakMins) : '-';
   const schedLabel = eff.isWork ? `${eff.code} (${eff.masuk} - ${eff.keluar})` : `${eff.code} (${eff.shiftLabel})`;
+  const dateLabel = formatShortDateId(emp.tanggal || getLocalDateIso());
 
   document.getElementById('detailContent').innerHTML = `
     <div class="space-y-4">
@@ -3487,6 +3508,7 @@ function showDetail(idx) {
       <div class="flex flex-wrap gap-2">
         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-extrabold bg-[var(--content)] border border-[var(--border)] text-[var(--link)]">${escapeHtml(emp.nik)}</span>
         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-extrabold ${eff.badgeClass}">Jadwal: ${escapeHtml(schedLabel)}</span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[var(--content)] border border-[var(--border)]">📅 ${escapeHtml(dateLabel)}</span>
         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[var(--content)] border border-[var(--border)]">PIN: ${escapeHtml(emp.pin || '123456')}</span>
       </div>
 
@@ -3504,10 +3526,10 @@ function showDetail(idx) {
       <div class="border-t-2 border-dashed border-[var(--card-border)] pt-3">
         <p class="text-xs font-extrabold text-[var(--muted-foreground)] uppercase tracking-wide mb-2.5">Bukti Foto & Jam Kehadiran</p>
         <div class="grid grid-cols-2 gap-2.5">
-          ${renderPhotoThumbCard(idx, 'in', 'Masuk', emp.checkIn, emp.photoIn)}
-          ${renderPhotoThumbCard(idx, 'breakStart', 'Mulai Istirahat', emp.breakStart, emp.photoBreakStart)}
-          ${renderPhotoThumbCard(idx, 'breakEnd', 'Selesai Istirahat', emp.breakEnd, emp.photoBreakEnd)}
-          ${renderPhotoThumbCard(idx, 'out', 'Pulang', emp.checkOut, emp.photoOut)}
+          ${renderPhotoThumbCard(idx, 'in', 'Masuk', emp.checkIn, emp.photoIn, dateLabel)}
+          ${renderPhotoThumbCard(idx, 'breakStart', 'Mulai Istirahat', emp.breakStart, emp.photoBreakStart, dateLabel)}
+          ${renderPhotoThumbCard(idx, 'breakEnd', 'Selesai Istirahat', emp.breakEnd, emp.photoBreakEnd, dateLabel)}
+          ${renderPhotoThumbCard(idx, 'out', 'Pulang', emp.checkOut, emp.photoOut, dateLabel)}
         </div>
       </div>
 
@@ -3519,8 +3541,10 @@ function showDetail(idx) {
   openModal('detail');
 }
 
-function renderPhotoThumbCard(idx, type, label, timeVal, photoSrc) {
+function renderPhotoThumbCard(idx, type, label, timeVal, photoSrc, dateLabel = '') {
   const cleanSrc = normalizePhotoUrl(photoSrc);
+  const hasTime = timeVal && timeVal !== '-';
+  const dateHtml = hasTime && dateLabel ? `<p class="text-[10px] font-semibold text-[var(--muted-foreground)] mt-0.5">${escapeHtml(dateLabel)}</p>` : '';
   if (cleanSrc) {
     return `<div onclick="viewFullPhoto(${idx}, '${type}')" class="rounded-2xl border-2 border-[var(--border)] bg-[var(--content)] overflow-hidden cursor-pointer group">
       <div class="relative aspect-[4/3] bg-black overflow-hidden">
@@ -3531,6 +3555,7 @@ function renderPhotoThumbCard(idx, type, label, timeVal, photoSrc) {
       </div>
       <div class="p-2 text-center">
         <p class="text-[10px] font-bold text-[var(--muted-foreground)]">${escapeHtml(label)}</p>
+        ${dateHtml}
         <p class="text-xs font-mono font-extrabold">${escapeHtml(timeVal)}</p>
       </div>
     </div>`;
@@ -3538,6 +3563,7 @@ function renderPhotoThumbCard(idx, type, label, timeVal, photoSrc) {
   return `<div onclick="closeModal('detail');openPhotoAttendance(${idx}, '${type}')" class="rounded-2xl border-2 border-dashed border-[var(--border)] bg-[var(--content)] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer hover:border-[var(--primary)] min-h-[104px]">
     <span class="text-lg mb-1">📷</span>
     <p class="text-[10px] font-extrabold">${label}</p>
+    ${dateHtml}
     <p class="text-[11px] font-mono text-[var(--muted-foreground)] mt-0.5">${escapeHtml(timeVal)}</p>
     <span class="text-[9px] text-[var(--link)] mt-1 font-bold">+ Ambil Foto</span>
   </div>`;
@@ -4788,6 +4814,7 @@ function readTodayAttendances_(todayStr) {
     const rDate = r[1] instanceof Date ? Utilities.formatDate(r[1], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(r[1]);
     if (rDate === todayStr) {
       out.push({
+        tanggal: rDate,
         nik: String(r[2] || '').trim(),
         checkIn: formatTimeGS_(r[8]) || '-', photoIn: String(r[9] || ''),
         breakStart: formatTimeGS_(r[10]) || '-', photoBreakStart: String(r[11] || ''),
