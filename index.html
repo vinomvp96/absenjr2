@@ -1284,6 +1284,31 @@
     </div>
   </div>
 
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <!-- MODAL: KONFIRMASI HAPUS DATA PRESENSI & ROSTER -->
+  <!-- ════════════════════════════════════════════════════════════════════════ -->
+  <div id="modal-confirm-clear" class="fixed inset-0 z-[65] hidden">
+    <div class="modal-backdrop absolute inset-0 bg-black/70" onclick="closeModal('confirm-clear')"></div>
+    <div class="modal-slide absolute bottom-0 left-0 right-0 bg-[var(--background)] border-t-[3px] border-[#111111] rounded-t-3xl flex flex-col overflow-hidden safe-bottom">
+      <div class="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--card-border)] bg-[var(--card)]">
+        <h2 class="text-base font-bold text-[var(--error)]">Konfirmasi Hapus Data</h2>
+        <button onclick="closeModal('confirm-clear')" class="w-8 h-8 rounded-lg hover:bg-[var(--content)] flex items-center justify-center cursor-pointer text-[var(--muted-foreground)] font-bold text-lg">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-sm font-medium leading-relaxed">
+          Yakin ingin menghapus <strong>SEMUA data presensi dan roster bulanan</strong> di aplikasi &amp; Spreadsheet?
+        </p>
+        <p class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--border)] rounded-xl p-3">
+          PIN Admin, PIN Karyawan, Master Karyawan, serta Master Shift &amp; Jam Divisi akan tetap dipertahankan.
+        </p>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" onclick="closeModal('confirm-clear')" class="py-3 text-sm font-bold rounded-2xl bg-[var(--content)] text-[var(--foreground)] jr-btn cursor-pointer">Batal</button>
+          <button type="button" onclick="executeClearAllExceptMasterAndPin()" class="py-3 text-sm font-extrabold rounded-2xl bg-[var(--error)] text-white jr-btn cursor-pointer">Ya, Hapus Semua</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed left-4 right-4 z-[70] space-y-2 flex flex-col items-center pointer-events-none safe-top-pad"></div>
 
@@ -1924,7 +1949,15 @@ function loadEmployees() {
   try {
     const raw = localStorage.getItem(KEY_EMPLOYEES);
     if (raw) {
-      employees = JSON.parse(raw);
+      employees = JSON.parse(raw).map(e => {
+        e.checkIn = cleanTimeValue(e.checkIn);
+        e.breakStart = cleanTimeValue(e.breakStart);
+        e.breakEnd = cleanTimeValue(e.breakEnd);
+        e.checkOut = cleanTimeValue(e.checkOut);
+        if (e.jadwalMasuk && e.jadwalMasuk !== '-') e.jadwalMasuk = cleanTimeValue(e.jadwalMasuk);
+        if (e.jadwalKeluar && e.jadwalKeluar !== '-') e.jadwalKeluar = cleanTimeValue(e.jadwalKeluar);
+        return recalculateAttendance(e);
+      });
       return true;
     }
   } catch (e) {}
@@ -2530,8 +2563,8 @@ async function syncNowWithSheets(isKiosk = false) {
               shift: normalizeShiftCode(remoteEmp.shift || 'P'),
               pin: String(remoteEmp.pin || '123456').trim(),
               noHp: String(remoteEmp.noHp || '').trim(),
-              jadwalMasuk: remoteEmp.jadwalMasuk || '08:00',
-              jadwalKeluar: remoteEmp.jadwalKeluar || '16:00',
+              jadwalMasuk: cleanTimeValue(remoteEmp.jadwalMasuk) !== '-' ? cleanTimeValue(remoteEmp.jadwalMasuk) : '08:00',
+              jadwalKeluar: cleanTimeValue(remoteEmp.jadwalKeluar) !== '-' ? cleanTimeValue(remoteEmp.jadwalKeluar) : '16:00',
               checkIn: '-',
               breakStart: '-',
               breakEnd: '-',
@@ -2556,16 +2589,17 @@ async function syncNowWithSheets(isKiosk = false) {
           employees.forEach(emp => {
             const att = attMap.get(emp.nik.toUpperCase().trim());
             if (att) {
-              emp.checkIn = att.checkIn && att.checkIn !== '' ? att.checkIn : '-';
+              emp.checkIn = cleanTimeValue(att.checkIn);
               emp.photoIn = att.photoIn || '';
-              emp.breakStart = att.breakStart && att.breakStart !== '' ? att.breakStart : '-';
+              emp.breakStart = cleanTimeValue(att.breakStart);
               emp.photoBreakStart = att.photoBreakStart || '';
-              emp.breakEnd = att.breakEnd && att.breakEnd !== '' ? att.breakEnd : '-';
+              emp.breakEnd = cleanTimeValue(att.breakEnd);
               emp.photoBreakEnd = att.photoBreakEnd || '';
-              emp.checkOut = att.checkOut && att.checkOut !== '' ? att.checkOut : '-';
+              emp.checkOut = cleanTimeValue(att.checkOut);
               emp.photoOut = att.photoOut || '';
               emp.totalJam = att.totalJam && att.totalJam !== '' ? att.totalJam : '-';
               emp.status = att.status || 'Tidak Hadir';
+              recalculateAttendance(emp);
             } else {
               emp.checkIn = '-';
               emp.breakStart = '-';
@@ -2598,7 +2632,7 @@ async function syncNowWithSheets(isKiosk = false) {
         rebuildFilters();
         filterData();
         renderEmployeeDashboard();
-        const schedModal = document.getElementById('scheduleModal');
+        const schedModal = document.getElementById('modal-schedule');
         if (schedModal && !schedModal.classList.contains('hidden')) {
           renderDivisionScheduleModal();
         }
@@ -3030,7 +3064,7 @@ async function captureAttendancePhoto() {
   const timeHHMM = formatTimeHHMM(now);
   const timeFull = `${formatTimeHHMMSS(now)} WIB`;
   const dateFull = formatIndonesianDate(now);
-  const dateIso = now.toISOString().slice(0, 10);
+  const dateIso = getLocalDateIso(now);
 
   const { idx, type } = currentPhotoTarget;
   const emp = employees[idx];
@@ -3153,7 +3187,7 @@ function viewFullPhoto(idx, type) {
   viewImg.style.display = '';
   viewImg.onerror = function() { handlePhotoImgError(this, item.src); };
   viewImg.src = cleanViewSrc;
-  document.getElementById('photoViewDownloadBtn').onclick = () => downloadPhoto(item.src, `${emp.nik}_${type}_${new Date().toISOString().slice(0, 10)}.jpg`);
+  document.getElementById('photoViewDownloadBtn').onclick = () => downloadPhoto(item.src, `${emp.nik}_${type}_${getLocalDateIso()}.jpg`);
   document.getElementById('photoViewRetakeBtn').onclick = () => {
     closeModal('photoview');
     closeModal('detail');
@@ -3195,7 +3229,7 @@ async function fetchEmployeePersonalHistory() {
         <div class="p-3 rounded-2xl bg-[var(--content)] border-2 border-[var(--border)] flex items-center justify-between gap-2">
           <div>
             <p class="font-extrabold text-[var(--foreground)] text-xs">${item.tanggal} • Jadwal ${item.shift}</p>
-            <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">In: <strong>${item.checkIn}</strong> • Out: <strong>${item.checkOut}</strong> (Total: ${item.totalJam})</p>
+            <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">In: <strong>${cleanTimeValue(item.checkIn)}</strong> • Out: <strong>${cleanTimeValue(item.checkOut)}</strong> (Total: ${item.totalJam})</p>
           </div>
           <span class="status-pill ${item.status === 'Hadir' ? 'status-hadir' : (item.status === 'Terlambat' ? 'status-terlambat' : 'status-absen')} text-[10px]">${item.status}</span>
         </div>
@@ -3211,9 +3245,39 @@ async function fetchEmployeePersonalHistory() {
 // ════════════════════════════════════════════════════════════════════════════
 // PERHITUNGAN WAKTU, ISTIRAHAT & STATUS
 // ════════════════════════════════════════════════════════════════════════════
+function getLocalDateIso(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function cleanTimeValue(val) {
+  if (val === null || val === undefined) return '-';
+  const s = String(val).trim();
+  if (!s || s === '-') return '-';
+  // Format HH:MM atau HH:MM:SS langsung
+  const exact = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if (exact) return `${String(exact[1]).padStart(2, '0')}:${exact[2]}`;
+  // Format ISO UTC dari Sheets/JSON (mis. 1899-12-30T10:10:00.000Z)
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) {
+    const d = new Date(s);
+    if (!isNaN(d.getTime())) {
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+  }
+  // Format JS Date.toString() dari Google Sheets (mis. "Sat Dec 30 1899 17:10:00 GMT+0707 ...")
+  const embedded = s.match(/\b(\d{1,2}):(\d{2}):\d{2}\b/);
+  if (embedded) return `${String(embedded[1]).padStart(2, '0')}:${embedded[2]}`;
+  const shortEmbedded = s.match(/\b(\d{1,2}):(\d{2})\b/);
+  if (shortEmbedded) return `${String(shortEmbedded[1]).padStart(2, '0')}:${shortEmbedded[2]}`;
+  return s;
+}
+
 function timeToMinutes(t) {
-  if (!t || t === '-') return null;
-  const parts = t.trim().split(':');
+  const cleaned = cleanTimeValue(t);
+  if (!cleaned || cleaned === '-') return null;
+  const parts = cleaned.split(':');
   if (parts.length < 2) return null;
   const h = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
   if (isNaN(h) || isNaN(m)) return null;
@@ -3609,7 +3673,7 @@ async function deleteEmployee(idx) {
   pushPayloadToSheets({
     action: 'delete_employees',
     niks: [target.nik],
-    date: new Date().toISOString().slice(0, 10)
+    date: getLocalDateIso()
   }, true);
 }
 
@@ -3634,13 +3698,16 @@ async function resetTodayAttendance() {
 
   pushPayloadToSheets({
     action: 'reset_today',
-    date: new Date().toISOString().slice(0, 10)
+    date: getLocalDateIso()
   }, true);
 }
 
-async function clearAllDataExceptPinAndMaster() {
-  const ok = confirm('Yakin ingin menghapus SEMUA data presensi dan roster bulanan di aplikasi & Spreadsheet?\n\nPIN Admin, PIN Karyawan, Master Karyawan, serta Master Shift & Jam Divisi akan tetap dipertahankan.');
-  if (!ok) return;
+function clearAllDataExceptPinAndMaster() {
+  openModal('confirm-clear');
+}
+
+async function executeClearAllExceptMasterAndPin() {
+  closeModal('confirm-clear');
 
   employees.forEach((e, i) => {
     e.no = i + 1;
@@ -3858,7 +3925,7 @@ function exportData(fmt) {
   const q = v => (sep === ',' && (String(v).includes(',') || String(v).includes('"'))) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
 
   const headers = ['No', 'Tanggal', 'NIK', 'Nama Karyawan', 'Divisi', 'Jadwal', 'Jadwal Masuk', 'Jadwal Keluar', 'Jam Masuk', 'Mulai Istirahat', 'Selesai Istirahat', 'Jam Pulang', 'Durasi Istirahat', 'Total Jam Kerja', 'Status'];
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayStr = getLocalDateIso();
 
   const rows = employees.map((e, i) => {
     const eff = getEffectiveScheduleForEmployee(e);
@@ -3971,7 +4038,7 @@ function bulkDelete() {
     pushPayloadToSheets({
       action: 'delete_employees',
       niks: niksToDelete,
-      date: new Date().toISOString().slice(0, 10)
+      date: getLocalDateIso()
     }, true);
   }
 }
@@ -4485,8 +4552,8 @@ function readEmployees_() {
       shift: String(r[4] || 'P').trim(),
       pin: String(r[5] || '123456').trim(),
       noHp: String(r[6] || '').trim(),
-      jadwalMasuk: String(r[7] || '08:00').trim(),
-      jadwalKeluar: String(r[8] || '16:00').trim()
+      jadwalMasuk: formatTimeGS_(r[7]) || '08:00',
+      jadwalKeluar: formatTimeGS_(r[8]) || '16:00'
     };
     list.push(emp);
     masterMap[emp.nik.toUpperCase()] = true;
@@ -4722,10 +4789,10 @@ function readTodayAttendances_(todayStr) {
     if (rDate === todayStr) {
       out.push({
         nik: String(r[2] || '').trim(),
-        checkIn: String(r[8] || '-'), photoIn: String(r[9] || ''),
-        breakStart: String(r[10] || '-'), photoBreakStart: String(r[11] || ''),
-        breakEnd: String(r[12] || '-'), photoBreakEnd: String(r[13] || ''),
-        checkOut: String(r[14] || '-'), photoOut: String(r[15] || ''),
+        checkIn: formatTimeGS_(r[8]) || '-', photoIn: String(r[9] || ''),
+        breakStart: formatTimeGS_(r[10]) || '-', photoBreakStart: String(r[11] || ''),
+        breakEnd: formatTimeGS_(r[12]) || '-', photoBreakEnd: String(r[13] || ''),
+        checkOut: formatTimeGS_(r[14]) || '-', photoOut: String(r[15] || ''),
         totalJam: String(r[17] || '-'), status: String(r[18] || 'Tidak Hadir')
       });
     }
@@ -4745,12 +4812,23 @@ function readEmployeeHistory_(nikUp) {
       const rDate = r[1] instanceof Date ? Utilities.formatDate(r[1], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(r[1]);
       list.push({
         tanggal: rDate, shift: String(r[5] || '-'),
-        checkIn: String(r[8] || '-'), checkOut: String(r[14] || '-'),
+        checkIn: formatTimeGS_(r[8]) || '-', checkOut: formatTimeGS_(r[14]) || '-',
         totalJam: String(r[17] || '-'), status: String(r[18] || '-')
       });
     }
   }
   return list.slice(0, 31);
+}
+
+function formatTimeGS_(val) {
+  if (val === null || val === undefined || val === '') return '';
+  if (val instanceof Date) {
+    return Utilities.formatDate(val, Session.getScriptTimeZone(), 'HH:mm');
+  }
+  const s = String(val).trim();
+  if (!s || s === '-') return '';
+  const m = s.match(/\b(\d{1,2}):(\d{2})(?::\d{2})?\b/);
+  return m ? (('0' + m[1]).slice(-2) + ':' + m[2]) : s;
 }
 
 function parseJsonSafe_(str, fallback) {
